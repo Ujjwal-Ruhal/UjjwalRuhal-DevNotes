@@ -1,0 +1,19 @@
+// What this file does: Teaches async and await with a Promise. Why we need it: Programs often wait for data from a server without freezing the page. How it connects: This file is discovered as a JavaScript lesson.
+import StructuredLesson from '../../components/StructuredLesson.jsx'
+export const metadata = { id: 'js-async-await', title: 'async and await', category: 'javascript', order: 23, tags: ['async', 'await', 'promise', 'javascript'] }
+const lesson = {
+  title: 'async and await', intro: '`async` and `await` make Promise-based waiting easier to read.',
+  what: 'A Promise represents a result that may arrive later. An async function always returns a Promise. await pauses that function until its Promise settles, while the rest of the page can keep working.',
+  realLife: 'You place a food order, do something else, then continue when the meal is ready.',
+  code: `function getNumber() {\n  return Promise.resolve(4)\n}\n\nasync function showDouble() {\n  const number = await getNumber()\n  console.log(number * 2)\n}\nshowDouble()`, language: 'javascript', output: '8',
+  happened: 'getNumber returns a Promise for 4. await receives 4 inside showDouble. The function doubles it and prints 8.',
+  lines: ['Promise.resolve(4) creates an already-fulfilled Promise.', 'async marks a function that returns a Promise.', 'await waits for the Promise result inside that async function.', 'If the Promise rejects, use try/catch to handle the error.'],
+  deepDive: [{"title": "async always returns a Promise", "body": "An async function wraps a returned value in a fulfilled Promise. Throwing inside it creates a rejected Promise. Even when the body looks sequential, callers must await or handle the returned Promise."}, {"title": "await pauses only this function", "body": "await suspends the current async function until its Promise settles; it does not block the browser thread. Independent requests can run concurrently with Promise.all instead of waiting one after another."}, {"title": "Errors and cleanup", "body": "Use try/catch around awaited work that can fail. A finally block can clear loading state. Avoid catch blocks that silently turn a failed operation into fake success."}],
+  examples: [{"title": "Run independent work together", "explanation": "Promise.all starts independent tasks together and waits for both.", "code": "const [profile, lessons] = await Promise.all([fetchProfile(), fetchLessons()])\nconsole.log(profile.name, lessons.length)", "output": "Both requests start without waiting for the other first.", "happened": "If either promise rejects, Promise.all rejects and needs error handling."}],
+  useWhen: 'Use async/await for sequential steps and local try/catch; use Promise.all when independent work can run together; use then/catch for short chains or APIs already written in that style.',
+  compare: { leftTitle: 'Promise chaining', rightTitle: 'async/await', rows: [['Uses .then() callbacks', 'Reads more like step-by-step code'], ['Errors use .catch()', 'Errors can use try/catch']], diagram: 'start request → wait without freezing page → use result' },
+  industry: 'Async code handles API requests, file work, timers, and database calls.', tip: 'Put network waits inside try/catch and show a loading or error state to users.',
+  mistakes: ['Using await outside an async function in older module contexts.', 'Forgetting to await and using the Promise as if it were the result.', 'Catching errors but hiding them from the user.'],
+  exercises: [{ question: 'Await a Promise for a greeting and print it.', hint: 'Create an async function and await the Promise inside.' }, { question: 'Show a helpful message when a Promise rejects.', hint: 'Wrap the await line in try/catch.' }],
+}
+export default function AsyncAwaitTopic() { return <StructuredLesson lesson={lesson}/> }

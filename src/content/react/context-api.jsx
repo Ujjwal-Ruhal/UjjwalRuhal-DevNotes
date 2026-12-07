@@ -1,0 +1,19 @@
+// What this file does: Explains the React Context API. Why we need it: Context shares a value through many components without passing it as props at every level. How it connects: React provides createContext and useContext for this pattern.
+import StructuredLesson from '../../components/StructuredLesson.jsx'
+export const metadata = { id: 'react-context-api', title: 'Context API', category: 'react', order: 17, tags: ['context', 'provider', 'useContext', 'react'] }
+const lesson = {
+  title: 'Context API', intro: 'Context makes a value available to components below a Provider.',
+  what: 'Create a context, place a Provider above the components that need its value, then read it with useContext. This avoids passing the same prop through every middle component.',
+  realLife: 'A building-wide announcement reaches every room without one person carrying a message door to door.',
+  code: `import { createContext, useContext } from 'react'\n\nconst ThemeContext = createContext('dark')\n\nfunction Page() {\n  return (\n    <ThemeContext.Provider value="light">\n      <Toolbar />\n    </ThemeContext.Provider>\n  )\n}\n\nfunction Toolbar() {\n  const theme = useContext(ThemeContext)\n  return <p>Theme: {theme}</p>\n}`, language: 'jsx', output: 'Theme: light',
+  happened: 'The Provider supplies light. Toolbar reads the nearest ThemeContext value, so it shows light instead of the default dark.',
+  lines: ['createContext makes a context with a default value.', 'The Provider supplies a value to its descendants.', 'useContext reads the nearest matching Provider value.', 'Without a Provider, the default value is used.'],
+  deepDive: [{"title": "Closest provider wins", "body": "useContext reads the value from the nearest matching provider above the component. A default is used only when no provider exists above it."}, {"title": "Provider values and rerenders", "body": "When the provider value changes identity, consumers update. Creating a new object value every render may notify consumers unnecessarily; split contexts or stabilize values only when profiling shows a problem."}, {"title": "Context is for shared dependencies", "body": "Theme, locale, or authenticated user are common examples. It does not automatically provide server caching, data fetching, or fine-grained state updates."}],
+  useWhen: "Use props for direct parent-to-child data and Context for values many distant descendants need, such as theme or locale. Avoid turning Context into a store for every value.",
+  examples: [{"title": "Read the nearest theme value", "explanation": "A second short example showing the same topic in another practical situation.", "language": "jsx", "code": "const theme = useContext(ThemeContext)\nreturn <button className={theme}>Continue</button>", "output": "The button class follows the nearest provider value.", "happened": "useContext subscribes this component to the provided theme."}],
+  compare: { leftTitle: 'Props', rightTitle: 'Context', rows: [['Explicit inputs between parent and child', 'Shared value for many descendants'], ['Best for local data flow', 'Best for app-wide settings or user state']], diagram: 'Provider(value) → many children can read context' },
+  industry: 'Context can share theme, locale, or current account information. It is not automatically a database or replacement for all state tools.', tip: 'Keep context focused; changing a broad context can re-render many consumers.',
+  mistakes: ['Using context for every small value.', 'Forgetting to wrap a consumer with its Provider.', 'Putting frequently changing large data in one broad context.'],
+  exercises: [{ question: 'Create a LanguageContext with default “en”.', hint: 'Use createContext("en").' }, { question: 'Read it inside a child component.', hint: 'Call useContext(LanguageContext).' }],
+}
+export default function ContextApiTopic() { return <StructuredLesson lesson={lesson}/> }

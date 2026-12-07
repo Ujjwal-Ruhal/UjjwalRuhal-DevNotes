@@ -1,0 +1,19 @@
+// What this file does: Introduces controlled React forms. Why we need it: React state can keep form values in sync with the screen. How it connects: The topic registry discovers this React lesson automatically.
+import StructuredLesson from '../../components/StructuredLesson.jsx'
+export const metadata = { id: 'react-forms', title: 'Forms', category: 'react', order: 11, tags: ['form', 'input', 'onChange', 'react'] }
+const lesson = {
+  title: 'Forms', intro: 'A controlled input gets its displayed value from React state.',
+  what: 'The input value comes from state. onChange updates that state for each edit, so React stays the source of truth.',
+  realLife: 'A whiteboard field shows the latest value written on it, and the teacher keeps a matching record.',
+  code: `import { useState } from 'react'\n\nfunction NameForm() {\n  const [name, setName] = useState('')\n  return (\n    <label>Name\n      <input value={name} onChange={(event) => setName(event.target.value)} />\n    </label>\n  )\n}`, language: 'jsx', output: 'Type “Asha” → the input shows “Asha” and React state contains “Asha”.',
+  happened: 'value reads the state. Each change event sends the new text to setName. React renders again with that value.',
+  lines: ['useState starts the field as an empty string.', 'value={name} tells the input what text to show.', 'onChange receives an event after the user edits the field.', 'Without setName, the controlled value cannot change.'],
+  deepDive: [{"title": "Controlled versus uncontrolled", "body": "A controlled field gets value from React state and updates through onChange. An uncontrolled field keeps its value in the DOM and can be read with a ref or FormData. Choose one intentionally per field."}, {"title": "Submission and validation", "body": "Handle form onSubmit, call preventDefault when using client-side submission, and validate again on the server. Browser constraints such as required and type=email improve usability but are not a security boundary."}, {"title": "Input state types", "body": "Text inputs typically use strings, checkboxes use checked booleans, and selects use their selected value. Keep controlled text values initialized to an empty string rather than switching between undefined and string."}],
+  examples: [{"title": "Checkbox state is a boolean", "explanation": "Checkboxes use checked and event.target.checked rather than a text value.", "language": "jsx", "code": "const [accepted, setAccepted] = useState(false)\nreturn <label><input type=\"checkbox\" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} /> Accept terms</label>", "output": "Selecting the box sets accepted to true; clearing it sets false.", "happened": "The checked prop reflects React state, and onChange reads the checkbox boolean."}],
+  useWhen: "Use controlled inputs when the UI needs live validation or conditional behavior; use uncontrolled inputs with FormData or refs for simpler forms read mainly at submit time.",
+  compare: { leftTitle: 'Controlled input', rightTitle: 'Uncontrolled input', rows: [['Value lives in React state', 'Value is held by the browser DOM'], ['Easy to validate as the user types', 'Often read through a ref on submit']], diagram: 'type → onChange → setName → value updates' },
+  industry: 'Controlled forms support validation, conditional fields, and submit buttons that depend on the current values.', tip: 'Use a label connected to each input so the form is accessible.',
+  mistakes: ['Providing value without an onChange update.', 'Forgetting event.target.value.', 'Starting text input state as undefined instead of an empty string.'],
+  exercises: [{ question: 'Add an email field with its own state.', hint: 'Create email/setEmail state and connect value and onChange.' }, { question: 'Show the current name below the input.', hint: 'Render the name variable in a paragraph.' }],
+}
+export default function FormsTopic() { return <StructuredLesson lesson={lesson}/> }
