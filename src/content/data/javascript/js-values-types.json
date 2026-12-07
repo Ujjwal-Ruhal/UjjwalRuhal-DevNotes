@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "id": "js-values-types",
+    "title": "Values and data types",
+    "category": "javascript",
+    "order": 1,
+    "tags": [
+      "values",
+      "types",
+      "string",
+      "number",
+      "boolean",
+      "null",
+      "undefined"
+    ]
+  },
+  "lesson": {
+    "title": "Values and data types",
+    "intro": "A value is a piece of information. Its type affects which operations make sense.",
+    "what": "JavaScript values include strings for text, numbers for arithmetic, booleans for true/false decisions, undefined for a missing value, null for an intentionally empty value, and objects for grouped or structured data. Arrays and functions are also objects in the language, though they are used for different jobs.",
+    "realLife": "A form has different kinds of answers: a name is text, age is a number, consent is yes/no, and an optional middle name may be intentionally empty.",
+    "code": "const learner = 'Ujjwal'\nconst lessonsDone = 3\nconst isLearning = true\nconst middleName = null\nlet nextLesson\n\nconsole.log(typeof learner)\nconsole.log(typeof lessonsDone)\nconsole.log(typeof isLearning)\nconsole.log(middleName === null, nextLesson === undefined)",
+    "output": "string\nnumber\nboolean\ntrue true",
+    "happened": "Each const stores a value under a name. typeof reports the kinds of the first three. null is checked directly because typeof null is a historical quirk that returns \"object\". The unassigned let variable contains undefined.",
+    "lines": [
+      "A quoted value such as 'Ujjwal' is a string.",
+      "3 is a number; JavaScript uses one Number type for common integer and decimal values.",
+      "true and false are booleans, often used by if statements.",
+      "null means deliberately no value; undefined commonly means not assigned or not provided.",
+      "typeof value returns a string describing most primitive types.",
+      "Arrays, objects, and functions have identity and can contain or perform more complex behavior."
+    ],
+    "deepDive": [
+      {
+        "title": "Primitive values and objects",
+        "body": "Strings, numbers, booleans, undefined, null, bigint, and symbols are primitive values. They are immutable: an operation makes a new value rather than changing the primitive itself. Objects and arrays are mutable containers, and variables hold a reference to them. Assigning an object variable to another variable copies that reference, so both names can point at the same object."
+      },
+      {
+        "title": "Equality and type conversion",
+        "body": "The + operator can add numbers or join strings. If one side is text, JavaScript may convert the other side to text. This is coercion, and it can surprise you. Prefer explicit conversions such as Number(input) and strict equality (===) so the expected types are clear."
+      },
+      {
+        "title": "Missing values are different",
+        "body": "undefined usually means a value was not supplied yet; null usually means the program deliberately represents “nothing here”. JSON has null but not undefined. A missing object property evaluates to undefined, so check data before using it."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Convert a form value",
+        "explanation": "Input fields provide text, so convert before arithmetic.",
+        "code": "const quantityText = '4'\nconst quantity = Number(quantityText)\nconsole.log(quantity + 1)",
+        "output": "5",
+        "happened": "Number turns the text into a number before + performs addition."
+      }
+    ],
+    "useWhen": "Choose a type that matches the meaning: string for text, number for arithmetic, boolean for yes/no, and null only when emptiness is intentional. Convert and validate external input before using it.",
+    "compare": {
+      "leftTitle": "Type",
+      "rightTitle": "Example",
+      "rows": [
+        [
+          "string",
+          "'hello'"
+        ],
+        [
+          "number",
+          "42 or 3.14"
+        ],
+        [
+          "boolean",
+          "true or false"
+        ],
+        [
+          "null / undefined",
+          "intentional empty / not supplied"
+        ],
+        [
+          "object / array",
+          "{ name: 'Asha' } / [1, 2]"
+        ]
+      ],
+      "diagram": "raw input → convert to the needed type → validate → use value"
+    },
+    "industry": "Forms, API responses, and database records all contain different value types. Correctly checking them prevents invalid totals, broken conditions, and crashes from missing properties.",
+    "tip": "Treat data from a user or server as untrusted until you have checked its type and allowed values.",
+    "mistakes": [
+      "Assuming text from an input is already a number.",
+      "Using typeof to distinguish null from objects.",
+      "Confusing null with an unassigned variable.",
+      "Using loose equality and relying on hidden type conversion."
+    ],
+    "exercises": [
+      {
+        "question": "Use typeof to inspect a string, number, and boolean.",
+        "hint": "Create one variable of each type and log typeof for each."
+      },
+      {
+        "question": "Convert the string \"24\" to a number and add 1.",
+        "hint": "Use Number(\"24\") before addition."
+      }
+    ]
+  }
+}

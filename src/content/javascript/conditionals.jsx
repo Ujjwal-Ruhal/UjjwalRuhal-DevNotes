@@ -1,19 +1,8 @@
-// What this file does: Teaches if/else and switch decisions. Why we need it: Programs choose different actions for different input. How it connects: UI rendering and validation depend on conditions.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'js-conditionals', title: 'Conditionals: if, else, and switch', category: 'javascript', order: 4, tags: ['if', 'else', 'switch', 'ternary', 'conditions'] }
-const lesson = {
-  title: 'Conditionals: if, else, and switch', intro: 'A conditional runs one block of code when a condition is true and another when it is false.',
-  what: 'if checks a truthy or falsy value. else if adds another test, and else catches the remaining case. switch is useful when comparing one expression with several exact case values. A ternary is a short expression that chooses between two values.',
-  realLife: 'A traffic light selects stop, wait, or go based on its current color.',
-  code: `const score = 82\nlet grade\n\nif (score >= 90) {\n  grade = 'A'\n} else if (score >= 70) {\n  grade = 'B'\n} else {\n  grade = 'Keep practicing'\n}\nconsole.log(grade)`, output: 'B',
-  happened: 'JavaScript checks conditions from top to bottom. 82 >= 90 is false, then 82 >= 70 is true, so it sets grade to B and skips the final else block.',
-  lines: ['score stores the input used by each test.', 'if starts the first branch.', 'else if runs only if earlier tests failed.', 'else handles every remaining score.', 'The selected block assigns grade once; the later branches are skipped.'],
-  deepDive: [{ title: 'Truthiness', body: 'Conditions can use booleans or other values. false, 0, -0, 0n, empty string, null, undefined, and NaN are falsy. Most other values—including empty arrays and empty objects—are truthy. When clarity matters, compare explicitly or convert with Boolean(value).' }, { title: 'Branch order matters', body: 'In an if / else-if chain only the first true branch runs. Put narrow or high-priority cases before broad cases; otherwise a general condition can make later branches unreachable.' }, { title: 'Choose the form that reads clearly', body: 'Use if/else for actions or several steps, switch for many exact alternatives, and a ternary for choosing one of two simple values. Nested ternaries quickly become difficult to read.' }],
-  examples: [{"title": "Handle a missing value", "explanation": "An if/else statement is clear when each branch does more than choose a tiny value.", "code": "const stock = 0\nif (stock > 0) {\n  console.log('In stock')\n} else {\n  console.log('Sold out')\n}", "output": "Sold out", "happened": "The condition is false, so only the else block runs."}],
-  useWhen: "Use if/else for multi-step branches, a switch for several exact values, and a ternary for choosing one simple expression. Order specific cases before broad cases.",
-  compare: { leftTitle: 'Use', rightTitle: 'Good fit', rows: [['if / else', 'Ranges and general boolean rules'], ['switch', 'Several exact values of one expression'], ['ternary', 'One of two simple result values']], diagram: 'condition? → yes: first matching branch → no: continue checks → fallback' },
-  industry: 'Conditions control permissions, validation messages, empty/loading/error screens, and pricing rules. Explicit branches make business logic reviewable.', tip: 'Make boundary rules visible: decide what happens exactly at the limit, such as score === 70.',
-  mistakes: ['Using assignment = inside a condition by accident.', 'Assuming [] or {} is falsy.', 'Checking a broad range before a more specific exception.', 'Using deeply nested ternaries for multi-step logic.'],
-  exercises: [{ question: 'Print Pass when score is at least 60, otherwise Retry.', hint: 'Use if (score >= 60) with an else branch.' }, { question: 'Use switch to print a message for three status strings.', hint: 'Add one case per exact status and a default case.' }],
+import content from '../data/javascript/js-conditionals.json'
+
+export const metadata = content.metadata
+
+export default function ConditionalsLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function ConditionalsTopic() { return <StructuredLesson lesson={lesson}/> }

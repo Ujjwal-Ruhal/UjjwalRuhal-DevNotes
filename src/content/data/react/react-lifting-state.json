@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "id": "react-lifting-state",
+    "title": "Sharing state and lifting state up",
+    "category": "react",
+    "order": 6,
+    "tags": [
+      "state",
+      "lifting state",
+      "props",
+      "siblings"
+    ]
+  },
+  "lesson": {
+    "title": "Sharing state and lifting state up",
+    "intro": "When two components need one source of truth, move their shared state to their closest common parent.",
+    "what": "State is local to the component that owns it. If sibling components must stay in sync, their parent can own the state and pass the current value and update functions as props. This is called lifting state up. Keep state as close as possible to the components that need it, but no closer than its shared use requires.",
+    "realLife": "Two room displays show one shared thermostat setting; the central controller owns the value and sends updates to both displays.",
+    "code": "function SearchPage() {\n  const [query, setQuery] = useState('')\n  return (\n    <>\n      <SearchBox value={query} onChange={setQuery} />\n      <Results query={query} />\n    </>\n  )\n}",
+    "language": "jsx",
+    "output": "Typing in SearchBox updates the parent query state. Results receives that same current query and can show matching items.",
+    "happened": "SearchPage owns the state because both SearchBox and Results need it. SearchBox receives the value and setter callback. Results receives the value only. Updating state renders the parent and both children with the new prop.",
+    "lines": [
+      "useState creates one query value in the common parent.",
+      "SearchBox receives the current value and an onChange callback.",
+      "Results receives the same current value.",
+      "The input child asks the owner to update state instead of owning a duplicate.",
+      "React propagates the new value down during the next render."
+    ],
+    "deepDive": [
+      {
+        "title": "Single source of truth",
+        "body": "If two components store independent copies of the same fact, those copies can disagree. One owner avoids synchronization bugs. A child can still have local state for details that do not need to be shared."
+      },
+      {
+        "title": "State placement tradeoff",
+        "body": "Lifting state too high causes unrelated parts of the app to rerender or makes props travel through many layers. First move state to the nearest shared parent. If many distant components truly need it, consider Context or a state-management tool."
+      },
+      {
+        "title": "Data down, events up",
+        "body": "A common pattern is to pass data down through props and pass callbacks down so children can report user actions upward. The owner decides how state changes, keeping the source of truth predictable."
+      }
+    ],
+    "useWhen": "Keep state local when one component uses it; lift it only when siblings need the same source of truth. Use Context if the common owner is far away and many descendants need it.",
+    "examples": [
+      {
+        "title": "Share search text between input and results",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "function Page() {\n const [query, setQuery] = useState('')\n return <><Search value={query} onChange={setQuery} /><Results query={query} /></>\n}",
+        "output": "Typing updates the input value and results from one state source.",
+        "happened": "The common parent owns query and passes it to both siblings."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Duplicated child state",
+      "rightTitle": "Lifted shared state",
+      "rows": [
+        [
+          "Each sibling can drift out of sync",
+          "One owner supplies both siblings"
+        ],
+        [
+          "Each child invents update rules",
+          "Parent controls the update path"
+        ],
+        [
+          "May need manual syncing",
+          "New props naturally trigger rendering"
+        ]
+      ],
+      "diagram": "SearchBox ── onChange(value) ──▶ Parent state\nResults   ◀──── query prop ───── Parent state"
+    },
+    "industry": "Shared filters, selected tabs, cart totals, and open/closed accordion panels often need state owned by the nearest common component.",
+    "tip": "Lift only the state that truly must be shared; keep unrelated interaction state local.",
+    "mistakes": [
+      "Keeping duplicate copies of one shared value.",
+      "Lifting every state value to the root component.",
+      "Passing the setter when a narrower named callback would express intent better.",
+      "Mutating the shared value instead of updating state immutably."
+    ],
+    "exercises": [
+      {
+        "question": "Share one selected color between a picker and preview.",
+        "hint": "Keep selectedColor in their parent and pass it to both."
+      },
+      {
+        "question": "Let a child request a parent state update.",
+        "hint": "Pass a callback prop and call it from the child event handler."
+      }
+    ]
+  }
+}

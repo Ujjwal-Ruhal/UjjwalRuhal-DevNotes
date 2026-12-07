@@ -1,19 +1,8 @@
-// What this file does: Explains common JavaScript operators. Why we need it: Operators combine, compare, and transform values. How it connects: Conditions, loops, and calculations use them.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'js-operators', title: 'Operators and comparisons', category: 'javascript', order: 3, tags: ['operators', 'comparison', 'logical', 'arithmetic', 'javascript'] }
-const lesson = {
-  title: 'Operators and comparisons', intro: 'Operators perform work on values, such as arithmetic, comparison, and logical checks.',
-  what: 'Arithmetic operators calculate values (+, -, *, /, %). Comparison operators produce booleans (>, <, ===, !==). Logical operators combine booleans (&&, ||, !). Assignment operators store results. Use parentheses to make grouping and intent clear.',
-  realLife: 'A shop checks whether a cart total is above a minimum and whether the item is in stock before enabling checkout.',
-  code: `const price = 12\nconst quantity = 3\nconst total = price * quantity\nconst hasDiscount = total >= 30 && quantity >= 2\nconsole.log(total)\nconsole.log(hasDiscount)`, output: '36\ntrue',
-  happened: 'Multiplication calculates 36. The >= comparisons each return true, so && returns true because both requirements are satisfied.',
-  lines: ['* multiplies price by quantity.', 'const assigns the calculated result to total.', '>= checks whether the left number is at least the right number.', '&& is true only when both sides are truthy.', 'console.log displays the total and boolean result.'],
-  deepDive: [{ title: 'Comparison produces a boolean', body: 'A comparison expression evaluates to true or false, so it can be stored, returned, or used by if. Prefer === and !== because they do not silently convert different types before comparing.' }, { title: 'Short-circuit evaluation', body: '&& stops when its left side is falsy; || stops when its left side is truthy. JavaScript returns one of the operands, not always a boolean, which makes patterns such as name || "Guest" possible. Use Boolean(...) if a strict boolean is required.' }, { title: 'Precedence and grouping', body: 'Operators have precedence rules: multiplication happens before addition, and comparisons before many logical operations. Parentheses make complex formulas easier to verify. Avoid clever expressions when a named intermediate value would be clearer.' }],
-  examples: [{"title": "Check whether a number is even", "explanation": "The remainder operator gives zero when a whole number divides evenly by two.", "code": "const number = 8\nconsole.log(number % 2 === 0)", "output": "true", "happened": "8 % 2 is 0, then strict equality compares that result with zero."}],
-  useWhen: "Use === for equality, && when both checks must pass, || when either can pass, and ?? only when the value is nullish. Add parentheses when the rule is not instantly clear.",
-  compare: { leftTitle: 'Operator', rightTitle: 'Meaning', rows: [['===', 'Same value and same type'], ['&&', 'Both conditions must be truthy'], ['||', 'At least one side is truthy'], ['%', 'Remainder after division']], diagram: 'values → operator → result (often a number or boolean)' },
-  industry: 'Operators define validation rules, prices, feature flags, and UI state decisions. Exact comparisons matter when handling IDs and user input.', tip: 'Use === by default and add parentheses when the condition contains more than one logical operator.',
-  mistakes: ['Using = (assignment) where === (comparison) is intended.', 'Writing a chained comparison like 1 < score < 10; use score > 1 && score < 10.', 'Assuming && and || always return true or false.', 'Forgetting that + can concatenate text instead of adding.'],
-  exercises: [{ question: 'Check whether an age is from 18 through 65 inclusive.', hint: 'Combine age >= 18 and age <= 65 with &&.' }, { question: 'Find the remainder when 17 is divided by 5.', hint: 'Use 17 % 5.' }],
+import content from '../data/javascript/js-operators.json'
+
+export const metadata = content.metadata
+
+export default function OperatorsLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function OperatorsTopic() { return <StructuredLesson lesson={lesson}/> }

@@ -3,7 +3,7 @@ import { Callout, CodeWithOutput, CommonMistakes, Exercises, RealLifeExample, Se
 
 // Input: one lesson's teaching text, code, comparisons, and exercises. Output: the standard eight-part lesson. Failure: a missing optional live preview falls back to the expected output text.
 export default function StructuredLesson({ lesson }) {
-  const { title, intro, what, realLife, code, language, output, livePreview, happened, lines, deepDive = [], examples = [], compare, useWhen, industry, mistakes, exercises } = lesson
+  const { title, intro, what, realLife, code, language, output, livePreview, happened, lines, deepDive = [], examples = [], compare, useWhen, industry, mistakes, exercises, referenceTable, readingSteps } = lesson
   return <TopicLayout title={title} intro={intro}>
     <Section title="1. What is it?"><p>{what}</p></Section>
     <RealLifeExample>{realLife}</RealLifeExample>
@@ -11,6 +11,8 @@ export default function StructuredLesson({ lesson }) {
     {examples.length > 0 && <Section title="More examples"><div className="more-examples">{examples.map((example) => <div className="more-example" key={example.title}><h3>{example.title}</h3><p>{example.explanation}</p><CodeWithOutput code={example.code} language={example.language || language || 'javascript'} output={example.output} happened={example.happened}/></div>)}</div></Section>}
     <Section title="3. Line by line"><ul className="explain-list">{lines.map((line) => <li key={line}>{line}</li>)}</ul></Section>
     {deepDive.length > 0 && <Section title="Go deeper"><div className="deep-dive">{deepDive.map((item) => <div key={item.title}><h3>{item.title}</h3><p>{item.body}</p></div>)}</div></Section>}
+    {referenceTable && <Section title={referenceTable.title}><div className="table-wrap"><table className="compare-table symbols-table"><thead><tr>{referenceTable.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{referenceTable.rows.map((row, index) => <tr key={`${row[0]}-${index}`}>{row.map((cell, cellIndex) => <td key={`${cellIndex}-${cell}`}>{cellIndex === 0 || cellIndex === row.length - 1 ? <code>{cell}</code> : cell}</td>)}</tr>)}</tbody></table></div></Section>}
+    {readingSteps?.length > 0 && <Section title="How to read a line of code"><ol className="explain-list">{readingSteps.map((step) => <li key={step}>{step}</li>)}</ol></Section>}
     <Section title="4. Compare & picture"><table className="compare-table"><thead><tr><th>{compare.leftTitle}</th><th>{compare.rightTitle}</th></tr></thead><tbody>{compare.rows.map((row) => <tr key={row[0]}><td>{row[0]}</td><td>{row[1]}</td></tr>)}</tbody></table><pre className="diagram">{compare.diagram}</pre></Section>
     {useWhen && <Section title="Which form should I use?"><p>{useWhen}</p></Section>}
     <Section title="5. In real projects"><p>{industry}</p><Callout>{lesson.tip}</Callout></Section>

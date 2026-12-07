@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "id": "js-variables-scope",
+    "title": "Variables and scope",
+    "category": "javascript",
+    "order": 2,
+    "tags": [
+      "let",
+      "const",
+      "var",
+      "scope",
+      "variables"
+    ]
+  },
+  "lesson": {
+    "title": "Variables and scope",
+    "intro": "Variables give values readable names, and scope decides where each name is available.",
+    "what": "Use const when a name will not be reassigned, and let when it will. Both are block-scoped: code can use the name inside the nearest { } block where it was declared. var is function-scoped and has older hoisting behavior, so modern code generally avoids it.",
+    "realLife": "A labeled storage box keeps an item easy to find. A box placed inside one room should not be expected to exist in another room.",
+    "code": "const course = 'JavaScript'\nlet completed = 0\ncompleted = completed + 1\n\nif (completed > 0) {\n  const message = 'Started learning'\n  console.log(message, course)\n}\nconsole.log(completed)",
+    "output": "Started learning JavaScript\n1",
+    "happened": "course is bound to a constant name. completed can be reassigned. message exists only inside the if block, while completed and course can be read there because outer scopes are visible inside nested blocks.",
+    "lines": [
+      "const creates a block-scoped binding that cannot be reassigned.",
+      "let creates a block-scoped binding that can be reassigned.",
+      "The assignment updates completed from 0 to 1.",
+      "The if block creates a narrower scope for message.",
+      "Nested code can read names from outer scopes, but outer code cannot read inner names."
+    ],
+    "deepDive": [
+      {
+        "title": "A const binding is not deep-frozen",
+        "body": "const prevents assigning a new value to the variable name. For an object or array, it does not freeze the contents: const list = [] permits list.push(\"item\"), but list = [] is an error. Use immutability conventions or Object.freeze when you need stronger protection."
+      },
+      {
+        "title": "Scope and shadowing",
+        "body": "A function or block can declare a local name that hides an outer name with the same spelling; this is called shadowing. Too much shadowing makes it hard to tell which value is used. Keep variables near where they are needed and choose clear names."
+      },
+      {
+        "title": "Temporal dead zone",
+        "body": "let and const declarations are registered for their block but cannot be read before the declaration line runs. Reading them early throws a ReferenceError. This behavior catches ordering bugs that var can silently hide."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Use let for a changing value",
+        "explanation": "Choose let when the variable name must point to a new value later.",
+        "code": "let page = 1\npage = page + 1\nconsole.log(page)",
+        "output": "2",
+        "happened": "The binding page is reassigned from 1 to 2."
+      }
+    ],
+    "useWhen": "Use const by default when a name will not be reassigned; use let when it will. Avoid var in new code because its function scope and hoisting rules are easier to misuse.",
+    "compare": {
+      "leftTitle": "Declaration",
+      "rightTitle": "Reassignment",
+      "rows": [
+        [
+          "const total = 0",
+          "Not allowed: total = 1"
+        ],
+        [
+          "let count = 0",
+          "Allowed: count = count + 1"
+        ],
+        [
+          "Block scope",
+          "Name exists within nearest braces"
+        ]
+      ],
+      "diagram": "outer scope { inner block { local names } }"
+    },
+    "industry": "Local variables hold request data, component calculations, and temporary values. Narrow scope reduces accidental changes and makes functions easier to review.",
+    "tip": "Start with const. Change it to let only when the binding itself must point to another value.",
+    "mistakes": [
+      "Using var in new code without understanding its function scope.",
+      "Reassigning a const binding.",
+      "Trying to use a block variable after the closing brace.",
+      "Thinking const makes an object immutable."
+    ],
+    "exercises": [
+      {
+        "question": "Declare a const name and a let score, then increase score.",
+        "hint": "Use score = score + 1."
+      },
+      {
+        "question": "Create a variable inside an if block and try reading it outside.",
+        "hint": "Observe the ReferenceError; the name is block-scoped."
+      }
+    ]
+  }
+}

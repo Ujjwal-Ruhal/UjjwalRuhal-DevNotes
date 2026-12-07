@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "id": "js-dom-basics",
+    "title": "The DOM and selecting elements",
+    "category": "javascript",
+    "order": 28,
+    "tags": [
+      "dom",
+      "document",
+      "querySelector",
+      "browser"
+    ]
+  },
+  "lesson": {
+    "title": "The DOM and selecting elements",
+    "intro": "The DOM is the browser’s object representation of an HTML document.",
+    "what": "The browser parses HTML into a tree of nodes called the Document Object Model. JavaScript can select elements, read or change text, attributes, and classes. Use textContent for plain text and safe DOM methods for user-provided content. In React, normally describe UI in components and let React update the DOM.",
+    "realLife": "A family tree represents a document: a parent node contains children, and each child can contain more nodes.",
+    "code": "// Given: <p id=\"status\">Waiting</p>\nconst status = document.querySelector('#status')\nif (status) {\n  status.textContent = 'Ready'\n  status.classList.add('success')\n}",
+    "output": "The paragraph text changes to “Ready” and it receives the success class.",
+    "happened": "querySelector searches the current document for the first matching element. The null check handles a missing element. textContent updates its text, and classList adds a CSS class without replacing existing classes.",
+    "lines": [
+      "document represents the current HTML page.",
+      "querySelector uses a CSS selector and may return null.",
+      "The if check makes sure the element exists.",
+      "textContent sets plain text safely.",
+      "classList.add changes one class while retaining others."
+    ],
+    "deepDive": [
+      {
+        "title": "DOM selection and lifecycle",
+        "body": "A selector only finds elements that currently exist in the document. Running code before the HTML is parsed may return null. Script placement, DOMContentLoaded, or module loading order affects when elements exist."
+      },
+      {
+        "title": "Avoid unsafe HTML injection",
+        "body": "innerHTML parses a string as markup and can create cross-site scripting vulnerabilities if the string contains attacker-controlled content. Prefer textContent for text. Frameworks such as React also escape text expressions by default."
+      },
+      {
+        "title": "React owns its rendered tree",
+        "body": "Directly changing a DOM node that React manages can make the browser display disagree with React’s virtual description. Use state and props to request UI updates. Direct DOM APIs are still appropriate for integrations that React does not manage, usually through refs."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Create a text node safely",
+        "explanation": "textContent displays text without interpreting it as HTML markup.",
+        "code": "const message = document.createElement('p')\nmessage.textContent = 'Hello, learner'\ndocument.body.append(message)",
+        "output": "A paragraph reading Hello, learner is added to the page.",
+        "happened": "The browser creates a paragraph, fills its plain text, and appends it to body."
+      }
+    ],
+    "useWhen": "Use React state and JSX for DOM managed by React; use direct DOM methods for small browser scripts or integrations React does not own. Prefer textContent for plain text.",
+    "compare": {
+      "leftTitle": "Direct DOM code",
+      "rightTitle": "React UI code",
+      "rows": [
+        [
+          "Select a node and mutate it",
+          "Describe the desired output from state/props"
+        ],
+        [
+          "Imperative: how to change it",
+          "Declarative: what should appear"
+        ],
+        [
+          "Useful for small browser scripts/integrations",
+          "Preferred for React-managed UI"
+        ]
+      ],
+      "diagram": "HTML → browser DOM tree ← browser APIs\nReact state → React render → DOM updates"
+    },
+    "industry": "Browser scripts use the DOM for accessible enhancements, widgets, and integrations. React applications should mostly use declarative component rendering.",
+    "tip": "Always handle querySelector returning null and avoid inserting untrusted HTML.",
+    "mistakes": [
+      "Assuming a selector always finds an element.",
+      "Using innerHTML with user input.",
+      "Manually changing DOM nodes that React owns.",
+      "Changing text with innerHTML when textContent is enough."
+    ],
+    "exercises": [
+      {
+        "question": "Select a button by id and change its label.",
+        "hint": "Use querySelector and textContent after a null check."
+      },
+      {
+        "question": "Add a class without removing current classes.",
+        "hint": "Use element.classList.add(\"active\")."
+      }
+    ]
+  }
+}

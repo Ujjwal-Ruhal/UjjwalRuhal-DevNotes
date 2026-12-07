@@ -71,4 +71,23 @@ body:has(.sidebar.open) .topbar button.mobile-menu{display:grid!important;left:8
 @media(max-width:600px){.user-name{display:none}.user-actions{gap:0;flex-shrink:0}.signin-button{padding:7px 8px}}
 .topbar button.mobile-menu::before,.topbar button.mobile-menu::after{content:none!important;display:none!important}
 .topbar button.mobile-menu svg{display:block!important;visibility:visible!important;opacity:1!important;width:16px!important;height:16px!important;transform:none!important}
+.practice-review>p{margin:0 0 14px;color:#9ba7b4;font-size:12px;line-height:1.7}
+.practice-list{display:grid;gap:13px;padding:0;list-style:none}
+.practice-card{min-width:0;padding:15px;border:1px solid #293440;border-radius:8px;background:#111820}
+.practice-card>strong{display:block;color:#dce5ed;font-size:13px;line-height:1.6;margin-bottom:10px}
+.practice-card textarea{display:block;width:100%;min-height:88px;resize:vertical;padding:10px 11px;border:1px solid #303b47;border-radius:6px;background:#0e1319;color:#e6edf3;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none}
+.practice-card textarea:focus{border-color:#3a9a70;box-shadow:0 0 0 3px #2fbe831c}
+.practice-card textarea::placeholder{color:#718090}
+.practice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}
+.practice-actions .text-button{display:inline-block;margin:0}
+.practice-check{padding:7px 10px;border:1px solid #328760;border-radius:6px;background:#173126;color:#62e2a8;font-size:11px}
+.practice-check:hover{background:#204532}
+.practice-feedback,.practice-hint,.practice-model{margin:10px 0 0!important;padding:9px 10px;border:1px solid #303b47;border-radius:6px;background:#151b23;font-size:12px!important;line-height:1.6!important;overflow-wrap:anywhere}
+.practice-feedback.correct{border-color:#286548;background:#12221b;color:#67dfa7}
+.practice-feedback.incorrect{border-color:#75552a;background:#211b12;color:#f0bd68}
+.practice-hint strong,.practice-model strong{color:#dfe7ef}
+.topic-terms{min-width:680px}
+.topic-terms th:first-child{min-width:145px}
+.topic-terms td{vertical-align:top;line-height:1.65}
+@media(max-width:420px){.practice-card{padding:11px}.practice-actions{gap:9px}.practice-card textarea{min-height:78px}}
 body:has(.sidebar.open) .topbar button.mobile-menu svg{transform:rotate(45deg)!important}

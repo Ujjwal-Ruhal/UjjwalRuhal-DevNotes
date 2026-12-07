@@ -1,3 +1,8 @@
 import WebFundamentalsLesson from '../../components/WebFundamentalsLesson.jsx'
-export const metadata = { id: 'css-custom-properties', title: 'Custom properties and theming', category: 'css', order: 11, tags: ['CSS', 'custom properties', 'theming'] }
-export default function CssCustomProperties() { return <WebFundamentalsLesson id="css-custom-properties"/> }
+import fundamentals from '../data/web-fundamentals.json'
+
+export const metadata = fundamentals.topicMetadata['css-custom-properties']
+
+export default function CssCustomProperties() {
+  return <WebFundamentalsLesson id="css-custom-properties"/>
+}

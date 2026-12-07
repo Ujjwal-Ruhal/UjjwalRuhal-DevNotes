@@ -1,19 +1,8 @@
-// What this file does: Teaches fetch for HTTP requests. Why we need it: Browser apps exchange data with servers. How it connects: Promises and async/await make request timing manageable.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'js-fetch-api', title: 'Fetch API and HTTP responses', category: 'javascript', order: 25, tags: ['fetch', 'http', 'api', 'request', 'response'] }
-const lesson = {
-  title: 'Fetch API and HTTP responses', intro: 'fetch sends an HTTP request and returns a Promise for the response.',
-  what: 'fetch(url) resolves when response headers arrive. HTTP errors such as 404 usually do not reject the Promise, so check response.ok yourself. Reading JSON is another asynchronous step: await response.json(). Network errors, non-success statuses, and invalid JSON need useful error handling.',
-  realLife: 'A parcel tracking app requests the latest delivery status, checks whether the tracking service accepted the request, then reads its response details.',
-  code: `async function loadUser() {\n  const response = await fetch('/api/user')\n  if (!response.ok) {\n    throw new Error('Request failed: ' + response.status)\n  }\n  const user = await response.json()\n  return user\n}\n// A real page calls loadUser() and handles its result or error.`, output: 'Success: resolves to the parsed user object.\nHTTP error: throws with the response status.\nNetwork or JSON error: rejects and must also be handled.',
-  happened: 'The function waits for the response headers, checks the HTTP status, waits again while parsing JSON, and returns the resulting JavaScript value. The caller should use try/catch or a rejection handler.',
-  lines: ['async makes the function return a Promise.', 'fetch starts an HTTP request and returns a Promise for Response.', 'response.ok is true for successful HTTP status codes (200–299).', 'response.json() asynchronously parses the response body.', 'return sends the parsed data back through the function Promise.'],
-  deepDive: [{ title: 'HTTP failure is different from network failure', body: 'A 404 response is still a completed HTTP exchange, so fetch resolves with a Response. A disconnected network may reject. Check response.ok to handle HTTP status failures, and catch rejected requests to handle network or parsing failures.' }, { title: 'Request method and body', body: 'For JSON writes, set method to POST or PATCH, add Content-Type: application/json, and stringify the body. Do not send secrets in URLs because URLs may appear in logs and browser history. Use HTTPS outside local development.' }, { title: 'Cancellation and stale requests', body: 'AbortController can cancel work when a user leaves a page or starts a newer search. In React, clean up the request or ignore stale results so an older response does not overwrite newer data.' }],
-  examples: [{"title": "Send JSON with fetch", "explanation": "Set the method, content type, and serialized body for a JSON write request.", "code": "const response = await fetch('/api/topics', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ title: 'Props' })\n})\nconsole.log(response.ok)", "output": "true when the server returns a 2xx status", "happened": "fetch sends the request; check response.ok because HTTP errors do not normally reject."}],
-  useWhen: "Use GET for reading, POST/PATCH for writes, and check response.ok for HTTP status. Use AbortController when a request should stop after navigation or a newer search.",
-  compare: { leftTitle: 'fetch stage', rightTitle: 'What it yields', rows: [['await fetch(url)', 'Response metadata and body stream'], ['check response.ok', 'Whether HTTP status indicates success'], ['await response.json()', 'Parsed JavaScript value']], diagram: 'request → response headers → status check → parse body → use validated data' },
-  industry: 'Frontends use HTTP APIs for account data, search, reports, and saved records. Production apps also need loading states, error states, validation, authentication, and request cancellation.', tip: 'Validate the shape of JSON at the boundary; a successful status does not guarantee the payload has the fields your UI expects.',
-  mistakes: ['Forgetting to check response.ok.', 'Using response.json() without awaiting it.', 'Assuming every response body is valid JSON.', 'Ignoring loading, retry, and cancellation behavior.'],
-  exercises: [{ question: 'Fetch a JSON URL and log the parsed object.', hint: 'Await fetch, check ok, then await response.json().' }, { question: 'Send JSON with POST.', hint: 'Set method, Content-Type header, and body: JSON.stringify(data).' }],
+import content from '../data/javascript/js-fetch-api.json'
+
+export const metadata = content.metadata
+
+export default function FetchApiLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function FetchApiTopic() { return <StructuredLesson lesson={lesson}/> }

@@ -1,40 +1,8 @@
-// What this file does: Gives beginners a reference for common programming symbols and code notation. Why we need it: Knowing names and roles makes examples easier to read and explain. How it connects: The symbols appear throughout JavaScript and JSX lessons.
-import { Callout, CodeWithOutput, CommonMistakes, Exercises, RealLifeExample, Section, TopicLayout } from '../../components/TopicParts.jsx'
-export const metadata = { id: 'js-programming-basics', title: 'Programming basics: symbols and syntax', category: 'javascript', order: 31, tags: ['symbols', 'syntax', 'punctuation', 'operators', 'beginner', 'programming basics'] }
-const symbols = [
-  ['( )', 'Parentheses', 'Group an expression, hold function parameters, or call a function.', '(price * count) / 2'],
-  ['{ }', 'Curly braces', 'Create a code block, an object, or a JavaScript expression inside JSX.', 'if (ready) { start() }'],
-  ['[ ]', 'Square brackets', 'Create an array, read an index, or read a computed object key.', 'colors[0]'],
-  ['< >', 'Angle brackets', 'In JSX they open/close tags; in JavaScript they compare numbers.', '<h1>Hello</h1>  or  score < 10'],
-  ['.', 'Dot', 'Read a property or method whose name is known.', 'user.name'],
-  ['?.', 'Optional chaining', 'Safely continue a property read when a value may be null or undefined.', 'user.profile?.city'],
-  ['??', 'Nullish coalescing', 'Choose a fallback only for null or undefined; keep valid 0, false, and empty text.', 'count ?? 0'],
-  ['...', 'Spread / rest', 'Spread expands values; rest gathers remaining values. The surrounding syntax decides which job it does.', '[...items, next]'],
-  ['=>', 'Arrow', 'Separates arrow-function parameters from the function body.', 'n => n * 2'],
-  ['=', 'Assignment', 'Store a value in a variable or property.', 'let total = 0'],
-  ['=== / !==', 'Strict equality / inequality', 'Compare both value and type without loose conversion.', 'age === 18'],
-  ['+ - * / %', 'Arithmetic operators', 'Add, subtract, multiply, divide, and find a remainder.', '17 % 5  // 2'],
-  ['&& / || / !', 'Logical AND / OR / NOT', 'Combine conditions or invert a truthy/falsy value.', 'isReady && begin()'],
-  ['? :', 'Ternary operator', 'Choose one of two expressions from a condition.', 'online ? "Ready" : "Offline"'],
-  [':', 'Colon', 'Separate a property name from its value, or divide the two choices in a ternary.', '{ name: "Mina" }'],
-  [',', 'Comma', 'Separate function arguments, array items, or object properties.', 'send(name, email)'],
-  [';', 'Semicolon', 'Mark the end of a statement. JavaScript can insert many semicolons automatically, but consistent style matters.', 'const done = true;'],
-  ['\' \' / " "', 'Single / double quotes', 'Create ordinary strings. Use one project style consistently.', 'const city = "Pune"'],
-  ['` ` and ${}', 'Backticks and interpolation', 'Create a template literal and insert JavaScript expressions into text.', '`Hello, ${name}`'],
-  ['//', 'Line comment', 'Write an explanation that continues to the end of the line.', '// save the new total'],
-  ['/* */', 'Block comment', 'Write a comment that can span multiple lines.', '/* setup steps */'],
-  ['#', 'Hash/private field marker', 'Inside a JavaScript class, # declares a private field; it is not a comment marker there.', 'this.#balance'],
-]
-const code = `const learner = { name: 'Mina', score: 17 }\nconst nextScore = learner.score + 3\nconst label = nextScore >= 20 ? 'Ready' : 'Keep going'\nconsole.log(\`${'${learner.name}'}: ${'${label}'}\`)`
-// Input: none. Output: a compact reference table for the punctuation and operators used in the learning path.
-export default function ProgrammingBasicsTopic() { return <TopicLayout title="Programming basics: symbols and syntax" intro="Learn the names and jobs of common symbols so code examples feel like readable sentences.">
-  <Section title="1. What is it?"><p>Programming symbols are punctuation and operators with special meaning. Some form the structure of code (like braces and commas); others perform work (like <code>+</code> and <code>===</code>). The same symbol can mean different things in different contexts—for example, <code>&lt;</code> compares numbers in JavaScript but opens a JSX tag when used as markup.</p></Section>
-  <RealLifeExample>A recipe uses punctuation to show where a step ends, what belongs together, and which choice to make. Programming syntax does the same job for instructions that a computer follows exactly.</RealLifeExample>
-  <Section title="2. Example + output"><CodeWithOutput code={code} output="Mina: Ready" happened="The braces group object properties. Dot reads score. Plus adds 3. The comparison checks whether the result is at least 20. The question mark and colon choose one label, and the template literal inserts name and label into the output."/></Section>
-  <Section title="More examples"><div className="more-examples"><div className="more-example"><h3>Read an array and call a method</h3><p>Square brackets select an item; parentheses call a function or method.</p><CodeWithOutput code={`const topics = ['Props', 'State']\nconsole.log(topics[1].toUpperCase())`} output="STATE" happened="topics[1] selects the second item because array indexes start at zero. toUpperCase() calls a string method."/></div><div className="more-example"><h3>Compare an optional value</h3><p>Optional chaining and nullish fallback work together when a field may be missing.</p><CodeWithOutput code={`const user = {}\nconst city = user.profile?.city ?? 'Unknown'\nconsole.log(city)`} output="Unknown" happened="profile is missing, so ?. returns undefined instead of throwing. ?? then supplies the fallback text."/></div></div></Section>
-  <Section title="3. Common symbols reference"><div className="table-wrap"><table className="compare-table symbols-table"><thead><tr><th>Symbol</th><th>Name</th><th>What it does</th><th>Example</th></tr></thead><tbody>{symbols.map(([symbol, name, use, example]) => <tr key={symbol}><td><code>{symbol}</code></td><td>{name}</td><td>{use}</td><td><code>{example}</code></td></tr>)}</tbody></table></div></Section>
-  <Section title="4. How to read a line of code"><ol className="explain-list"><li>Read names first: variables like <code>learner</code> and <code>score</code> hold values.</li><li>Look for punctuation boundaries: parentheses group, braces contain a block/object, and brackets index an array.</li><li>Find the operator: it tells you whether values are assigned, compared, combined, or transformed.</li><li>Read left to right, respecting parentheses and operator precedence. Add parentheses when grouping is not obvious.</li><li>Check whether a symbol is JavaScript or JSX syntax based on where it appears.</li></ol></Section>
-  <Section title="5. Which form should I use?"><p>Use the simplest syntax that clearly shows your intent. Prefer <code>===</code> for comparisons, <code>??</code> when only missing values need a fallback, parentheses for clear grouping, and template literals when inserting variables into text. Choose JSX tags only for describing React UI; use comparison operators in ordinary JavaScript expressions.</p><Callout>Symbols are context-sensitive: the same mark can have a different role in another language or even another part of JavaScript.</Callout></Section>
-  <CommonMistakes items={['Confusing = (assignment) with === (comparison).', 'Using || when 0, false, or an empty string is a valid value.', 'Forgetting that array positions start at 0.', 'Mixing JSX tag brackets with JavaScript less-than comparisons.', 'Assuming ... always means the same thing; it spreads or gathers based on its position.']}/>
-  <Exercises items={[{ question: 'Name the symbol in count % 2 and explain its result for count = 5.', hint: 'It is the remainder operator; 5 divided by 2 leaves 1.' }, { question: 'Rewrite a greeting using a template literal.', hint: 'Use backticks and put the variable inside ${...}.' }, { question: 'Explain what user?.profile?.city ?? "Unknown" does.', hint: 'Read safely through missing fields, then use a fallback only for nullish values.' }]}/>
-</TopicLayout> }
+import StructuredLesson from '../../components/StructuredLesson.jsx'
+import content from '../data/javascript/js-programming-basics.json'
+
+export const metadata = content.metadata
+
+export default function ProgrammingBasicsTopic() {
+  return <StructuredLesson lesson={content.lesson}/>
+}

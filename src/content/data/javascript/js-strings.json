@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "id": "js-strings",
+    "title": "Strings and template literals",
+    "category": "javascript",
+    "order": 9,
+    "tags": [
+      "string",
+      "template literal",
+      "text",
+      "javascript"
+    ]
+  },
+  "lesson": {
+    "title": "Strings and template literals",
+    "intro": "Strings hold text, and template literals make it easier to combine text with values.",
+    "what": "A string is a sequence of text characters written with quotes or backticks. Strings are immutable: methods such as toUpperCase and trim return new strings. Template literals use backticks and ${...} to insert an expression into text.",
+    "realLife": "A message template says “Hello, [name]” and fills the blank using the person’s name.",
+    "code": "const name = 'Asha'\nconst city = 'Delhi'\nconst message = `Hello, ${name}! Welcome to ${city}.`\nconsole.log(message)\nconsole.log('  learn JS  '.trim().toUpperCase())",
+    "output": "Hello, Asha! Welcome to Delhi.\nLEARN JS",
+    "happened": "The template literal evaluates name and city inside its placeholders. trim removes surrounding whitespace and toUpperCase returns another string in capital letters.",
+    "lines": [
+      "Single and double quotes create ordinary strings.",
+      "Backticks create template literals.",
+      "${name} evaluates the expression and inserts the result.",
+      "trim returns a new string with edge whitespace removed.",
+      "toUpperCase returns a new uppercase string; the original remains unchanged."
+    ],
+    "deepDive": [
+      {
+        "title": "Strings are immutable",
+        "body": "Methods do not edit a string in place. Store the returned value if you want to keep the transformed text: const clean = input.trim(). This helps avoid unexpected shared mutation."
+      },
+      {
+        "title": "Text length and indexing",
+        "body": "A string has a length and can be indexed, but JavaScript string indexing uses UTF-16 code units. Some visible symbols, such as emoji, use more than one code unit. For everyday text processing methods are fine; for user-perceived characters, use Intl.Segmenter or a library designed for Unicode."
+      },
+      {
+        "title": "Treat untrusted text safely",
+        "body": "Do not build HTML by concatenating user text and injecting it into a page. In React render a string as text, or use safe DOM text APIs. For search, normalize case intentionally with toLowerCase and consider locale rules."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Trim and normalize a search phrase",
+        "explanation": "String methods return new strings, so chain them or store the result.",
+        "code": "const raw = '  React Hooks  '\nconst search = raw.trim().toLowerCase()\nconsole.log(search)",
+        "output": "react hooks",
+        "happened": "trim removes edge spaces and toLowerCase returns a lowercase string."
+      }
+    ],
+    "useWhen": "Use quotes for ordinary text and backticks when inserting expressions or writing multiline text. Use text-safe rendering rather than building HTML from strings.",
+    "compare": {
+      "leftTitle": "Ordinary string",
+      "rightTitle": "Template literal",
+      "rows": [
+        [
+          "Quoted with single or double marks",
+          "Quoted with backticks"
+        ],
+        [
+          "Use + to combine values",
+          "Use ${expression} placeholders"
+        ],
+        [
+          "One-line or escaped newlines",
+          "Can contain multiple lines"
+        ]
+      ],
+      "diagram": "text template + values → final display string"
+    },
+    "industry": "Strings appear in labels, search, logs, emails, and API payloads. Validation should check meaningful rules rather than relying on one fragile regular expression.",
+    "tip": "Trim user input before validation when surrounding spaces should not matter; do not silently change data when spaces are meaningful.",
+    "mistakes": [
+      "Using single quotes around ${name} and expecting interpolation.",
+      "Assuming trim changes the original variable.",
+      "Concatenating untrusted text into HTML.",
+      "Assuming every visible character has string length one."
+    ],
+    "exercises": [
+      {
+        "question": "Build a sentence using a name and favorite language.",
+        "hint": "Use backticks and ${variable}."
+      },
+      {
+        "question": "Make a search term lowercase and remove extra edge spaces.",
+        "hint": "Chain trim() and toLowerCase()."
+      }
+    ]
+  }
+}

@@ -1,3 +1,8 @@
 import WebFundamentalsLesson from '../../components/WebFundamentalsLesson.jsx'
-export const metadata = { id: 'html-images-and-media', title: 'Images and media', category: 'html', order: 4, tags: ['HTML', 'images', 'media', 'alt'] }
-export default function HtmlImagesAndMedia() { return <WebFundamentalsLesson id="html-images-and-media"/> }
+import fundamentals from '../data/web-fundamentals.json'
+
+export const metadata = fundamentals.topicMetadata['html-images-and-media']
+
+export default function HtmlImagesAndMedia() {
+  return <WebFundamentalsLesson id="html-images-and-media"/>
+}

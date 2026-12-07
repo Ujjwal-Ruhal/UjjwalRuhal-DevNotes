@@ -1,3 +1,8 @@
 import WebFundamentalsLesson from '../../components/WebFundamentalsLesson.jsx'
-export const metadata = { id: 'css-flexbox', title: 'Flexbox layouts', category: 'css', order: 5, tags: ['CSS', 'Flexbox', 'layout'] }
-export default function CssFlexbox() { return <WebFundamentalsLesson id="css-flexbox"/> }
+import fundamentals from '../data/web-fundamentals.json'
+
+export const metadata = fundamentals.topicMetadata['css-flexbox']
+
+export default function CssFlexbox() {
+  return <WebFundamentalsLesson id="css-flexbox"/>
+}

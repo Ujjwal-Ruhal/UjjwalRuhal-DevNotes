@@ -18,7 +18,12 @@ export default function TopicPage({ topic }) {
   const { completed, toggleCompleted, saved, toggleSaved } = useProgress()
   const { user } = useAuth(); const [saving, setSaving] = useState(false); const [actionError, setActionError] = useState('')
   const Lesson = topic.Component
-  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [topic.id])
+  useEffect(() => {
+    // The lesson reader is the scrolling element; window.scrollTo alone does not reset it.
+    const reader = document.querySelector('.main-content')
+    reader?.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [topic.id])
   useEffect(() => { if (user) api.post('/learning/activity/visit', { topicId: topic.id }).catch(() => {}) }, [topic.id, user?.id])
   async function changeProgress(action) { setSaving(true); setActionError(''); try { await action(topic.id) } catch { setActionError('Sign in to save this change, then try again.') } finally { setSaving(false) } }
   return <div className="topic-page"><div className="topic-actions"><span>{topic.categoryTitle} <span className="dot">·</span> {String(topic.order).padStart(2, '0')}</span><div><button className={`icon-action ${saved.includes(topic.id) ? 'selected' : ''}`} onClick={() => changeProgress(toggleSaved)} disabled={saving} aria-label={saved.includes(topic.id) ? 'Remove bookmark' : 'Bookmark topic'}><Bookmark size={16}/></button><button className={`complete-button ${completed.includes(topic.id) ? 'done' : ''}`} onClick={() => changeProgress(toggleCompleted)} disabled={saving}>{completed.includes(topic.id) ? <Check size={15}/> : null}{completed.includes(topic.id) ? 'Completed' : 'Mark complete'}</button></div></div>

@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "id": "js-arrow-functions",
+    "title": "Arrow functions",
+    "category": "javascript",
+    "order": 8,
+    "tags": [
+      "arrow",
+      "function",
+      "callback",
+      "javascript"
+    ]
+  },
+  "lesson": {
+    "title": "Arrow functions",
+    "intro": "An arrow function is a compact function form that uses `=>`.",
+    "what": "An arrow function stores steps under a name or passes them to another function. When it has one expression, JavaScript can return that expression directly.",
+    "realLife": "A short instruction card can say “price times quantity” instead of writing a long paragraph for the same small calculation.",
+    "code": "const double = (number) => number * 2\nconsole.log(double(4))",
+    "language": "javascript",
+    "output": "8",
+    "happened": "The input number is 4. The arrow function multiplies it by 2 and returns 8. console.log prints that result.",
+    "lines": [
+      "number is the function input (parameter).",
+      "The arrow separates the inputs from the function body.",
+      "A single expression after the arrow is returned automatically.",
+      "If you add curly braces, write return yourself or the result is undefined."
+    ],
+    "deepDive": [
+      {
+        "title": "Lexical this",
+        "body": "Arrow functions do not create their own this. They read this from the surrounding scope where they were created. This makes them useful as callbacks inside class methods, but often a poor choice for object methods that need the object as this."
+      },
+      {
+        "title": "Return forms",
+        "body": "An expression body such as x => x * 2 returns automatically. A block body uses braces and must write return explicitly. Returning an object literal from an expression body requires parentheses so braces are not mistaken for a function block."
+      },
+      {
+        "title": "Function differences",
+        "body": "Arrow functions cannot be called with new and do not have their own arguments object. Use a normal function when you need a constructor, a dynamic this, or a method with its own receiver."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Write the same calculation three ways",
+        "explanation": "Use a declaration for a reusable named function; use an expression when assigning behavior as a value; use an arrow for concise callbacks or lexical this.",
+        "code": "function doubleA(n) { return n * 2 }\nconst doubleB = function (n) { return n * 2 }\nconst doubleC = (n) => n * 2\nconsole.log(doubleA(3), doubleB(3), doubleC(3))",
+        "output": "6 6 6",
+        "happened": "All three call forms return the same value. Their hoisting and this behavior differ, so choose based on use rather than length alone."
+      }
+    ],
+    "useWhen": "Use an arrow for short callbacks and when lexical this is desired; use a function declaration for a clear reusable named function or when hoisting helps; use a regular function expression when a function value needs its own dynamic this. Arrow functions cannot be constructors.",
+    "compare": {
+      "leftTitle": "Arrow function",
+      "rightTitle": "Function declaration",
+      "rows": [
+        [
+          "Can return one expression without return",
+          "Uses the function keyword and a named body"
+        ],
+        [
+          "Does not create its own this value",
+          "Has its own this based on how it is called"
+        ]
+      ],
+      "diagram": "input → arrow function → returned value"
+    },
+    "industry": "Arrow functions are common in array callbacks, event handlers, and short data transformations.",
+    "tip": "Use a named function when it makes a longer operation easier to understand.",
+    "mistakes": [
+      "Using curly braces and forgetting return.",
+      "Using an arrow for an object method that needs its own this.",
+      "Making a function so short that its purpose becomes unclear."
+    ],
+    "exercises": [
+      {
+        "question": "Write a function that triples a number.",
+        "hint": "Return number * 3."
+      },
+      {
+        "question": "Rewrite a two-line function with curly braces.",
+        "hint": "Use { return ... } after the arrow."
+      }
+    ]
+  }
+}

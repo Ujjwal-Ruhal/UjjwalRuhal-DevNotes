@@ -1,19 +1,8 @@
-// What this file does: Explains the useRef Hook. Why we need it: Components sometimes need a DOM reference or a value that persists without rerendering. How it connects: Ref values complement state for non-visual data.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'react-use-ref', title: 'useRef and DOM references', category: 'react', order: 15, tags: ['useRef', 'ref', 'DOM', 'Hook'] }
-const lesson = {
-  title: 'useRef and DOM references', intro: 'useRef stores a persistent mutable value without asking React to rerender when it changes.',
-  what: 'useRef(initialValue) returns the same ref object across renders. Its current property can hold a DOM node or non-visual value such as a timer ID. Updating ref.current does not trigger a render. Use state for values that should appear in the UI, and refs for values React does not need to display.',
-  realLife: 'A bookmark keeps your place in a book without rewriting the page each time you move it.',
-  code: `import { useRef } from 'react'\n\nfunction SearchBox() {\n  const inputRef = useRef(null)\n  function focusInput() {\n    inputRef.current?.focus()\n  }\n  return (\n    <>\n      <input ref={inputRef} />\n      <button onClick={focusInput}>Focus search</button>\n    </>\n  )\n}`, language: 'jsx', output: 'Clicking “Focus search” places the cursor in the input.',
-  happened: 'React assigns the input DOM node to inputRef.current after rendering. The event handler reads that node and calls its focus method. The ref object remains stable between renders.',
-  lines: ['useRef(null) creates a stable object with a current property.', 'ref={inputRef} asks React to put the input DOM node in current.', 'The button event runs only after a click.', 'Optional chaining handles the brief case when current is null.', 'Changing current does not rerender the component.'],
-  deepDive: [{ title: 'Refs versus state', body: 'Changing state schedules a render; changing ref.current does not. If the screen should show a changed value, use state. If the value is only needed by an event handler or browser API, a ref can avoid unnecessary renders.' }, { title: 'DOM refs are assigned by React', body: 'A DOM ref is null before the node is mounted and after it is removed. Access it in an event handler or an effect, not during render. React also supports callback refs for more advanced setup/cleanup.' }, { title: 'Do not use refs to bypass React', body: 'Reading or changing DOM nodes manually can conflict with React’s declarative rendering. Use refs for focus, measurement, media controls, and third-party integrations, while keeping normal content driven by props and state.' }],
-  useWhen: "Use state if a value should change rendered UI; use a ref for a DOM node or persistent value that does not itself need to trigger rendering.",
-  examples: [{"title": "Store a timeout handle", "explanation": "A second short example showing the same topic in another practical situation.", "language": "jsx", "code": "const timeoutRef = useRef(null)\ntimeoutRef.current = setTimeout(save, 1000)", "output": "The timeout ID persists in the ref without causing a render.", "happened": "Refs are suitable for non-visual values that survive renders."}],
-  compare: { leftTitle: 'useState', rightTitle: 'useRef', rows: [['Changing it requests a rerender', 'Changing current does not rerender'], ['Use for values visible in UI', 'Use for DOM nodes or persistent non-visual values'], ['Update with setter function', 'Read or write ref.current']], diagram: 'state setter → React render\nref.current = value → stored value only' },
-  industry: 'Refs focus fields, store timeout IDs, coordinate animations, measure layout, and connect React to non-React widgets.', tip: 'If users should see a value change, it is probably state rather than a ref.',
-  mistakes: ['Expecting ref.current updates to refresh the UI.', 'Reading a DOM ref before React assigns it.', 'Using refs for all state to avoid learning rerenders.', 'Directly editing React-managed DOM content through a ref.'],
-  exercises: [{ question: 'Focus an input when a button is clicked.', hint: 'Use useRef(null), attach it to input, call current.focus().' }, { question: 'Store an interval ID without displaying it.', hint: 'Assign the returned ID to intervalRef.current.' }],
+import content from '../data/react/react-use-ref.json'
+
+export const metadata = content.metadata
+
+export default function UseRefLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function UseRefTopic() { return <StructuredLesson lesson={lesson}/> }

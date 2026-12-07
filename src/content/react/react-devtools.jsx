@@ -1,19 +1,8 @@
-// What this file does: Shows what React Developer Tools helps you inspect. Why we need it: It makes component props and state easier to understand while debugging. How it connects: This lesson is automatically registered from its file.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'react-devtools', title: 'React Developer Tools', category: 'react', order: 31, tags: ['devtools', 'debugging', 'components', 'props'] }
-const lesson = {
-  title: 'React Developer Tools', intro: 'React Developer Tools adds Components and Profiler panels to browser DevTools.',
-  what: 'The Components panel shows the React component tree, props, and current state. The Profiler records rendering work so you can find slow updates.',
-  realLife: 'A building plan shows which rooms connect. A measuring tool shows which part takes the most time to use.',
-  code: `function Greeting({ name }) {\n  return <h2>Hello, {name}!</h2>\n}\n\nfunction App() {\n  return <Greeting name="Mira" />\n}`, language: 'jsx', output: 'Components tree: App → Greeting\nGreeting props: name = “Mira”',
-  happened: 'The tool reads React’s development information. Select Greeting in Components to inspect its props; the code itself does not print this tree.',
-  lines: ['App renders Greeting as its child.', 'The name prop is passed with the text Mira.', 'Select a component in the Components panel to inspect its props and hooks.', 'The Profiler records render timing when you start a recording.'],
-  deepDive: [{"title": "Component tree inspection", "body": "The Components panel shows React components, props, state, and context. Select the component responsible for a visible value instead of guessing from the DOM alone."}, {"title": "Profiler workflow", "body": "Record a specific interaction in the Profiler, inspect which components rendered and how long they took, make one change, and record again. Rendering is not automatically a performance problem."}, {"title": "Protect private information", "body": "DevTools can display props and state, so avoid storing secrets such as passwords or session tokens in React state. Do not share recordings that expose private user data."}],
-  useWhen: "Use Components to inspect props/state and Profiler to measure renders. Do not treat every render as a performance bug.",
-  examples: [{"title": "Inspect state while using a component", "explanation": "A second short example showing the same topic in another practical situation.", "language": "jsx", "code": "function Counter() {\n const [count, setCount] = useState(0)\n return <button onClick={() => setCount(n => n + 1)}>{count}</button>\n}", "output": "DevTools can show Counter and its count Hook value.", "happened": "Select the component in the Components panel and inspect its state."}],
-  compare: { leftTitle: 'Components panel', rightTitle: 'Profiler panel', rows: [['Inspects tree, props, and hooks', 'Inspects render timing and updates'], ['Useful for finding wrong values', 'Useful for investigating performance']], diagram: 'App → Greeting(name="Mira")' },
-  industry: 'Developers use these panels to trace UI bugs and investigate unnecessary rendering.', tip: 'Use development tools locally; production builds usually remove helpful debug details.',
-  mistakes: ['Changing data in DevTools and assuming the change is saved in app code.', 'Profiling before you can reproduce the slow interaction.', 'Confusing the React tree with the raw HTML DOM tree.'],
-  exercises: [{ question: 'Find the Greeting component in Components.', hint: 'Open browser DevTools and choose the Components panel.' }, { question: 'Inspect its name prop.', hint: 'Select Greeting and expand its props.' }],
+import content from '../data/react/react-devtools.json'
+
+export const metadata = content.metadata
+
+export default function ReactDevtoolsLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function ReactDevToolsTopic() { return <StructuredLesson lesson={lesson}/> }

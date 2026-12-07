@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "id": "js-map-set",
+    "title": "Map and Set collections",
+    "category": "javascript",
+    "order": 18,
+    "tags": [
+      "Map",
+      "Set",
+      "collection",
+      "unique",
+      "key"
+    ]
+  },
+  "lesson": {
+    "title": "Map and Set collections",
+    "intro": "Map stores key/value pairs; Set stores unique values.",
+    "what": "Map supports keys of any value type and preserves insertion order. Set stores each value at most once and is useful for membership checks and deduplication. Both have explicit add/set, get/has, delete, and iteration APIs.",
+    "realLife": "A library uses a map from member IDs to accounts and a set to record which IDs are currently checked in.",
+    "code": "const visits = new Map()\nvisits.set('react-props', 2)\nvisits.set('react-use-state', 4)\nconst completed = new Set(['react-props', 'react-props'])\nconsole.log(visits.get('react-use-state'))\nconsole.log(completed.size, completed.has('react-props'))",
+    "output": "4\n1 true",
+    "happened": "Map stores a visit count under each topic key. Set removes the duplicate props value automatically, so its size is one. has checks membership.",
+    "lines": [
+      "new Map creates an empty key/value collection.",
+      "set(key, value) stores or replaces the value.",
+      "get(key) reads a value and returns undefined if missing.",
+      "new Set removes duplicate values.",
+      "size reports entry count; has checks for membership."
+    ],
+    "deepDive": [
+      {
+        "title": "Key equality",
+        "body": "Map keys use SameValueZero equality. Object keys are compared by identity, not by matching their fields, so two separate {id: 1} objects are different keys. Strings and numbers are distinct keys, which avoids some object-key conversion problems."
+      },
+      {
+        "title": "When to choose which structure",
+        "body": "Use an array for ordered items you transform or render. Use an object for a fixed record with named fields. Use Map for dynamic key/value lookup and Set for uniqueness or membership. Convert with [...map] or [...set] when an array is needed."
+      },
+      {
+        "title": "WeakMap and WeakSet",
+        "body": "WeakMap and WeakSet only accept object keys/values and do not keep those objects alive just because they are stored in the collection. They are useful for metadata tied to object lifetime, but cannot be iterated or inspected like normal collections."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Remove duplicate values",
+        "explanation": "A Set is a concise way to keep unique primitive values.",
+        "code": "const unique = [...new Set(['js', 'react', 'js'])]\nconsole.log(unique.join(', '))",
+        "output": "js, react",
+        "happened": "Set stores js once; spreading it converts the collection back to an array."
+      }
+    ],
+    "useWhen": "Use Map for dynamic key/value lookup and Set for unique values or membership. Use arrays for ordered data you need to transform or render.",
+    "compare": {
+      "leftTitle": "Map",
+      "rightTitle": "Set",
+      "rows": [
+        [
+          "Key maps to a value",
+          "Value is present or absent"
+        ],
+        [
+          "get / set",
+          "has / add"
+        ],
+        [
+          "Unique keys",
+          "Unique values"
+        ]
+      ],
+      "diagram": "Map: key → value\nSet: { unique value, unique value }"
+    },
+    "industry": "Maps cache calculated values by IDs; sets track selected records, permissions, or already-seen items. They make collection intent explicit.",
+    "tip": "For a large list, a Set can make repeated membership checks clearer and typically faster than scanning an array each time.",
+    "mistakes": [
+      "Using map[key] instead of map.get(key).",
+      "Expecting two object keys with equal fields to be the same key.",
+      "Confusing Set with an array that preserves duplicates.",
+      "Trying to JSON.stringify a Map directly and expecting its entries."
+    ],
+    "exercises": [
+      {
+        "question": "Remove duplicate numbers from an array using Set.",
+        "hint": "Use [...new Set(numbers)]."
+      },
+      {
+        "question": "Count how many times each word appears with Map.",
+        "hint": "Read current count with get, then set count + 1."
+      }
+    ]
+  }
+}

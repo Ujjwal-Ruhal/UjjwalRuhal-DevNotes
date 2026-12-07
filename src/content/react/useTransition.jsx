@@ -1,19 +1,8 @@
-// What this file does: Introduces useTransition for non-urgent state updates. Why we need it: Heavy UI updates should not block urgent interactions. How it connects: React can prioritize responsive input over expensive rendering.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'react-use-transition', title: 'useTransition and responsive updates', category: 'react', order: 21, tags: ['useTransition', 'transition', 'pending', 'performance'] }
-const lesson = {
-  title: 'useTransition and responsive updates', intro: 'useTransition marks some state updates as non-urgent so React can keep urgent interactions responsive.',
-  what: 'useTransition returns isPending and startTransition. Wrap a state update that can wait, such as rendering a large filtered result set, in startTransition. Urgent work like updating the text currently typed should remain immediate. A transition does not make CPU work faster; it lets React prioritize and interrupt rendering work.',
-  realLife: 'A clerk answers a person at the counter immediately while placing a large report in a background work queue.',
-  code: `const [query, setQuery] = useState('')\nconst [filter, setFilter] = useState('')\nconst [isPending, startTransition] = useTransition()\n\nfunction handleChange(event) {\n  const next = event.target.value\n  setQuery(next)\n  startTransition(() => {\n    setFilter(next)\n  })\n}`, language: 'jsx', output: 'The input query updates urgently. The potentially expensive results update is marked as a transition; isPending can show a subtle loading state.',
-  happened: 'setQuery runs immediately so typing feels responsive. startTransition marks setFilter as lower priority. React may pause or restart that render if another urgent interaction arrives.',
-  lines: ['query holds the immediate input value.', 'filter drives the expensive part of the screen.', 'useTransition returns a pending flag and transition function.', 'The event handler reads the new input value once.', 'startTransition marks the filter update as non-urgent.'],
-  deepDive: [{ title: 'Urgent and non-urgent work', body: 'Typing into a controlled input must update immediately. A large list or chart based on that text may be deferred. Keep separate state when the UI needs an urgent value and a slower derived screen value.' }, { title: 'Transitions do not replace optimization', body: 'A transition helps scheduling but does not reduce the computation itself. If filtering is still expensive, improve the algorithm, reduce rendered items, or profile and optimize the slow component.' }, { title: 'Pending state', body: 'isPending is true while transition work is in progress. Use it for lightweight feedback such as dimming stale results or showing a status message. Avoid blocking the urgent control that the user is actively using.' }],
-  useWhen: "Use a transition for non-urgent UI work such as large result updates; keep input text and direct feedback urgent.",
-  examples: [{"title": "Keep the text input urgent", "explanation": "A second short example showing the same topic in another practical situation.", "language": "jsx", "code": "const [pending, startTransition] = useTransition()\nfunction update(value) { setInput(value); startTransition(() => setResultsQuery(value)) }", "output": "Input text updates immediately; results are lower-priority work.", "happened": "Only the non-urgent result update is placed in the transition."}],
-  compare: { leftTitle: 'Urgent update', rightTitle: 'Transition update', rows: [['Input text and direct feedback', 'Large non-critical screen update'], ['Should feel immediate', 'May be interrupted by urgent work'], ['Ordinary state setter', 'Setter called inside startTransition']], diagram: 'type now → input updates now\n         → heavy results update when React can render them' },
-  industry: 'Transitions help search views, data visualizations, and navigation where expensive rendering should not freeze typing or clicks.', tip: 'Do not put a controlled input’s own value update inside a transition.',
-  mistakes: ['Expecting a transition to speed up CPU-heavy code.', 'Marking every state update non-urgent.', 'Transitioning the state that controls the text input itself.', 'Ignoring isPending when stale content could confuse users.'],
-  exercises: [{ question: 'Keep text input urgent and defer rendering a filtered list.', hint: 'Use separate query and filter state; transition only filter.' }, { question: 'Show a pending indicator during a transition.', hint: 'Render a small status when isPending is true.' }],
+import content from '../data/react/react-use-transition.json'
+
+export const metadata = content.metadata
+
+export default function UseTransitionLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function UseTransitionTopic() { return <StructuredLesson lesson={lesson}/> }

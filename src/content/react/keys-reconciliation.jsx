@@ -1,19 +1,8 @@
-// What this file does: Explains list keys and React reconciliation. Why we need it: React needs stable identity when lists change. How it connects: Keys help React match old elements to new elements.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'react-keys-reconciliation', title: 'Keys and list reconciliation', category: 'react', order: 10, tags: ['key', 'reconciliation', 'list', 'identity'] }
-const lesson = {
-  title: 'Keys and list reconciliation', intro: 'Keys tell React which item in a rendered list corresponds to which item in the next render.',
-  what: 'When an array changes, React compares the previous element tree with the new one and updates the DOM. A stable key identifies a sibling item across renders. Use a unique data ID when available. An array index can be unsafe when items are inserted, removed, or reordered because React may associate state and DOM with the wrong item.',
-  realLife: 'A teacher uses each student’s ID to track a changing seating chart; seat number alone stops identifying the same student after rearrangement.',
-  code: `const students = [\n  { id: 's1', name: 'Mina' },\n  { id: 's2', name: 'Ravi' }\n]\nreturn (\n  <ul>\n    {students.map((student) => (\n      <li key={student.id}>{student.name}</li>\n    ))}\n  </ul>\n)`, language: 'jsx', output: 'React renders two list items and can match each one by its stable student ID after a reorder.',
-  happened: 'map returns one list element per student. Each key is unique among siblings and stays attached to that student when the array order changes.',
-  lines: ['Each student is one data object with a stable ID.', 'map transforms each object into an li element.', 'key is a special React hint, not an ordinary prop received by li.', 'React uses student.id to match the previous and next list entries.', 'The rendered text still comes from student.name.'],
-  deepDive: [{ title: 'Keys are local to sibling lists', body: 'Keys need to be unique among elements created under the same parent. The same key can appear in another separate list. Keys are not passed as props; pass id separately if the child needs to read it.' }, { title: 'Why index keys can break state', body: 'When an item is inserted at the start, index 0 now points to a different record. React may reuse the old component instance for that position, carrying over input state or focus to the wrong row. Index keys are acceptable only for static lists that never reorder or change.' }, { title: 'Keys affect component identity', body: 'Changing a key tells React to treat an element as a different identity, which resets its state. This can be intentional for resetting a form when the selected record changes, but accidental changing keys cause needless remounts.' }],
-  useWhen: "Use a stable record ID as a key for changing lists. An index is acceptable only for a fixed list that never reorders or inserts items.",
-  examples: [{"title": "Use a stable ID for each list row", "explanation": "A second short example showing the same topic in another practical situation.", "language": "jsx", "code": "items.map(item => <Row key={item.id} item={item} />)", "output": "Rows keep their identity when the list is reordered.", "happened": "React matches each row by its stable key."}],
-  compare: { leftTitle: 'Stable key', rightTitle: 'Array index', rows: [['Follows the same data item', 'Follows the same position'], ['Safe for insertions and sorting', 'May map state to the wrong item'], ['Best choice when available', 'Only for fixed, static lists']], diagram: 'before: [A(id a), B(id b)] → after: [B(id b), A(id a)]\nkeys preserve each item identity' },
-  industry: 'Search results, cart lines, comments, and editable tables need stable keys so React preserves the correct row state during updates.', tip: 'Use a stable server ID or create a persistent ID when the item is created; do not generate a new random key during render.',
-  mistakes: ['Leaving keys off mapped elements.', 'Using duplicate keys among siblings.', 'Using array index for a list that can reorder.', 'Expecting the child to receive key as a normal prop.'],
-  exercises: [{ question: 'Render products with a key from product.id.', hint: 'Put key={product.id} on the element returned by map.' }, { question: 'Explain why a random key on every render is harmful.', hint: 'React sees every row as a new component and remounts it.' }],
+import content from '../data/react/react-keys-reconciliation.json'
+
+export const metadata = content.metadata
+
+export default function KeysReconciliationLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function KeysReconciliationTopic() { return <StructuredLesson lesson={lesson}/> }

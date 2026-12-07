@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "id": "react-axios",
+    "title": "Axios",
+    "category": "react",
+    "order": 26,
+    "tags": [
+      "axios",
+      "api",
+      "http",
+      "react"
+    ]
+  },
+  "lesson": {
+    "title": "Axios",
+    "intro": "Axios is a library that sends HTTP requests and reads responses.",
+    "what": "An HTTP request asks a server to do something or return data. Axios returns a Promise; response.data contains the response body.",
+    "realLife": "A restaurant order is sent to the kitchen, then the kitchen sends the prepared order back.",
+    "code": "import axios from 'axios'\n\nasync function loadTopics() {\n  try {\n    const response = await axios.get('/api/topics')\n    console.log(response.data)\n  } catch (error) {\n    console.error('Could not load topics')\n  }\n}",
+    "language": "jsx",
+    "output": "[{ id: \"props\", title: \"Props\" }]  (example server response)",
+    "happened": "Axios sends GET /api/topics. If the server replies successfully, its JSON body is in response.data. The catch block handles a network or server error.",
+    "lines": [
+      "Import axios so this file can use the library.",
+      "axios.get sends a GET request to the API path.",
+      "await waits for the response Promise.",
+      "response.data is the server response body.",
+      "The catch block handles a failed request without crashing the UI."
+    ],
+    "deepDive": [
+      {
+        "title": "Axios response and errors",
+        "body": "The resolved Axios response has data, status, headers, and request/config metadata. Axios rejects non-2xx responses by default. A catch should distinguish an expected server validation message from an unexpected network failure without exposing internal details."
+      },
+      {
+        "title": "Cancellation and race safety",
+        "body": "An AbortController signal can cancel supported Axios requests. Cancel or ignore stale searches so a slower old response does not overwrite a newer result. Cleanup should follow the component or request lifecycle."
+      },
+      {
+        "title": "Security boundaries",
+        "body": "A browser request is visible to the user and cannot safely contain a private server secret. Send credentials only to trusted HTTPS endpoints, validate server-side, and handle authentication/CSRF according to the API contract."
+      }
+    ],
+    "useWhen": "Use Axios if the project already relies on its interceptors or response defaults; use fetch for a built-in lightweight API and explicitly check response.ok.",
+    "examples": [
+      {
+        "title": "Post a new record",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "const { data } = await axios.post('/api/topics', { title: 'Props' })\nconsole.log(data.id)",
+        "output": "The response body ID is logged.",
+        "happened": "Axios sends a JSON POST and exposes the response body as data."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Axios",
+      "rightTitle": "fetch",
+      "rows": [
+        [
+          "Parses JSON response into response.data",
+          "Call response.json() to parse JSON"
+        ],
+        [
+          "Rejects for non-success HTTP status by default",
+          "You must check response.ok yourself"
+        ]
+      ],
+      "diagram": "React UI → HTTP request → API server → JSON response"
+    },
+    "industry": "Axios is used for API calls such as loading profiles, search results, and saved lessons.",
+    "tip": "Show loading and error feedback, and never put a secret API key in frontend code.",
+    "mistakes": [
+      "Forgetting that response.data holds the body.",
+      "Leaving failed requests without a user-facing message.",
+      "Sending private data to an untrusted endpoint."
+    ],
+    "exercises": [
+      {
+        "question": "Change the request to load a profile.",
+        "hint": "Use axios.get with the profile endpoint."
+      },
+      {
+        "question": "Show a loading message while waiting.",
+        "hint": "Add a loading state around the async request."
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "id": "react-19-actions",
+    "title": "React 19 Actions and async forms",
+    "category": "react",
+    "order": 36,
+    "tags": [
+      "React 19",
+      "Actions",
+      "useActionState",
+      "useOptimistic",
+      "forms"
+    ]
+  },
+  "lesson": {
+    "title": "React 19 Actions and async forms",
+    "intro": "React 19 adds Action patterns for coordinating async updates, pending states, and optimistic UI.",
+    "what": "React 19 introduced form action functions and Hooks such as useActionState and useOptimistic. useActionState tracks a result and pending state for an Action; useOptimistic can show temporary UI while a save is pending. These features are version-specific. This DevNotes project currently uses React 18, so its runtime does not support these APIs until React is upgraded deliberately.",
+    "realLife": "A delivery app immediately shows an order as submitted while the server confirms it, then keeps or rolls back the display based on the result.",
+    "code": "// React 19 example only; this project currently uses React 18\nconst [error, submitAction, isPending] = useActionState(\n  async (previousError, formData) => {\n    const result = await saveName(formData.get('name'))\n    return result.ok ? null : 'Could not save name'\n  },\n  null\n)\nreturn (\n  <form action={submitAction}>\n    <input name=\"name\" required />\n    <button disabled={isPending}>Save</button>\n    {error && <p role=\"alert\">{error}</p>}\n  </form>\n)",
+    "language": "jsx",
+    "output": "Submitting the form runs the action, disables the button while pending, and returns either no error or a message.",
+    "happened": "The form calls submitAction with FormData. useActionState invokes the async action with previous state and submitted data, then stores the result and exposes whether the action is pending.",
+    "lines": [
+      "useActionState is called at the top level of a React 19 component.",
+      "The action receives previous state and the form payload.",
+      "await waits for server work before returning the next state.",
+      "The form action prop connects submission to the action function.",
+      "isPending lets the UI disable or label the submit control."
+    ],
+    "deepDive": [
+      {
+        "title": "Actions coordinate async work",
+        "body": "An Action is a function invoked as part of a transition-aware update. React can track pending state and integrate errors or optimistic results. For a React 18 application, use explicit state and async event handlers instead."
+      },
+      {
+        "title": "Optimistic state is temporary",
+        "body": "useOptimistic can display a likely result while an Action is pending. The confirmed prop/state remains the source of truth; when the request succeeds, it should update to the server result. When it fails, show an error and return to confirmed data."
+      },
+      {
+        "title": "Upgrade the project separately",
+        "body": "Do not copy React 19 imports into this React 18 project and expect them to run. Upgrade React and React DOM together, review the official upgrade guide, and verify dependent libraries before using these APIs."
+      }
+    ],
+    "useWhen": "Use React 19 Actions for async form mutations when the app runs React 19 and the flow benefits from pending/result integration. Keep this app on explicit React 18 handlers until upgraded.",
+    "examples": [
+      {
+        "title": "Disable submit while an Action is pending",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "const [state, submit, pending] = useActionState(saveProfile, null)\nreturn <form action={submit}><button disabled={pending}>Save</button></form>",
+        "output": "React 19 disables the button while the action is pending.",
+        "happened": "useActionState provides an action dispatcher and pending flag. React 18 project note still applies."
+      }
+    ],
+    "compare": {
+      "leftTitle": "React 18 form pattern",
+      "rightTitle": "React 19 Action pattern",
+      "rows": [
+        [
+          "onSubmit + explicit state + async handler",
+          "form action + Action Hooks"
+        ],
+        [
+          "Manage loading/error state manually",
+          "useActionState can provide result and pending state"
+        ],
+        [
+          "Works with this app dependency",
+          "Requires a deliberate React 19 upgrade"
+        ]
+      ],
+      "diagram": "submit → Action pending → server result → confirmed state"
+    },
+    "industry": "Actions are useful for forms, submissions, optimistic likes, and other async mutations when using React 19 and a compatible app architecture.",
+    "tip": "This lesson is conceptual for the current project version; do not paste the React 19 sample into DevNotes until React is upgraded.",
+    "mistakes": [
+      "Assuming useActionState exists in React 18.",
+      "Treating optimistic UI as confirmed server data.",
+      "Ignoring errors or pending status.",
+      "Upgrading React without reviewing react-dom and libraries together."
+    ],
+    "exercises": [
+      {
+        "question": "Explain what useActionState returns.",
+        "hint": "State, an action dispatcher, and an isPending flag."
+      },
+      {
+        "question": "Why is the sample not runnable in this project yet?",
+        "hint": "Check the React dependency version in package.json."
+      }
+    ]
+  }
+}

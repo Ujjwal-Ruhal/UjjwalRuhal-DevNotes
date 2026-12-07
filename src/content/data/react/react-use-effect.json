@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "id": "react-use-effect",
+    "title": "useEffect",
+    "category": "react",
+    "order": 14,
+    "tags": [
+      "useEffect",
+      "effect",
+      "cleanup",
+      "hook"
+    ]
+  },
+  "lesson": {
+    "title": "useEffect",
+    "intro": "useEffect runs side-effect work after React updates the screen.",
+    "what": "An effect lets a component sync with an outside system, like a browser title, timer, or network subscription. The dependency list says when to run again. (Cleanup = undoing the setup.)",
+    "realLife": "When you enter a room, you turn on a light. When you leave, you turn it off again.",
+    "code": "import { useEffect } from 'react'\n\nfunction PageTitle() {\n  useEffect(() => {\n    document.title = 'Learning React'\n    return () => { document.title = 'DevNotes' }\n  }, [])\n  return <h1>Learning React</h1>\n}",
+    "language": "jsx",
+    "output": "The browser tab title becomes “Learning React”. When the component leaves, cleanup restores “DevNotes”.",
+    "happened": "React first renders the heading. Then the effect changes the browser title. The empty dependency list means this setup belongs to this component visit; the returned function cleans it up.",
+    "lines": [
+      "useEffect receives a setup function and a dependency list.",
+      "document.title is the outside browser value being synchronized.",
+      "The returned function runs before cleanup or when the component unmounts.",
+      "If the dependency list is removed, the effect runs after every render."
+    ],
+    "deepDive": [
+      {
+        "title": "An effect synchronizes over time",
+        "body": "After React commits a render, it runs setup. If dependencies change, React runs the previous cleanup with old values, then the new setup with current values. On removal it cleans up. Think start, stop, and restart—not just “run once”."
+      },
+      {
+        "title": "Dependencies are reactive inputs",
+        "body": "List every prop, state value, and component-local variable used by setup. React compares dependencies with Object.is. An empty list means the effect reads no changing render values; development Strict Mode may intentionally run setup and cleanup an extra time to reveal unsafe logic."
+      },
+      {
+        "title": "Use effects only for external systems",
+        "body": "Use an event handler for work caused by a click. Calculate derived values during render. Effects are for synchronizing with systems outside React, such as subscriptions, timers, browser APIs, or carefully managed network requests."
+      }
+    ],
+    "useWhen": "Use an event handler for work caused by a click, render-time calculation for derived values, and an effect only to synchronize an external system.",
+    "examples": [
+      {
+        "title": "Set up and clear an interval",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "useEffect(() => {\n const id = setInterval(refresh, 5000)\n return () => clearInterval(id)\n}, [refresh])",
+        "output": "The interval is stopped during cleanup.",
+        "happened": "Cleanup runs before a changed effect is set up again and when the component leaves."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Render code",
+      "rightTitle": "Effect code",
+      "rows": [
+        [
+          "Calculates what should appear",
+          "Synchronizes with an outside system"
+        ],
+        [
+          "Should stay pure",
+          "May start timers, subscriptions, or requests"
+        ]
+      ],
+      "diagram": "render UI → effect starts → cleanup stops old effect"
+    },
+    "industry": "Effects handle subscriptions, browser APIs, and network work tied to a component. Framework data loaders are often better for page data.",
+    "tip": "Do not use an effect just to calculate a value that can be calculated during render.",
+    "mistakes": [
+      "Forgetting a dependency and reading an old value.",
+      "Starting a timer without clearing it.",
+      "Using an effect to copy one state value into another unnecessarily."
+    ],
+    "exercises": [
+      {
+        "question": "Set the document title when a page opens.",
+        "hint": "Set it inside useEffect with an empty dependency list."
+      },
+      {
+        "question": "Add cleanup for a timer.",
+        "hint": "Return a function that calls clearInterval."
+      }
+    ]
+  }
+}

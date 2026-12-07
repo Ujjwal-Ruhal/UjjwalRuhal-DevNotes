@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "id": "react-use-reducer",
+    "title": "useReducer for structured state",
+    "category": "react",
+    "order": 16,
+    "tags": [
+      "useReducer",
+      "reducer",
+      "state",
+      "actions",
+      "Hook"
+    ]
+  },
+  "lesson": {
+    "title": "useReducer for structured state",
+    "intro": "useReducer centralizes state transitions in a reducer function.",
+    "what": "useReducer takes a reducer (currentState, action) => nextState and an initial state. It returns the current state and dispatch. Event handlers dispatch action descriptions; the reducer decides how those actions create a new state. This can be clearer than many setters when several values change together or rules depend on the action type.",
+    "realLife": "A board-game referee receives actions such as MOVE or RESET and applies the official rules to create the next game state.",
+    "code": "import { useReducer } from 'react'\n\nfunction reducer(count, action) {\n  if (action.type === 'increment') return count + 1\n  if (action.type === 'reset') return 0\n  return count\n}\nfunction Counter() {\n  const [count, dispatch] = useReducer(reducer, 0)\n  return <button onClick={() => dispatch({ type: 'increment' })}>{count}</button>\n}",
+    "language": "jsx",
+    "output": "Each click dispatches an increment action; the reducer returns the next count and React displays it.",
+    "happened": "The component starts with count 0. Clicking sends an action object to dispatch. React calls reducer with the latest state and action, stores the returned next state, and renders again.",
+    "lines": [
+      "reducer receives state and action.",
+      "Each branch returns a new state value.",
+      "Unknown actions leave state unchanged here.",
+      "useReducer creates state and a dispatch function.",
+      "The click handler dispatches intent rather than calculating the next state itself."
+    ],
+    "deepDive": [
+      {
+        "title": "Reducers must be pure",
+        "body": "A reducer should calculate and return the next state without changing the current state, making a network request, or reading the DOM. The same state and action should produce the same result. This makes transitions easier to test and reason about."
+      },
+      {
+        "title": "Actions describe intent",
+        "body": "An action usually has a type and may carry data, such as { type: \"itemAdded\", item }. Use meaningful names. The reducer handles all related updates in one place, which can prevent partial state changes."
+      },
+      {
+        "title": "When to choose useReducer",
+        "body": "A few independent values often fit useState best. Choose useReducer when updates have several branches, related fields change together, or transitions need a clear history. useReducer is not automatically faster."
+      }
+    ],
+    "useWhen": "Use useState for a few simple values; use useReducer when many related actions update one structured state and the transitions need a central rule set.",
+    "examples": [
+      {
+        "title": "Handle a reset action",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "function reducer(state, action) {\n if (action.type === 'reset') return { count: 0 }\n return state\n}",
+        "output": "The reset action returns a new state object.",
+        "happened": "The reducer centralizes transition rules and should not mutate existing state."
+      }
+    ],
+    "compare": {
+      "leftTitle": "useState",
+      "rightTitle": "useReducer",
+      "rows": [
+        [
+          "Direct setter for simple changes",
+          "Dispatches a named action"
+        ],
+        [
+          "Logic often sits in handlers",
+          "Transition logic sits in reducer"
+        ],
+        [
+          "Great for independent values",
+          "Useful for related state transitions"
+        ]
+      ],
+      "diagram": "current state + action → reducer → next state → render"
+    },
+    "industry": "Reducers model multi-step forms, shopping carts, editor state, and workflows with clear transitions.",
+    "tip": "Return new objects/arrays from the reducer; never mutate the existing state object.",
+    "mistakes": [
+      "Mutating state inside the reducer.",
+      "Putting side effects such as fetch inside the reducer.",
+      "Dispatching vague actions such as \"change\" with unclear meaning.",
+      "Using a reducer for trivial state without a readability benefit."
+    ],
+    "exercises": [
+      {
+        "question": "Add a decrement action to the counter reducer.",
+        "hint": "Return state - 1 for action.type === \"decrement\"."
+      },
+      {
+        "question": "Create a reducer action that sets a count to action.value.",
+        "hint": "Return action.value for a set action."
+      }
+    ]
+  }
+}

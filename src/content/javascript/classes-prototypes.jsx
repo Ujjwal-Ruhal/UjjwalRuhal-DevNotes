@@ -1,19 +1,8 @@
-// What this file does: Explains JavaScript prototypes and class syntax. Why we need it: Related objects can share methods. How it connects: Built-in arrays, errors, and many libraries use prototypes.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'js-classes-prototypes', title: 'Classes and prototypes', category: 'javascript', order: 17, tags: ['class', 'prototype', 'constructor', 'inheritance'] }
-const lesson = {
-  title: 'Classes and prototypes', intro: 'Class syntax offers a familiar way to create objects that share behavior through prototypes.',
-  what: 'A class constructor initializes each instance. Methods declared on the class are placed on its prototype, so instances share one method rather than each storing a duplicate. JavaScript classes use prototype inheritance underneath. Composition—combining smaller objects—can often be simpler than deep inheritance.',
-  realLife: 'Many library cards share the same rules and actions, while each card stores a different member name and number.',
-  code: `class Course {\n  constructor(title) {\n    this.title = title\n  }\n  describe() {\n    return 'Course: ' + this.title\n  }\n}\nconst course = new Course('JavaScript')\nconsole.log(course.describe())`, output: 'Course: JavaScript',
-  happened: 'new creates an object whose prototype is Course.prototype and calls the constructor with that object as this. The constructor stores title. describe is shared and reads title from the instance.',
-  lines: ['class declares a constructor and methods.', 'constructor runs when code uses new Course(...).', 'this.title stores instance-specific data.', 'describe is defined once on the class prototype.', 'course.describe() finds that method through the prototype chain.'],
-  deepDive: [{ title: 'Prototype lookup', body: 'When code reads course.describe, JavaScript first checks the course object itself. If the property is absent, it checks its prototype, then that prototype’s prototype, continuing until it finds the property or reaches null. This chain is inheritance.' }, { title: 'this depends on the call', body: 'In course.describe(), this refers to course. If the method is copied to an unbound callback and called alone, this may no longer refer to that object. Bind the method, wrap it in an arrow callback, or design the function to receive data explicitly.' }, { title: 'Private fields and inheritance', body: 'Modern classes can declare private fields such as #title. extends and super support subclassing, but long inheritance chains couple classes tightly. Prefer composition when behavior can be assembled from smaller parts.' }],
-  examples: [{"title": "Create two instances with shared behavior", "explanation": "Use a class when many objects share a clear constructor and methods.", "code": "class Badge {\n  constructor(label) { this.label = label }\n  text() { return `[${this.label}]` }\n}\nconsole.log(new Badge('NEW').text())", "output": "[NEW]", "happened": "new creates an instance; text is found on the shared class prototype."}],
-  useWhen: "Use a class when many instances share methods and constructor logic; use plain objects and functions for simple data records. Prefer composition over deep inheritance.",
-  compare: { leftTitle: 'Instance property', rightTitle: 'Prototype method', rows: [['Unique data such as title', 'Shared behavior such as describe()'], ['Stored on each object', 'Found through the prototype chain'], ['May differ per instance', 'One method can serve many instances']], diagram: 'course instance → Course.prototype → Object.prototype → null' },
-  industry: 'Classes appear in domain models, browser APIs, and libraries. React function components are functions, not classes, though legacy React classes still exist.', tip: 'Use classes when the object lifecycle and shared methods make the design clearer; they are not required for ordinary data records.',
-  mistakes: ['Calling a class without new.', 'Assuming methods are copied onto every instance.', 'Losing this when passing a method as a callback.', 'Building a deep inheritance hierarchy for unrelated behavior.'],
-  exercises: [{ question: 'Create a Book class with a title and a method that returns it.', hint: 'Assign title in constructor and define a method on the class.' }, { question: 'Compare two instances and their shared method.', hint: 'Check that instance1.describe === instance2.describe.' }],
+import content from '../data/javascript/js-classes-prototypes.json'
+
+export const metadata = content.metadata
+
+export default function ClassesPrototypesLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function ClassesPrototypesTopic() { return <StructuredLesson lesson={lesson}/> }

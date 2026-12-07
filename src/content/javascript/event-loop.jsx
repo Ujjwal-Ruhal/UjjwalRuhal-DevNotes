@@ -1,19 +1,8 @@
-// What this file does: Explains the JavaScript call stack, tasks, and microtasks. Why we need it: It explains asynchronous output order and browser responsiveness. How it connects: Promises, timers, and events use the event loop.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'js-event-loop', title: 'The event loop and asynchronous JavaScript', category: 'javascript', order: 24, tags: ['event loop', 'call stack', 'microtask', 'task', 'async'] }
-const lesson = {
-  title: 'The event loop and asynchronous JavaScript', intro: 'JavaScript runs code on a call stack and schedules later work through queues.',
-  what: 'Synchronous code runs to completion on the current call stack. The browser or runtime handles timers, network I/O, and events outside that stack. Promise reactions are queued as microtasks; timer callbacks are tasks (often called macrotasks). After the stack empties, the runtime processes queued work according to its event-loop rules.',
-  realLife: 'One cashier serves a customer fully, then checks the priority message tray before taking the next ticket.',
-  code: `console.log('A')\nsetTimeout(() => console.log('timer'), 0)\nPromise.resolve().then(() => console.log('promise'))\nconsole.log('B')`, output: 'A\nB\npromise\ntimer',
-  happened: 'A and B run synchronously. The Promise callback is queued as a microtask, and the timer callback is queued as a later task. After the current stack finishes, the Promise callback runs before the timer in this example.',
-  lines: ['The first log runs immediately.', 'setTimeout schedules its callback; 0 milliseconds does not mean immediate execution.', 'then schedules a Promise reaction as a microtask.', 'The final synchronous log runs before queued callbacks.', 'The microtask is processed before the timer task here.'],
-  deepDive: [{ title: 'JavaScript is not “everything runs at once”', body: 'Ordinary JavaScript on one main thread executes one stack of synchronous code at a time. The runtime coordinates asynchronous operations and later calls their callbacks. Other browser workers can run in parallel, but the page’s main-thread JavaScript still needs to avoid long blocking work.' }, { title: 'Microtasks and tasks', body: 'Promise callbacks and queueMicrotask schedule microtasks. Timers and many browser events schedule tasks. The runtime typically drains pending microtasks after the current task before rendering or taking another task. Exact browser scheduling has more detail, so use this model to understand common output order.' }, { title: 'Keep the main thread responsive', body: 'A long loop prevents the browser from processing input and painting. Break large work into chunks, use Web Workers for CPU-heavy jobs, or use APIs that yield control. Network waiting does not block the stack, but expensive response processing can.' }],
-  examples: [{"title": "See synchronous work finish first", "explanation": "Scheduled callbacks run after the current synchronous stack completes.", "code": "console.log('first')\nqueueMicrotask(() => console.log('later'))\nconsole.log('second')", "output": "first\nsecond\nlater", "happened": "The two direct logs run on the current stack; the microtask runs afterward."}],
-  useWhen: "Use synchronous code for quick calculations, Promises for work that completes later, and a Worker for CPU-heavy tasks. async/await improves flow but does not create parallel CPU execution.",
-  compare: { leftTitle: 'Synchronous work', rightTitle: 'Scheduled work', rows: [['Runs now on the call stack', 'Runs later when the runtime schedules it'], ['Blocks until it completes', 'Lets current code continue while waiting'], ['Examples: arithmetic, loops', 'Examples: Promise callbacks, timers, events']], diagram: 'current task → call stack empties → microtasks → next task/render cycle' },
-  industry: 'Understanding scheduling helps debug UI freezes, race conditions, timer behavior, and why awaiting a request does not freeze the whole browser.', tip: 'Use async/await to clarify dependencies; it does not make CPU-heavy code run in parallel.',
-  mistakes: ['Assuming a zero-delay timer runs immediately.', 'Assuming Promise callbacks run before synchronous code ends.', 'Doing heavy computation on the UI thread.', 'Assuming async automatically means parallel execution.'],
-  exercises: [{ question: 'Predict the order of one log, a timer, and a Promise callback.', hint: 'Run synchronous logs first, then Promise microtasks, then the timer task.' }, { question: 'Explain why a big while loop freezes button clicks.', hint: 'It keeps the main thread call stack busy.' }],
+import content from '../data/javascript/js-event-loop.json'
+
+export const metadata = content.metadata
+
+export default function EventLoopLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function EventLoopTopic() { return <StructuredLesson lesson={lesson}/> }

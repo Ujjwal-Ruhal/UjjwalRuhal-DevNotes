@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "id": "js-loops",
+    "title": "Loops: for, while, and for...of",
+    "category": "javascript",
+    "order": 5,
+    "tags": [
+      "loops",
+      "for",
+      "while",
+      "for of",
+      "iteration"
+    ]
+  },
+  "lesson": {
+    "title": "Loops: for, while, and for...of",
+    "intro": "A loop repeats a block of code while walking through items or checking a condition.",
+    "what": "A classic for loop is useful when you need an index or precise start/stop/update steps. for...of reads each value from an iterable such as an array. while repeats until a condition becomes false. Every loop needs a clear stopping rule.",
+    "realLife": "A teacher checks each name on an attendance list, one student at a time, until reaching the end.",
+    "code": "const names = ['Asha', 'Ravi', 'Mina']\nfor (const name of names) {\n  console.log('Hello, ' + name)\n}\n\nlet countdown = 2\nwhile (countdown > 0) {\n  console.log(countdown)\n  countdown -= 1\n}",
+    "output": "Hello, Asha\nHello, Ravi\nHello, Mina\n2\n1",
+    "happened": "for...of produces each name in order. The while loop checks its condition before every pass; countdown decreases, so eventually the condition becomes false.",
+    "lines": [
+      "names is an iterable array.",
+      "for...of binds name to one current array value each pass.",
+      "The loop body runs three times, once per name.",
+      "while checks countdown > 0 before running its body.",
+      "countdown -= 1 updates the condition so the loop ends."
+    ],
+    "deepDive": [
+      {
+        "title": "Index and value are different",
+        "body": "A classic for loop gives direct access to an index. for...of gives the value itself. For arrays, entries() can provide both: for (const [index, value] of items.entries()). Use the version that expresses the task clearly."
+      },
+      {
+        "title": "Avoid accidental infinite loops",
+        "body": "A while loop can run forever if nothing changes the condition. Check that the condition can become false and that each iteration makes progress. A browser tab stuck in an infinite loop may become unresponsive."
+      },
+      {
+        "title": "break and continue",
+        "body": "break exits the nearest loop early; continue skips to the next iteration. Use them for clear exceptional cases, but avoid deeply nested loops when a helper function or array method better communicates the intent."
+      }
+    ],
+    "examples": [
+      {
+        "title": "Loop over an exact range",
+        "explanation": "A classic for loop is useful when you need an index or a known number of steps.",
+        "code": "for (let step = 1; step <= 3; step += 1) {\n  console.log(step)\n}",
+        "output": "1\n2\n3",
+        "happened": "The loop initializes step, checks its limit, logs it, then increments it."
+      }
+    ],
+    "useWhen": "Use for...of to read values, classic for when the index matters, and while when the stopping condition changes dynamically. Use map/filter when transforming or selecting array data.",
+    "compare": {
+      "leftTitle": "Loop",
+      "rightTitle": "Best when",
+      "rows": [
+        [
+          "for",
+          "You need an index or exact number of passes"
+        ],
+        [
+          "for...of",
+          "You need each iterable value"
+        ],
+        [
+          "while",
+          "The number of passes depends on a changing condition"
+        ],
+        [
+          "map / filter",
+          "You want to transform or select array values"
+        ]
+      ],
+      "diagram": "initialize → check → run body → update → check again → stop"
+    },
+    "industry": "Loops process records, render non-UI reports, walk files, and retry bounded operations. For React list UI, use map to return elements instead of manually manipulating the DOM.",
+    "tip": "Keep the stopping rule and progress update close together so readers can see why the loop ends.",
+    "mistakes": [
+      "Forgetting to update the loop counter.",
+      "Using <= when < is intended and visiting one extra index.",
+      "Mutating a collection while iterating without understanding the effect.",
+      "Using a loop in React to directly create DOM nodes."
+    ],
+    "exercises": [
+      {
+        "question": "Print the numbers 1 through 5 with for.",
+        "hint": "Start at 1 and continue while number <= 5."
+      },
+      {
+        "question": "Find the sum of an array with a loop.",
+        "hint": "Start total at 0 and add each item."
+      }
+    ]
+  }
+}

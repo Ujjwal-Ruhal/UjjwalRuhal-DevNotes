@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "id": "react-error-boundaries",
+    "title": "Error boundaries and fallback UI",
+    "category": "react",
+    "order": 28,
+    "tags": [
+      "error boundary",
+      "fallback",
+      "crash",
+      "React"
+    ]
+  },
+  "lesson": {
+    "title": "Error boundaries and fallback UI",
+    "intro": "An error boundary catches rendering errors in descendants and replaces the failed part with fallback UI.",
+    "what": "An error boundary is currently implemented as a class component that defines static getDerivedStateFromError and optionally componentDidCatch. It catches errors while rendering, constructing, and running lifecycle methods below it. It does not catch event-handler errors, ordinary asynchronous callbacks, server-rendering errors, or errors in the boundary itself; handle those at their own boundaries.",
+    "realLife": "Fire doors isolate one damaged section so people in the rest of a building can keep moving safely.",
+    "code": "class ErrorBoundary extends React.Component {\n  state = { failed: false }\n  static getDerivedStateFromError() {\n    return { failed: true }\n  }\n  render() {\n    if (this.state.failed) return <p>Section unavailable.</p>\n    return this.props.children\n  }\n}",
+    "language": "jsx",
+    "output": "If a child throws during rendering, the boundary displays “Section unavailable.” in its place.",
+    "happened": "When a descendant throws while React renders it, React asks the boundary to update its state. The boundary renders again and shows fallback UI instead of the failing child tree.",
+    "lines": [
+      "The boundary starts with failed set to false.",
+      "getDerivedStateFromError switches it into fallback mode.",
+      "render returns fallback UI while failed is true.",
+      "children are rendered only when no error has been caught.",
+      "componentDidCatch can report diagnostic details for developers."
+    ],
+    "deepDive": [
+      {
+        "title": "Place boundaries where recovery makes sense",
+        "body": "A root boundary can prevent a completely blank app. Smaller boundaries around independent panels can preserve navigation and other features. Choose fallback UI that explains the situation and offers retry or navigation when possible."
+      },
+      {
+        "title": "A boundary is not try/catch for everything",
+        "body": "Handle click-handler failures in the handler, API failures around the request, and background task failures in that task’s rejection path. Error boundaries focus on rendering and related lifecycle failures."
+      },
+      {
+        "title": "Recovering and reporting",
+        "body": "A failed boundary may need a reset when its route or data changes. Send diagnostics to a secure logging system, but exclude passwords, tokens, and private note contents."
+      }
+    ],
+    "useWhen": "Use an error boundary for descendant render failures; use try/catch for ordinary synchronous operations and explicit rejection handling for async work.",
+    "examples": [
+      {
+        "title": "Protect one widget",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "<ErrorBoundary fallback={<p>Chart unavailable.</p>}><Chart /></ErrorBoundary>",
+        "output": "A rendering failure in Chart is replaced by fallback UI.",
+        "happened": "The boundary catches supported descendant rendering failures."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Error boundary",
+      "rightTitle": "try/catch",
+      "rows": [
+        [
+          "Catches descendant render/lifecycle errors",
+          "Catches synchronous errors in its block"
+        ],
+        [
+          "Displays fallback UI for a subtree",
+          "Handles a local operation or callback"
+        ],
+        [
+          "Implemented as a boundary component",
+          "Used around ordinary JavaScript code"
+        ]
+      ],
+      "diagram": "ErrorBoundary → healthy sibling | failing subtree → fallback UI"
+    },
+    "industry": "Boundaries protect dashboards, routes, third-party widgets, and complex panels from isolated rendering failures.",
+    "tip": "Show users a useful recovery path and keep diagnostic logs free from private data.",
+    "mistakes": [
+      "Expecting a boundary to catch click-handler errors.",
+      "Placing it inside the subtree that throws.",
+      "Showing an empty fallback with no way forward.",
+      "Using it instead of handling network failures."
+    ],
+    "exercises": [
+      {
+        "question": "Wrap a risky chart in a boundary with fallback text.",
+        "hint": "Render the chart as a descendant of ErrorBoundary."
+      },
+      {
+        "question": "Name two failures not caught by a boundary.",
+        "hint": "Think of event-handler exceptions and network errors."
+      }
+    ]
+  }
+}

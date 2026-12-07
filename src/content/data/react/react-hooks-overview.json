@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "id": "react-hooks-overview",
+    "title": "Hooks overview",
+    "category": "react",
+    "order": 19,
+    "tags": [
+      "hooks",
+      "useState",
+      "useEffect",
+      "useRef",
+      "react"
+    ]
+  },
+  "lesson": {
+    "title": "Hooks overview",
+    "intro": "Hooks are React functions that let function components use React features.",
+    "what": "React 18 built-in Hooks include useState and useReducer for state; useEffect, useLayoutEffect, and useInsertionEffect for outside work; useContext for shared values; useRef and useImperativeHandle for references; useMemo and useCallback for cached work; useTransition and useDeferredValue for responsive updates; useId for stable accessibility IDs; useSyncExternalStore for external stores; and useDebugValue for custom Hook labels. Custom Hooks reuse stateful logic.",
+    "realLife": "A toolbox has different tools for different jobs: measuring, holding, connecting, and reusing.",
+    "code": "import { useCallback, useEffect, useMemo, useRef, useState } from 'react'\n\nfunction SearchBox() {\n  const [query, setQuery] = useState('')\n  const inputRef = useRef(null)\n  const cleanQuery = useMemo(() => query.trim(), [query])\n  const handleChange = useCallback(\n    (event) => setQuery(event.target.value), []\n  )\n  useEffect(() => { inputRef.current?.focus() }, [])\n  return <input ref={inputRef} value={query} onChange={handleChange} />\n}",
+    "language": "jsx",
+    "output": "useState stores text; useRef points to the input; useMemo trims text; useCallback keeps a handler; useEffect focuses the input.",
+    "happened": "Each Hook has a specific job. React keeps their values between renders when Hooks are called in the same order.",
+    "lines": [
+      "useState stores the current search text.",
+      "useRef gives access to the input element.",
+      "useMemo recalculates cleanQuery when query changes.",
+      "useCallback creates a stable handler while its dependencies stay the same.",
+      "useEffect focuses the input after it appears."
+    ],
+    "deepDive": [
+      {
+        "title": "Rules preserve Hook state positions",
+        "body": "Call Hooks at the top level of a component or custom Hook and in the same order each render. React associates Hook state with call position, which is why conditionally skipping a Hook breaks the mapping."
+      },
+      {
+        "title": "Choose Hooks by responsibility",
+        "body": "State Hooks store UI data; Context reads shared values; refs retain non-render values; effects synchronize external systems; performance Hooks cache or reprioritize work. Most components need only a small subset."
+      },
+      {
+        "title": "Version matters",
+        "body": "This project uses React 18. Current React 19 documentation also describes useActionState, useOptimistic, and the use API. Learn those in the version-specific lesson and do not import them into this app until it is upgraded."
+      }
+    ],
+    "useWhen": "Choose state for visible changing values, refs for persistent non-visual values, Context for shared values, and effects only to synchronize external systems.",
+    "examples": [
+      {
+        "title": "Use state for visible data and a ref for a timer ID",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "const [open, setOpen] = useState(false)\nconst timerRef = useRef(null)",
+        "output": "open controls the UI; timerRef stores a non-visual handle.",
+        "happened": "State updates rerender; changing ref.current does not."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Hook group",
+      "rightTitle": "Main job",
+      "rows": [
+        [
+          "useState / useReducer",
+          "Store component state"
+        ],
+        [
+          "useEffect / useLayoutEffect / useInsertionEffect",
+          "Synchronize after render, before paint, or insert styles"
+        ],
+        [
+          "useContext / useSyncExternalStore",
+          "Read shared context or an external store"
+        ],
+        [
+          "useRef / useImperativeHandle / useId",
+          "Keep references, expose a small API, or create stable IDs"
+        ],
+        [
+          "useMemo / useCallback",
+          "Cache a calculated value or function when useful"
+        ],
+        [
+          "useTransition / useDeferredValue",
+          "Keep updates responsive"
+        ],
+        [
+          "useDebugValue",
+          "Label a custom Hook in DevTools"
+        ]
+      ],
+      "diagram": "function component → Hooks → state, effects, context, refs, performance"
+    },
+    "industry": "Most apps use useState and useEffect often; useMemo and useCallback are for measured cases where caching helps.",
+    "tip": "Call Hooks at the top level of a component or custom Hook, never inside conditions or loops.",
+    "mistakes": [
+      "Calling a Hook conditionally.",
+      "Using useMemo before measuring a real performance need.",
+      "Treating useRef updates as if they rerender the page."
+    ],
+    "exercises": [
+      {
+        "question": "Choose a Hook for an open/closed menu value.",
+        "hint": "Use useState because the value changes what is shown."
+      },
+      {
+        "question": "Choose a Hook for reading an input DOM node.",
+        "hint": "Use useRef."
+      }
+    ]
+  }
+}

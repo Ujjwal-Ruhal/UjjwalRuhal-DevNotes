@@ -1,19 +1,8 @@
-// What this file does: Explains optional chaining and nullish defaults. Why we need it: API and form data can be incomplete. How it connects: Safe object reads prevent common runtime errors.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'js-optional-chaining', title: 'Optional chaining and nullish coalescing', category: 'javascript', order: 19, tags: ['optional chaining', 'nullish', '?.', '??'] }
-const lesson = {
-  title: 'Optional chaining and nullish coalescing', intro: 'Optional chaining safely stops property access when a value is nullish; ?? supplies a default only for null or undefined.',
-  what: 'The ?. operator returns undefined instead of throwing when the value immediately before it is null or undefined. The ?? operator uses its right-side fallback only when the left side is null or undefined. This differs from ||, which also replaces valid values such as 0, false, and an empty string.',
-  realLife: 'A delivery record may have no apartment field. Show a fallback only when the field is missing, while preserving a meaningful value such as apartment number 0.',
-  code: `const user = { profile: { nickname: '' } }\nconst nickname = user.profile?.nickname ?? 'Guest'\nconst missingCity = user.profile?.city ?? 'City not added'\nconsole.log(nickname === '')\nconsole.log(missingCity)`, output: 'true\nCity not added',
-  happened: 'profile exists, so optional access reaches nickname, whose empty string is preserved by ??. city is missing, so its value becomes undefined and the fallback is selected.',
-  lines: ['?. checks whether the value before it is null or undefined.', 'If profile is absent, profile?.nickname evaluates safely to undefined.', '?? checks specifically for null or undefined.', 'An empty string is preserved rather than replaced by Guest.', 'The second expression uses the fallback because city is absent.'],
-  deepDive: [{ title: 'Optional call and indexing', body: 'Optional chaining also supports function calls like onSave?.() and computed keys like record?.[key]. Use it at each boundary that may be missing: user?.profile?.city. It cannot make an undeclared variable safe; the variable itself must exist.' }, { title: '?? versus ||', body: 'Use ?? when zero, false, or empty text are legitimate values. Use || only when every falsy value should trigger the fallback. For example, retries ?? 3 preserves retries = 0, while retries || 3 does not.' }, { title: 'Avoid hiding invalid data', body: 'Optional chaining prevents a crash but can conceal a broken data contract if used everywhere. For required fields, validate and show an actionable error. Use safe access where absence is expected.' }],
-  examples: [{"title": "Keep zero while defaulting missing data", "explanation": "Use ?? when zero is valid and only null or undefined should trigger the fallback.", "code": "const retries = 0\nconst limit = retries ?? 3\nconsole.log(limit)", "output": "0", "happened": "The left side is 0, which is not nullish, so it is preserved."}],
-  useWhen: "Use ?. only where a missing value is expected. Use ?? for missing-only defaults; use || only when every falsy value, including zero and empty text, should trigger a fallback.",
-  compare: { leftTitle: 'Fallback operator', rightTitle: 'Fallbacks for', rows: [['??', 'Only null or undefined'], ['||', 'All falsy values, including 0 and empty string'], ['?.', 'Stop access when receiver is nullish']], diagram: 'possibly missing value → ?. safe read → ?? meaningful default' },
-  industry: 'Optional API fields, profile details, settings, and nested configuration often need safe reads. Nullish defaults help preserve valid false and zero values.', tip: 'Choose defaults based on the data contract; do not turn missing required data into a misleading success state.',
-  mistakes: ['Using || when 0 or empty string is valid.', 'Writing ?. on a variable that was never declared.', 'Chaining deeply through data that should have been validated.', 'Assuming optional chaining checks for every falsy value.'],
-  exercises: [{ question: 'Read user.settings.theme with a fallback of "dark".', hint: 'Use user?.settings?.theme ?? "dark".' }, { question: 'Keep a value of 0 while defaulting only missing values.', hint: 'Use ?? rather than ||.' }],
+import content from '../data/javascript/js-optional-chaining.json'
+
+export const metadata = content.metadata
+
+export default function OptionalChainingLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function OptionalChainingTopic() { return <StructuredLesson lesson={lesson}/> }

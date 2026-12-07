@@ -1,3 +1,8 @@
 import WebFundamentalsLesson from '../../components/WebFundamentalsLesson.jsx'
-export const metadata = { id: 'html-head-metadata', title: 'Page titles and metadata', category: 'html', order: 8, tags: ['HTML', 'metadata', 'title', 'SEO'] }
-export default function HtmlHeadMetadata() { return <WebFundamentalsLesson id="html-head-metadata"/> }
+import fundamentals from '../data/web-fundamentals.json'
+
+export const metadata = fundamentals.topicMetadata['html-head-metadata']
+
+export default function HtmlHeadMetadata() {
+  return <WebFundamentalsLesson id="html-head-metadata"/>
+}

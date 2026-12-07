@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "id": "react-performance",
+    "title": "React performance and profiling",
+    "category": "react",
+    "order": 33,
+    "tags": [
+      "performance",
+      "Profiler",
+      "memo",
+      "render",
+      "React"
+    ]
+  },
+  "lesson": {
+    "title": "React performance and profiling",
+    "intro": "Make React screens fast by measuring real bottlenecks before optimizing.",
+    "what": "A render means React called components to calculate UI; it does not necessarily mean the browser rewrote every DOM node. First identify whether the issue is network delay, expensive calculation, too many rendered elements, or frequent updates. Use React DevTools Profiler and browser performance tools, then fix the largest measured cause.",
+    "realLife": "A mechanic listens and measures before replacing parts; guessing can make the repair costly without solving the real issue.",
+    "code": "// Derive data directly first; profile before adding memoization.\nfunction ProductList({ products, query }) {\n  const visible = products.filter((product) =>\n    product.name.toLowerCase().includes(query.toLowerCase())\n  )\n  return visible.map((product) => (\n    <ProductRow key={product.id} product={product} />\n  ))\n}",
+    "language": "jsx",
+    "output": "The component derives matching products during render. Optimize only if profiling shows this work or its child renders are too costly.",
+    "happened": "The filter creates a derived array from current props. React renders one stable-keyed row per matching product. For ordinary lists this is clear and often fast enough; large lists may need profiling and virtualization.",
+    "lines": [
+      "The component receives products and query as inputs.",
+      "filter creates derived data instead of duplicating it in state.",
+      "The callback compares normalized names.",
+      "map converts each result into a row component.",
+      "A stable product ID lets React track the row."
+    ],
+    "deepDive": [
+      {
+        "title": "Find the actual bottleneck",
+        "body": "A slow page may wait on a server, download a large bundle, run expensive JavaScript, or paint too much content. The React Profiler shows component render cost; browser tools help inspect network, scripting, layout, and paint."
+      },
+      {
+        "title": "Optimize the right layer",
+        "body": "Improve algorithms and data shape first. For long lists, virtualize visible rows. Split large routes with lazy loading. Memoize expensive calculations or stable props only when a measured render path benefits."
+      },
+      {
+        "title": "Avoid premature memoization",
+        "body": "Memoization adds dependency lists, memory, and identity concerns. React can re-render efficiently, and memoized children still render when their own state or context changes. Keep code simple until evidence points to a performance issue."
+      }
+    ],
+    "useWhen": "Profile an interaction before optimizing. Use simpler algorithms or virtualization for real bottlenecks; add memoization only when measured work benefits.",
+    "examples": [
+      {
+        "title": "Use a profiler to measure one subtree",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "<Profiler id=\"Results\" onRender={(id, phase, time) => console.log(id, phase, time)}><Results /></Profiler>",
+        "output": "The callback reports timing when Results renders.",
+        "happened": "Profile a concrete interaction before deciding what to optimize."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Guessing",
+      "rightTitle": "Profiling",
+      "rows": [
+        [
+          "Adds complexity based on assumptions",
+          "Finds time spent in actual interactions"
+        ],
+        [
+          "May optimize an irrelevant component",
+          "Targets the measurable bottleneck"
+        ],
+        [
+          "Can reduce clarity",
+          "Allows a clear before/after comparison"
+        ]
+      ],
+      "diagram": "measure → identify bottleneck → change one thing → measure again"
+    },
+    "industry": "Production teams profile slow routes and key interactions, check bundle sizes, and monitor performance across real devices.",
+    "tip": "Record a before measurement and compare the same interaction after each optimization.",
+    "mistakes": [
+      "Treating every render as a DOM update.",
+      "Adding useMemo and useCallback everywhere.",
+      "Ignoring network and bundle size.",
+      "Optimizing without measuring whether the user experience improved."
+    ],
+    "exercises": [
+      {
+        "question": "List three causes of a slow React page.",
+        "hint": "Consider network, calculation, and excessive rendered elements."
+      },
+      {
+        "question": "Explain why memo is not always faster.",
+        "hint": "It has overhead and does not block state/context updates."
+      }
+    ]
+  }
+}

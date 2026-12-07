@@ -1,19 +1,8 @@
-// What this file does: Explains custom Hooks. Why we need it: Components can share stateful logic without sharing UI. How it connects: A custom Hook composes built-in Hooks.
 import StructuredLesson from '../../components/StructuredLesson.jsx'
-export const metadata = { id: 'react-custom-hooks', title: 'Custom Hooks', category: 'react', order: 18, tags: ['custom Hook', 'reuse', 'React'] }
-const lesson = {
-  title: 'Custom Hooks', intro: 'A custom Hook is a JavaScript function that reuses logic built from React Hooks.',
-  what: 'A custom Hook name starts with use and may call other Hooks at its top level. It accepts parameters and returns values or functions. Each component calling the Hook gets its own Hook state; a custom Hook shares logic, not automatically one shared state instance.',
-  realLife: 'A reusable checklist describes the same steps for different workers, but each worker keeps their own progress card.',
-  code: `function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine)\n  useEffect(() => {\n    const update = () => setOnline(navigator.onLine)\n    window.addEventListener('online', update)\n    window.addEventListener('offline', update)\n    return () => {\n      window.removeEventListener('online', update)\n      window.removeEventListener('offline', update)\n    }\n  }, [])\n  return online\n}`, language: 'jsx', output: 'A component can call useOnlineStatus() and render a message based on the returned boolean.',
-  happened: 'The Hook initializes state from the browser, subscribes to online/offline events after rendering, and removes listeners during cleanup. Each component using the Hook gets its own state.',
-  lines: ['The use prefix signals a Hook and enables Hook lint rules.', 'useState stores the status for this component instance.', 'useEffect subscribes to browser events after render.', 'The returned cleanup removes both subscriptions.', 'The Hook returns a simple value to its caller.'],
-  deepDive: [{ title: 'Hook rules', body: 'Call Hooks at the top level of a component or custom Hook, never inside loops, conditions, or nested callbacks. React relies on the same call order every render. The React Hooks lint plugin detects many mistakes.' }, { title: 'Logic reuse is not shared state', body: 'Two components calling useOnlineStatus each have their own state and subscription in this example. To share one centralized value, use Context or an external store with useSyncExternalStore.' }, { title: 'Design a useful API', body: 'Give the Hook a clear purpose, inputs, and return contract. Keep UI decisions in components and generic stateful behavior in the Hook. Clean up timers and subscriptions.' }],
-  useWhen: "Extract a custom Hook when multiple components need the same stateful behavior; keep rendering decisions in components and remember each Hook call owns separate state.",
-  examples: [{"title": "Create a reusable toggle Hook", "explanation": "A second short example showing the same topic in another practical situation.", "language": "jsx", "code": "function useToggle() {\n const [open, setOpen] = useState(false)\n return [open, () => setOpen(value => !value)]\n}", "output": "A caller gets a boolean and a function that flips it.", "happened": "The custom Hook reuses behavior; each calling component owns its Hook state."}],
-  compare: { leftTitle: 'Component', rightTitle: 'Custom Hook', rows: [['Reuses rendered UI', 'Reuses stateful behavior'], ['Used as a JSX tag', 'Called at the top level'], ['Owns a visual boundary', 'Does not render UI itself']], diagram: 'Component A → useOnlineStatus() → own state\nComponent B → useOnlineStatus() → own state' },
-  industry: 'Hooks extract browser subscriptions, form behavior, query state, keyboard shortcuts, and reusable stateful logic.', tip: 'Do not create a custom Hook just to rename one built-in Hook; create one for a meaningful behavior.',
-  mistakes: ['Calling a custom Hook conditionally.', 'Assuming Hook calls share state between components.', 'Forgetting to clean up listeners or timers.', 'Hiding a large unclear API behind one Hook.'],
-  exercises: [{ question: 'Create useToggle returning a value and toggle function.', hint: 'Use useState and a functional state update.' }, { question: 'Explain whether two Hook calls share their state.', hint: 'Each call belongs to its component instance.' }],
+import content from '../data/react/react-custom-hooks.json'
+
+export const metadata = content.metadata
+
+export default function CustomHooksLesson() {
+  return <StructuredLesson lesson={content.lesson}/>
 }
-export default function CustomHooksTopic() { return <StructuredLesson lesson={lesson}/> }

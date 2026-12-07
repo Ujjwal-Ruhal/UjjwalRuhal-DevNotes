@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "id": "react-portals",
+    "title": "Portals and dialogs",
+    "category": "react",
+    "order": 34,
+    "tags": [
+      "portal",
+      "createPortal",
+      "dialog",
+      "modal"
+    ]
+  },
+  "lesson": {
+    "title": "Portals and dialogs",
+    "intro": "A portal renders React children into a different DOM node while preserving their place in the React tree.",
+    "what": "createPortal(children, domNode) places DOM output in a chosen container, often outside a parent with clipping or stacking styles. The content remains a React child: context still works, and React events bubble through the React tree. Portals solve DOM placement, not dialog accessibility; focus and keyboard behavior still matter.",
+    "realLife": "A theater stage moves the performance to a different physical room, while the same production team still owns the show.",
+    "code": "import { createPortal } from 'react-dom'\n\nfunction Modal({ children }) {\n  const root = document.getElementById('modal-root')\n  if (!root) return null\n  return createPortal(\n    <div className=\"modal-backdrop\">\n      <section role=\"dialog\" aria-modal=\"true\">{children}</section>\n    </div>,\n    root\n  )\n}",
+    "language": "jsx",
+    "output": "Modal content appears inside #modal-root in the DOM, while React still treats it as a child of Modal’s parent.",
+    "happened": "createPortal receives React children and a DOM target. React inserts the output into that target. Its logical ownership stays in the component tree, which affects context and event propagation.",
+    "lines": [
+      "createPortal comes from react-dom.",
+      "The modal root is looked up in the document.",
+      "The null check handles a missing target.",
+      "The dialog element receives accessible dialog semantics.",
+      "The portal target changes DOM placement but not React ownership."
+    ],
+    "deepDive": [
+      {
+        "title": "Portals preserve React context",
+        "body": "The portal node appears in another DOM location, but it remains under the same React parent. It can read context from that tree and event bubbling follows React ancestry rather than only DOM ancestry."
+      },
+      {
+        "title": "Dialogs need more than a portal",
+        "body": "A production modal should move focus inside when opened, keep keyboard focus within the dialog, close on Escape when appropriate, restore focus to the opener, and provide a clear accessible name. Native dialog elements or a tested dialog library can help."
+      },
+      {
+        "title": "Portal target lifecycle",
+        "body": "Ensure the target DOM node exists before rendering. If the target is created dynamically, manage its setup and removal deliberately. Avoid querying an element during render if the application structure guarantees a stable portal root elsewhere."
+      }
+    ],
+    "useWhen": "Use a portal when an overlay must escape clipping or stacking contexts. A portal does not provide focus trapping or full dialog accessibility by itself.",
+    "examples": [
+      {
+        "title": "Render a status notice in a portal root",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "createPortal(<div role=\"status\">Saved</div>, document.getElementById('overlay-root'))",
+        "output": "The notice appears inside overlay-root in the DOM.",
+        "happened": "A portal changes DOM placement but remains part of the React tree."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Portal",
+      "rightTitle": "Ordinary child",
+      "rows": [
+        [
+          "DOM renders into a separate target node",
+          "DOM stays nested under its parent"
+        ],
+        [
+          "React context and ownership remain",
+          "React context and ownership remain"
+        ],
+        [
+          "Useful for overlays and tooltips",
+          "Useful for normal document flow"
+        ]
+      ],
+      "diagram": "React tree: App → Modal\nDOM tree: body → #modal-root → dialog"
+    },
+    "industry": "Portals are common for dialogs, popovers, tooltips, and notifications that must escape overflow or stacking contexts.",
+    "tip": "Use an accessible dialog primitive for keyboard and focus management; a portal alone does not make a modal accessible.",
+    "mistakes": [
+      "Assuming portal events do not bubble through React parents.",
+      "Forgetting focus trapping and restoration.",
+      "Using a missing or unstable target node.",
+      "Treating role=\"dialog\" as full modal behavior."
+    ],
+    "exercises": [
+      {
+        "question": "Render a tooltip into a portal root.",
+        "hint": "Use createPortal(tooltip, document.getElementById(\"portal-root\"))."
+      },
+      {
+        "question": "List two accessibility tasks for a modal.",
+        "hint": "Think about focus placement and Escape behavior."
+      }
+    ]
+  }
+}

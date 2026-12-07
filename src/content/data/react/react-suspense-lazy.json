@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "id": "react-suspense-lazy",
+    "title": "lazy loading and Suspense",
+    "category": "react",
+    "order": 27,
+    "tags": [
+      "lazy",
+      "Suspense",
+      "code splitting",
+      "loading"
+    ]
+  },
+  "lesson": {
+    "title": "lazy loading and Suspense",
+    "intro": "React.lazy can load a component on demand, while Suspense shows fallback UI during supported waiting work.",
+    "what": "React.lazy takes a function that dynamically imports a component module. The component suspends while that module loads; a nearby Suspense boundary displays its fallback. This can split code so a user downloads a route or heavy feature only when needed. Suspense also supports framework-integrated data loading, but ordinary fetch does not automatically suspend by itself.",
+    "realLife": "A library brings a book to the reading desk only when someone requests it, while showing a “getting book” notice during retrieval.",
+    "code": "const ReportsPage = React.lazy(() => import('./ReportsPage.jsx'))\n\nfunction App() {\n  return (\n    <React.Suspense fallback={<p>Loading reports…</p>}>\n      <ReportsPage />\n    </React.Suspense>\n  )\n}",
+    "language": "jsx",
+    "output": "While ReportsPage’s code is loading, React shows “Loading reports…”. After it loads, React renders the page.",
+    "happened": "The dynamic import returns a Promise for the module. React.lazy waits for that module. Suspense catches the waiting state in its descendant and renders fallback until the component is ready.",
+    "lines": [
+      "React.lazy is called with a dynamic import function.",
+      "The imported module must provide a default component export.",
+      "Suspense wraps the part that may be waiting.",
+      "fallback is ordinary JSX shown while the child is unavailable.",
+      "When loading finishes, React replaces the fallback with ReportsPage."
+    ],
+    "deepDive": [
+      {
+        "title": "Place boundaries around useful regions",
+        "body": "A boundary can cover a route or one panel. A very high boundary may replace too much UI with one spinner; smaller boundaries can keep navigation usable while one area loads. Design the fallback to preserve layout and communicate what is loading."
+      },
+      {
+        "title": "Loading errors need an error boundary",
+        "body": "If the dynamic import fails, Suspense is no longer waiting; the failure must be handled by an error boundary or router error UI. Loading state and error state are distinct parts of a complete experience."
+      },
+      {
+        "title": "Code splitting is a tradeoff",
+        "body": "Lazy loading reduces the initial bundle but introduces a network wait when a feature is first opened. Split large, rarely used routes and consider preloading likely next screens; do not split every tiny component."
+      }
+    ],
+    "useWhen": "Use lazy/Suspense for large code chunks that can wait until a route or feature opens; use a loading state for ordinary fetch unless a Suspense-aware data layer is configured.",
+    "examples": [
+      {
+        "title": "Lazy-load a help page",
+        "explanation": "A second short example showing the same topic in another practical situation.",
+        "language": "jsx",
+        "code": "const Help = React.lazy(() => import('./Help.jsx'))\nreturn <Suspense fallback={<p>Loading help…</p>}><Help /></Suspense>",
+        "output": "A loading message appears while the module downloads.",
+        "happened": "Suspense handles supported pending work; an error boundary handles a failed import."
+      }
+    ],
+    "compare": {
+      "leftTitle": "Suspense",
+      "rightTitle": "Error boundary",
+      "rows": [
+        [
+          "Handles a supported pending state",
+          "Handles descendant render errors"
+        ],
+        [
+          "Shows loading fallback",
+          "Shows error fallback"
+        ],
+        [
+          "Can be nested around a subtree",
+          "Can isolate a failing subtree"
+        ]
+      ],
+      "diagram": "module pending → Suspense fallback → module ready → page\nmodule rejected → error boundary fallback"
+    },
+    "industry": "Dashboards, analytics screens, editors, and admin routes can be split into chunks and loaded on demand.",
+    "tip": "For this project, put lazy components behind an error boundary as well as Suspense for complete loading and failure handling.",
+    "mistakes": [
+      "Using lazy without a Suspense ancestor.",
+      "Assuming Suspense catches every fetch call automatically.",
+      "Forgetting to handle a failed module download.",
+      "Creating a separate chunk for every trivial component."
+    ],
+    "exercises": [
+      {
+        "question": "Lazy-load a settings page with a loading fallback.",
+        "hint": "Use React.lazy(() => import(...)) inside Suspense."
+      },
+      {
+        "question": "Describe what happens if the import rejects.",
+        "hint": "Show an error boundary fallback; Suspense only handles waiting."
+      }
+    ]
+  }
+}

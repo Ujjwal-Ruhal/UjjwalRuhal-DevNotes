@@ -1,0 +1,2399 @@
+{
+  "lessons": {
+    "html-document-structure": {
+      "title": "HTML document structure",
+      "intro": "Build a valid page shell and understand how the browser reads its markup.",
+      "what": "HTML describes the meaning and structure of page content. The doctype selects modern HTML parsing; html is the root, head contains page information, and body contains visible content.",
+      "realLife": "Think of a document as a book: the head is its cover information and the body is the pages readers see.",
+      "language": "jsx",
+      "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>My learning page</title>\n  </head>\n  <body>\n    <h1>Welcome</h1>\n    <p>Start learning HTML.</p>\n  </body>\n</html>",
+      "output": "A browser tab titled “My learning page” and a page with a Welcome heading.",
+      "happened": "The doctype enables standards mode. lang describes the document language. The head sets metadata and the title; the body holds rendered content.",
+      "lines": [
+        "doctype tells the browser to use modern HTML rules.",
+        "html lang=\"en\" identifies the page language for browsers and assistive technology.",
+        "head is for metadata; body is for visible page content.",
+        "The viewport meta tag makes the layout use the device width on mobile."
+      ],
+      "examples": [
+        {
+          "title": "Add a description",
+          "body": "A concise description helps search previews and makes the page purpose clear.",
+          "code": "<meta name=\"description\" content=\"Beginner lessons for building web pages.\">",
+          "output": "The browser stores a short page summary for search and sharing tools.",
+          "happened": "Metadata lives in head and does not appear as a paragraph in the page."
+        },
+        {
+          "title": "Choose the document language",
+          "body": "Set the main language on the root element.",
+          "code": "<html lang=\"hi\">\n  <body><p>Namaste!</p></body>\n</html>",
+          "output": "Assistive technology can pronounce the page using Hindi language rules.",
+          "happened": "Use a valid language tag matching the content."
+        }
+      ],
+      "useWhen": "Use one document shell per HTML page. Put visible content inside body and page-wide information in head. Set lang to the primary language of the page; use language changes on individual elements when needed.",
+      "mistakes": [
+        "Putting page content directly inside head.",
+        "Omitting the viewport meta tag and getting a desktop-sized page on phones."
+      ],
+      "exercises": [
+        {
+          "question": "Add a page title and a viewport meta tag to a minimal document.",
+          "hint": "Both belong inside head."
+        },
+        {
+          "question": "Set the document language for a Hindi page.",
+          "hint": "Put lang=\"hi\" on the html element."
+        }
+      ]
+    },
+    "html-semantic-elements": {
+      "title": "Semantic HTML elements",
+      "intro": "Choose elements by meaning so pages are easier to navigate, understand, and maintain.",
+      "what": "Semantic elements describe the role of content. header, nav, main, article, section, aside, and footer communicate structure to browsers, search engines, and assistive technology.",
+      "realLife": "A building has labeled rooms and exits; semantic elements label the important areas of a page.",
+      "language": "jsx",
+      "code": "<header><a href=\"/\">DevNotes</a></header>\n<nav aria-label=\"Main navigation\">\n  <a href=\"/lessons\">Lessons</a>\n</nav>\n<main>\n  <article>\n    <h1>Learn HTML</h1>\n    <p>Build pages with meaning.</p>\n  </article>\n</main>\n<footer>Updated today</footer>",
+      "output": "A page with a clear header, navigation, main content, article, and footer.",
+      "happened": "These elements look like ordinary containers unless styled, but their names tell tools what each region is for.",
+      "lines": [
+        "Use header for introductory content of a page or section.",
+        "nav groups important navigation links.",
+        "main contains the page’s primary unique content; normally use one visible main.",
+        "article is self-contained content; section groups a related thematic part.",
+        "Use footer for closing information about its page or section."
+      ],
+      "examples": [
+        {
+          "title": "An independent blog post",
+          "body": "An article can make sense when copied or syndicated on its own.",
+          "code": "<article>\n  <h2>Why semantic HTML helps</h2>\n  <p>Meaning improves navigation.</p>\n</article>",
+          "output": "A self-contained article with its own heading.",
+          "happened": "article expresses an independent unit, not just a visual card."
+        },
+        {
+          "title": "A labeled supporting section",
+          "body": "Use a section when related content has a heading and belongs together.",
+          "code": "<section aria-labelledby=\"faq-title\">\n  <h2 id=\"faq-title\">FAQs</h2>\n  <p>Answers to common questions.</p>\n</section>",
+          "output": "A named FAQ section that can be understood in context.",
+          "happened": "The heading and section label provide a meaningful grouping."
+        }
+      ],
+      "useWhen": "Choose a semantic element when its meaning matches the content. Use div for a generic styling or scripting container with no stronger meaning. Do not choose elements only because their default appearance looks convenient.",
+      "mistakes": [
+        "Using section as a generic replacement for every div.",
+        "Adding multiple main regions to one page without a clear need."
+      ],
+      "exercises": [
+        {
+          "question": "Mark the unique central content of a page.",
+          "hint": "Use main."
+        },
+        {
+          "question": "Group a standalone news story that can be reused elsewhere.",
+          "hint": "Use article with its own heading."
+        }
+      ]
+    },
+    "html-text-and-links": {
+      "title": "Headings, text, and links",
+      "intro": "Create a readable content outline and links that explain where they go.",
+      "what": "Headings form a navigable outline; paragraphs group prose; anchors link to another location. Heading levels show hierarchy, not font size.",
+      "realLife": "A table of contents helps readers scan a book; heading levels create the same map for a web page.",
+      "language": "jsx",
+      "code": "<h1>JavaScript functions</h1>\n<section>\n  <h2>Parameters</h2>\n  <p>Parameters name the values a function receives.</p>\n  <a href=\"/learn/js-functions\">Study functions</a>\n</section>",
+      "output": "One main heading, a nested section heading, explanatory text, and a descriptive link.",
+      "happened": "The hierarchy is conveyed by h1 and h2. The anchor destination is its href, while the link text names the destination.",
+      "lines": [
+        "Use one descriptive h1 for the page’s main subject.",
+        "Use h2 for sections within the page and h3 for subsections within an h2.",
+        "Use p for prose; use strong or em only when emphasis or stress is intended.",
+        "Use link text that still makes sense when read out of context."
+      ],
+      "examples": [
+        {
+          "title": "Link to another site safely",
+          "body": "A link can describe an external destination.",
+          "code": "<a href=\"https://developer.mozilla.org/\">Read the MDN HTML guide</a>",
+          "output": "A readable link whose text tells the reader what opens.",
+          "happened": "The href holds the destination; descriptive text is announced as the link name."
+        },
+        {
+          "title": "Jump to a section on this page",
+          "body": "A fragment link moves to an element with the matching id.",
+          "code": "<a href=\"#examples\">Skip to examples</a>\n<h2 id=\"examples\">Examples</h2>",
+          "output": "Selecting the link moves focus/navigation to the examples section.",
+          "happened": "The fragment value after # matches the target element id."
+        }
+      ],
+      "useWhen": "Use anchors for navigation to another page or location. Use buttons for actions that change the current page or submit data. Keep heading levels in a logical order even when CSS changes their appearance.",
+      "mistakes": [
+        "Skipping heading levels just to get a smaller-looking heading.",
+        "Using “click here” as link text without explaining its destination."
+      ],
+      "exercises": [
+        {
+          "question": "Write a heading outline for a recipe page.",
+          "hint": "Start with h1, then h2 for ingredients and method."
+        },
+        {
+          "question": "Make a link to a page section called tips.",
+          "hint": "Give the target id=\"tips\" and link to #tips."
+        }
+      ]
+    },
+    "html-images-and-media": {
+      "title": "Images and media",
+      "intro": "Add images, audio, and video with alternatives, captions, and sensible loading behavior.",
+      "what": "img embeds an image; alt provides its text alternative. Audio and video elements provide native media controls, while source can offer different formats.",
+      "realLife": "Alternative text is the spoken description beside a picture in an audio tour.",
+      "language": "jsx",
+      "code": "<figure>\n  <img src=\"garden.jpg\" alt=\"Red tulips beside a stone path\">\n  <figcaption>Spring flowers in the garden.</figcaption>\n</figure>\n<video controls preload=\"metadata\" poster=\"preview.jpg\">\n  <source src=\"lesson.mp4\" type=\"video/mp4\">\n  Your browser cannot play this video.\n</video>",
+      "output": "An image with a useful text alternative and a video with controls and fallback text.",
+      "happened": "alt conveys the image meaning. figure/figcaption associate a caption. controls lets the visitor operate the video.",
+      "lines": [
+        "Write alt text for informative images; describe the information, not every pixel.",
+        "Use alt=\"\" for purely decorative images so screen readers can skip them.",
+        "Add width and height attributes to reduce layout shifts as images load.",
+        "Provide controls for media and consider captions/transcripts for speech."
+      ],
+      "examples": [
+        {
+          "title": "Decorative image",
+          "body": "A decorative flourish adds no information beyond nearby text.",
+          "code": "<img src=\"sparkle.svg\" alt=\"\">",
+          "output": "The image is displayed visually and ignored by screen readers.",
+          "happened": "An empty alt is intentional for decorative content; omitting alt is different."
+        },
+        {
+          "title": "Responsive image source",
+          "body": "Offer a smaller crop for narrow screens and a larger one for wider screens.",
+          "code": "<picture>\n  <source media=\"(max-width: 600px)\" srcset=\"portrait-small.jpg\">\n  <img src=\"portrait-large.jpg\" alt=\"A learner at a desk\" width=\"900\" height=\"600\">\n</picture>",
+          "output": "The browser selects an appropriate image source while keeping a text alternative.",
+          "happened": "picture/source provide choices; img remains the required fallback and semantic image."
+        }
+      ],
+      "useWhen": "Use img for meaningful pictures and CSS backgrounds for decoration. Prefer native audio/video elements for media playback. Choose lazy loading for below-the-fold images, but not for the main hero image that should appear immediately.",
+      "mistakes": [
+        "Using the filename as alt text.",
+        "Leaving meaningful images without alt, or repeating nearby captions verbatim."
+      ],
+      "exercises": [
+        {
+          "question": "Write alt text for a chart showing monthly signups.",
+          "hint": "Describe the key trend or values, not “chart image”."
+        },
+        {
+          "question": "Mark an ornamental divider as decorative.",
+          "hint": "Use an empty alt attribute."
+        }
+      ]
+    },
+    "html-lists-and-tables": {
+      "title": "Lists and data tables",
+      "intro": "Represent grouped items and tabular data with the correct structure.",
+      "what": "ul is an unordered list, ol is an ordered sequence, and dl pairs terms with descriptions. Tables organize data with rows and headers; they are not page layout tools.",
+      "realLife": "A shopping list is a group; numbered assembly steps have an order; a timetable compares values by row and column.",
+      "language": "jsx",
+      "code": "<ol>\n  <li>Open the lesson</li>\n  <li>Read the example</li>\n</ol>\n<table>\n  <caption>Weekly study time</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Minutes</th></tr></thead>\n  <tbody><tr><th scope=\"row\">Monday</th><td>25</td></tr></tbody>\n</table>",
+      "output": "A numbered sequence and a small table with a caption and associated row/column headers.",
+      "happened": "li is a child of a list. caption names the table; th cells communicate headers and scope associates them with data.",
+      "lines": [
+        "Choose ol when sequence or ranking matters; choose ul when order does not matter.",
+        "Put each list item inside li.",
+        "Use a table only when the information naturally compares rows and columns.",
+        "Provide caption and th headers; use scope to clarify simple table relationships."
+      ],
+      "examples": [
+        {
+          "title": "A definition list",
+          "body": "Pair a word with its explanation.",
+          "code": "<dl>\n  <dt>Element</dt>\n  <dd>A named piece of HTML structure.</dd>\n</dl>",
+          "output": "A term and its associated definition.",
+          "happened": "dt names the term; dd contains its description."
+        },
+        {
+          "title": "A nested task list",
+          "body": "Group related subtasks under a parent list item.",
+          "code": "<ul>\n  <li>Prepare the page\n    <ul><li>Add a title</li><li>Check the links</li></ul>\n  </li>\n</ul>",
+          "output": "One parent task with two nested tasks.",
+          "happened": "The nested ul belongs inside the parent li."
+        }
+      ],
+      "useWhen": "Use lists for collections and steps, and tables for genuinely two-dimensional data. Use CSS Grid or Flexbox for page layout instead of a table. For complex data tables, add explicit header associations.",
+      "mistakes": [
+        "Using a table to align unrelated page sections.",
+        "Creating list bullets with manual hyphens instead of list markup."
+      ],
+      "exercises": [
+        {
+          "question": "Represent three ordered setup instructions.",
+          "hint": "Use ol with three li elements."
+        },
+        {
+          "question": "Add a column header for a price column.",
+          "hint": "Use th with scope=\"col\"."
+        }
+      ]
+    },
+    "html-forms": {
+      "title": "Forms and validation",
+      "intro": "Collect user input with labels, appropriate controls, and helpful built-in validation.",
+      "what": "A form groups controls and submits data. Labels give inputs an accessible name; name determines the submitted key. Input types enable suitable keyboards and validation.",
+      "realLife": "A form is like a paper application: each field needs a clear question and a place for the answer.",
+      "language": "jsx",
+      "code": "<form action=\"/subscribe\" method=\"post\">\n  <label for=\"email\">Email address</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required autocomplete=\"email\">\n  <button type=\"submit\">Subscribe</button>\n</form>",
+      "output": "A labeled email field that must contain a valid email before submission.",
+      "happened": "for and id connect label and input. name is the submitted key. type=email and required provide native validation.",
+      "lines": [
+        "Choose input type based on the expected value: email, number, date, password, and more.",
+        "Always provide a visible label; placeholder text is only a hint.",
+        "Use name to include a control in submitted form data.",
+        "Use required and constraints for basic validation, then validate again on the server."
+      ],
+      "examples": [
+        {
+          "title": "A radio choice group",
+          "body": "Radio buttons are appropriate when only one answer can be selected.",
+          "code": "<fieldset>\n  <legend>Choose a plan</legend>\n  <label><input type=\"radio\" name=\"plan\" value=\"basic\"> Basic</label>\n  <label><input type=\"radio\" name=\"plan\" value=\"pro\"> Pro</label>\n</fieldset>",
+          "output": "A named group with one selected plan at a time.",
+          "happened": "Matching name values put the radios in one exclusive group. fieldset and legend label the group."
+        },
+        {
+          "title": "A checkbox preference",
+          "body": "Checkboxes represent independent true/false choices.",
+          "code": "<label><input type=\"checkbox\" name=\"updates\" value=\"yes\"> Email me updates</label>",
+          "output": "A checked checkbox submits updates=yes; an unchecked one is omitted.",
+          "happened": "Use a checkbox when the visitor may independently enable or disable a preference."
+        }
+      ],
+      "useWhen": "Use email for email addresses, number for numeric values, select for a compact choice list, radios for a few mutually exclusive choices, and checkboxes for independent options. Add custom validation only when native constraints cannot express the rule.",
+      "mistakes": [
+        "Using placeholder instead of a label.",
+        "Trusting browser validation without server-side validation."
+      ],
+      "exercises": [
+        {
+          "question": "Build a required name field with a label.",
+          "hint": "Connect label for to input id, and give the input a name."
+        },
+        {
+          "question": "Choose controls for a single plan and multiple preferences.",
+          "hint": "Radio for one plan; checkboxes for multiple preferences."
+        }
+      ]
+    },
+    "html-accessibility": {
+      "title": "Accessible HTML basics",
+      "intro": "Make controls, content, and navigation work with keyboards and assistive technology.",
+      "what": "Accessible HTML starts with native elements used for their intended purpose. Labels, headings, landmarks, keyboard-operable controls, and text alternatives give people different ways to understand and operate a page.",
+      "realLife": "A building should have readable signs and routes that work for people walking, rolling, or following audio directions.",
+      "language": "jsx",
+      "code": "<a href=\"#main-content\">Skip to main content</a>\n<header><nav aria-label=\"Primary\">...</nav></header>\n<main id=\"main-content\">\n  <h1>Account settings</h1>\n  <button type=\"button\">Save changes</button>\n</main>",
+      "output": "Keyboard users can skip repeated navigation, identify page regions, and activate a real button.",
+      "happened": "A skip link targets main. Landmarks and heading identify structure. Native button supports keyboard activation by default.",
+      "lines": [
+        "Use buttons for actions and anchors for navigation.",
+        "Preserve a logical heading order and label every form control.",
+        "Keep keyboard focus visible and make all functionality available without a mouse.",
+        "Use ARIA only to add missing information; semantic HTML is the first choice."
+      ],
+      "examples": [
+        {
+          "title": "Provide an accessible name for an icon button",
+          "body": "An icon-only control needs text that explains its action.",
+          "code": "<button type=\"button\" aria-label=\"Close dialog\">\n  <svg aria-hidden=\"true\">...</svg>\n</button>",
+          "output": "Assistive technology announces a button named “Close dialog”.",
+          "happened": "aria-label names the control and the decorative SVG is hidden from the accessibility tree."
+        },
+        {
+          "title": "Mark a status message",
+          "body": "A changing status can be announced without moving focus.",
+          "code": "<p role=\"status\">Settings saved.</p>",
+          "output": "Assistive technology can announce the status politely.",
+          "happened": "Use a native status/live region only when the message updates dynamically."
+        }
+      ],
+      "useWhen": "Prefer native landmarks, buttons, links, labels, and headings. Use ARIA when the native element cannot express a needed role or state. Test keyboard operation and screen-reader names instead of relying on visual appearance alone.",
+      "mistakes": [
+        "Using a clickable div instead of a button or link.",
+        "Adding ARIA roles that conflict with the element’s native meaning."
+      ],
+      "exercises": [
+        {
+          "question": "Make an icon-only close control understandable.",
+          "hint": "Use a button with an accessible name."
+        },
+        {
+          "question": "Add a skip link to the main content.",
+          "hint": "Point an anchor to the id on main."
+        }
+      ]
+    },
+    "html-head-metadata": {
+      "title": "Page titles and metadata",
+      "intro": "Set document language, title, viewport, description, and resource hints thoughtfully.",
+      "what": "The head contains document-wide information used by browsers, search tools, and link previews. The title appears in the browser tab; metadata describes the page but does not replace useful visible content.",
+      "realLife": "A package label identifies what is inside before someone opens the box.",
+      "language": "jsx",
+      "code": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CSS Grid basics | DevNotes</title>\n  <meta name=\"description\" content=\"Learn when and how to use CSS Grid.\">\n</head>",
+      "output": "A tab title and a concise summary, with correct text encoding and mobile viewport.",
+      "happened": "charset helps decode text; viewport controls mobile layout; title and description identify the page.",
+      "lines": [
+        "Keep one specific title for each page.",
+        "Write a useful description that summarizes the page accurately.",
+        "Include UTF-8 charset early in the head.",
+        "Do not stuff metadata with repeated keywords."
+      ],
+      "examples": [
+        {
+          "title": "Set a theme color",
+          "body": "A browser may use the theme color around browser UI on supported devices.",
+          "code": "<meta name=\"theme-color\" content=\"#0d1117\">",
+          "output": "The browser may tint its surrounding interface with the chosen color.",
+          "happened": "This is a browser hint and does not style the website itself."
+        },
+        {
+          "title": "Add a favicon",
+          "body": "A favicon identifies the site in tabs and bookmarks.",
+          "code": "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">",
+          "output": "A matching icon can appear beside the page title in the tab.",
+          "happened": "The link element references an external icon file."
+        }
+      ],
+      "useWhen": "Include metadata that serves a real browser or sharing need. Use title and description on every public page. Add resource preload hints only after measuring a critical asset; unnecessary hints compete for bandwidth.",
+      "mistakes": [
+        "Using the same vague title on every page.",
+        "Expecting a meta description to force a specific search result snippet."
+      ],
+      "exercises": [
+        {
+          "question": "Write a specific tab title for a CSS Grid tutorial.",
+          "hint": "Name both the subject and site."
+        },
+        {
+          "question": "Add a short search summary.",
+          "hint": "Use the description meta tag."
+        }
+      ]
+    },
+    "html-navigation": {
+      "title": "Navigation and page landmarks",
+      "intro": "Build a clear navigation system and let keyboard users move quickly through the page.",
+      "what": "nav identifies a major group of navigation links; main identifies the central content. A skip link and meaningful link names reduce repeated effort for keyboard and screen-reader users.",
+      "realLife": "A map should show the main routes and label destinations clearly, not make people guess which door a sign means.",
+      "language": "jsx",
+      "code": "<a class=\"skip-link\" href=\"#main\">Skip to content</a>\n<nav aria-label=\"Course navigation\">\n  <a href=\"/html\">HTML</a>\n  <a href=\"/css\">CSS</a>\n</nav>\n<main id=\"main\">\n  <h1>HTML lessons</h1>\n</main>",
+      "output": "A named course navigation and a keyboard shortcut that skips to the main region.",
+      "happened": "The skip link is first in focus order. nav has a distinguishing accessible label; main receives the target id.",
+      "lines": [
+        "Use nav for a major navigation region, not every group of links.",
+        "Label multiple nav landmarks so users can tell them apart.",
+        "Place a skip link early in the page and target the main region.",
+        "Use descriptive link text rather than repeating generic “More”."
+      ],
+      "examples": [
+        {
+          "title": "Breadcrumb navigation",
+          "body": "Show a short route back through the content hierarchy.",
+          "code": "<nav aria-label=\"Breadcrumb\">\n  <ol><li><a href=\"/learn\">Learning path</a></li><li aria-current=\"page\">HTML</li></ol>\n</nav>",
+          "output": "A breadcrumb trail where the current page is identified.",
+          "happened": "An ordered list communicates hierarchy; aria-current marks the active destination."
+        },
+        {
+          "title": "Current navigation item",
+          "body": "Expose which section is active.",
+          "code": "<a href=\"/css\" aria-current=\"page\">CSS</a>",
+          "output": "Assistive technology can announce the current page or item.",
+          "happened": "Use aria-current only on the active link, not every navigation item."
+        }
+      ],
+      "useWhen": "Use a nav landmark for primary, course, or breadcrumb navigation. Use ordinary links for destinations, and a button for opening a menu or performing an action. Keep the active page indicator programmatic as well as visual.",
+      "mistakes": [
+        "Creating many unlabeled nav landmarks.",
+        "Using a link with href=\"#\" as a fake button."
+      ],
+      "exercises": [
+        {
+          "question": "Add a skip link to a page with repeated navigation.",
+          "hint": "Make it the first focusable control and link to main."
+        },
+        {
+          "question": "Distinguish breadcrumbs from primary navigation.",
+          "hint": "Give each nav a descriptive label."
+        }
+      ]
+    },
+    "html-data-attributes": {
+      "title": "Data attributes and embedded content",
+      "intro": "Attach small custom data values and embed other pages responsibly.",
+      "what": "data-* attributes store custom strings on an element for scripts or CSS selectors. iframe embeds another browsing context and should have a title, a clear purpose, and the smallest required permissions.",
+      "realLife": "A shipping label may include a tracking code; data attributes attach a small machine-readable label to an element.",
+      "language": "jsx",
+      "code": "<button data-topic-id=\"css-grid\">Save this topic</button>\n<iframe\n  src=\"https://example.org/map\"\n  title=\"Map showing the campus entrance\"\n  loading=\"lazy\"\n  sandbox=\"allow-scripts\">\n</iframe>",
+      "output": "A button carries a custom topic id; an embedded map has an accessible title and limited capabilities.",
+      "happened": "dataset exposes data-topic-id as topicId in JavaScript. iframe creates a separate document and sandbox limits its capabilities.",
+      "lines": [
+        "Attribute names start with data- and values are strings.",
+        "Read data-topic-id in JavaScript as element.dataset.topicId.",
+        "Give each iframe a concise title that explains the embedded content.",
+        "Use sandbox and allow only the capabilities the embed actually needs."
+      ],
+      "examples": [
+        {
+          "title": "Read a data value",
+          "body": "Use the dataset API for a small identifier associated with a control.",
+          "code": "<button data-user-id=\"42\">View profile</button>\n<script>\n  const id = button.dataset.userId\n</script>",
+          "output": "The JavaScript value is the string \"42\".",
+          "happened": "Hyphenated data names become camelCase properties on dataset."
+        },
+        {
+          "title": "Lazy-load a map iframe",
+          "body": "Defer below-the-fold embeds to reduce startup work.",
+          "code": "<iframe src=\"/map\" title=\"Neighborhood map\" loading=\"lazy\"></iframe>",
+          "output": "The browser can wait until the frame nears the visible area before loading it.",
+          "happened": "Lazy loading is useful for offscreen content, but not for an essential immediately visible embed."
+        }
+      ],
+      "useWhen": "Use data attributes for small per-element values that connect markup to behavior. Use a normal JavaScript data model for larger or sensitive data. Embed third-party content only when needed and restrict iframe permissions.",
+      "mistakes": [
+        "Putting secrets or large JSON payloads in data attributes.",
+        "Using an iframe without a title or broad sandbox permissions."
+      ],
+      "exercises": [
+        {
+          "question": "Read data-course-id=\"html\" from a button.",
+          "hint": "Access dataset.courseId."
+        },
+        {
+          "question": "Add an accessible name to an embedded video.",
+          "hint": "Use the iframe title attribute."
+        }
+      ]
+    },
+    "html-custom-elements": {
+      "title": "HTML custom elements",
+      "intro": "Understand web components and when a reusable custom HTML element is useful.",
+      "what": "Custom elements let a project define its own HTML tag through the Custom Elements API. Names must contain a hyphen, and a registered class can react when instances connect to the document.",
+      "realLife": "A custom element is a reusable appliance with a clear interface, built from smaller standard parts.",
+      "language": "jsx",
+      "code": "class StudyBadge extends HTMLElement {\n  connectedCallback() {\n    this.textContent = this.getAttribute(\"label\") ?? \"Study topic\"\n  }\n}\ncustomElements.define(\"study-badge\", StudyBadge)",
+      "output": "<study-badge label=\"HTML\"></study-badge> displays the label HTML after registration.",
+      "happened": "The class extends HTMLElement, connectedCallback runs when inserted, and define registers the hyphenated tag name.",
+      "lines": [
+        "Choose a custom tag name with a hyphen.",
+        "Register the element once with customElements.define.",
+        "Use lifecycle callbacks for setup and cleanup that match element connection.",
+        "Use attributes for simple configuration; document the supported API."
+      ],
+      "examples": [
+        {
+          "title": "React to attribute changes",
+          "body": "Observe an attribute when the displayed value should update.",
+          "code": "static observedAttributes = [\"label\"]\nattributeChangedCallback() {\n  this.textContent = this.getAttribute(\"label\") ?? \"Study topic\"\n}",
+          "output": "Changing the label attribute updates the custom element text.",
+          "happened": "The browser calls attributeChangedCallback for listed observed attributes."
+        },
+        {
+          "title": "Use a built-in element first",
+          "body": "A plain button already has keyboard and form behavior.",
+          "code": "<button type=\"button\">Save</button>",
+          "output": "A native, accessible button with no custom JavaScript required.",
+          "happened": "Custom elements add value for reusable behavior or integrations, not for wrapping every native tag."
+        }
+      ],
+      "useWhen": "Use native HTML controls for common elements. Choose a custom element when a reusable component must work across frameworks or be distributed as a web platform primitive. In a single React app, ordinary React components are often simpler.",
+      "mistakes": [
+        "Registering the same custom-element name more than once.",
+        "Recreating a native button or input without preserving its built-in accessibility."
+      ],
+      "exercises": [
+        {
+          "question": "Name a custom element for a study timer.",
+          "hint": "Its tag name must include a hyphen."
+        },
+        {
+          "question": "Choose between a button and a custom element for a simple save action.",
+          "hint": "Use the native button."
+        }
+      ]
+    },
+    "css-selectors": {
+      "title": "CSS selectors",
+      "intro": "Target elements by tag, class, relationship, or state without styling unrelated content.",
+      "what": "A selector chooses which elements receive a CSS rule. Type, class, id, attribute, combinator, and pseudo-class selectors each express a different kind of match.",
+      "realLife": "A selector is like a filing rule: “all overdue invoices” describes which records receive the next action.",
+      "language": "javascript",
+      "code": ".lesson-card { padding: 1rem; }\n.lesson-card h2 { margin-block: 0 0.5rem; }\nbutton[disabled] { cursor: not-allowed; }\nnav a:hover { color: seagreen; }",
+      "output": "Cards get spacing, their headings get a bottom margin, disabled buttons get a cursor, and hovered nav links change color.",
+      "happened": "A class selector targets reusable groups. A descendant selector targets nested headings. Attribute and pseudo-class selectors target state.",
+      "lines": [
+        "A type selector matches every element of that type.",
+        "A class begins with a dot and can be reused; an id begins with # and should identify one element.",
+        "Whitespace means descendant; > means direct child.",
+        "Pseudo-classes such as :hover, :focus-visible, and :checked match a current state."
+      ],
+      "examples": [
+        {
+          "title": "Style a focused control",
+          "body": "Keep keyboard focus easy to see.",
+          "code": "input:focus-visible {\n  outline: 3px solid #42d99a;\n  outline-offset: 2px;\n}",
+          "output": "A visible outline appears when a control receives keyboard focus.",
+          "happened": "focus-visible targets the focus state when the browser determines a visible indicator is useful."
+        },
+        {
+          "title": "Match a direct child only",
+          "body": "Use the child combinator when nested descendants should not match.",
+          "code": ".menu > li {\n  display: inline-flex;\n}",
+          "output": "Only list items directly inside .menu become inline flex items.",
+          "happened": "The > combinator is narrower than a space descendant selector."
+        }
+      ],
+      "useWhen": "Prefer a clear class for reusable component styling. Use state pseudo-classes for interaction and accessibility states. Use a descendant selector when the relationship is stable; avoid selectors so broad that unrelated components inherit styling.",
+      "mistakes": [
+        "Using IDs for routine styling, which makes overrides harder.",
+        "Removing focus outlines without providing a replacement."
+      ],
+      "exercises": [
+        {
+          "question": "Select all links directly inside a nav element.",
+          "hint": "Use nav > a."
+        },
+        {
+          "question": "Style a checked checkbox.",
+          "hint": "Use the :checked pseudo-class."
+        }
+      ]
+    },
+    "css-cascade-specificity": {
+      "title": "Cascade and specificity",
+      "intro": "Understand why one CSS rule wins and how to keep overrides predictable.",
+      "what": "When multiple declarations apply, the cascade compares origin and importance, cascade layer, specificity, and source order. Specificity is a scoring mechanism, not a reason to make selectors complicated.",
+      "realLife": "If two people give conflicting directions, a clear priority system decides which instruction applies.",
+      "language": "javascript",
+      "code": ".button { color: #dfe7ef; }\n.toolbar .button { color: #42d99a; }\n.button { color: #fff; }",
+      "output": "The .toolbar .button rule wins because its selector is more specific than either .button rule.",
+      "happened": "The later .button declaration cannot beat the more specific selector. If specificity ties, the later declaration wins.",
+      "lines": [
+        "First check whether the rule matches the element.",
+        "Then compare cascade origin, importance, and layer.",
+        "Compare specificity only after those cascade steps.",
+        "If specificity ties, the rule later in source order wins."
+      ],
+      "examples": [
+        {
+          "title": "Make an override easier",
+          "body": "Prefer a component modifier class over stacking more ancestors.",
+          "code": ".button { color: #dfe7ef; }\n.button--primary { color: #07140e; }",
+          "output": "The primary variant has an explicit, reusable color rule.",
+          "happened": "A modifier class documents the intended variant and keeps the selector simple."
+        },
+        {
+          "title": "Avoid routine !important",
+          "body": "Use !important only for a deliberate utility or a constrained override.",
+          "code": ".visually-hidden {\n  position: absolute !important;\n}",
+          "output": "The declaration resists competing rules, but also becomes harder to override.",
+          "happened": "Importance changes cascade priority; it should not be the default fix for unclear CSS."
+        }
+      ],
+      "useWhen": "Use a component class or variant when styling a reusable part. Use cascade layers for large systems with clear precedence. Reach for !important only when the priority is intentional and documented, such as a utility that must always apply.",
+      "mistakes": [
+        "Assuming the last rule always wins.",
+        "Increasing selector complexity each time a style conflict appears."
+      ],
+      "exercises": [
+        {
+          "question": "Which wins: .card or .page .card if both set color?",
+          "hint": "The selector with more specificity usually wins within the same cascade layer."
+        },
+        {
+          "question": "Replace a growing chain of overrides with a named variant.",
+          "hint": "Add a modifier class such as .button--danger."
+        }
+      ]
+    },
+    "css-box-model": {
+      "title": "The CSS box model",
+      "intro": "Control element size with content, padding, border, and margin.",
+      "what": "Every element is laid out as a box. Its content size is surrounded by padding and border; margin creates space outside. box-sizing:border-box makes declared width include padding and border.",
+      "realLife": "A framed picture has the picture area, inner mat, frame, and space around the frame.",
+      "language": "javascript",
+      "code": ".card {\n  box-sizing: border-box;\n  width: 20rem;\n  padding: 1rem;\n  border: 1px solid #293440;\n  margin-block: 1.5rem;\n}",
+      "output": "The card is at most 20rem wide including its padding and border, with outside vertical spacing.",
+      "happened": "border-box includes padding and border in width. Margin remains outside the declared size.",
+      "lines": [
+        "Content is the text or child area.",
+        "Padding adds room between content and border.",
+        "Border surrounds padding and content.",
+        "Margin separates this box from neighboring boxes.",
+        "Use border-box for predictable width calculations."
+      ],
+      "examples": [
+        {
+          "title": "Let a field fill its container",
+          "body": "Use max-width to avoid oversized form controls.",
+          "code": "input {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 32rem;\n}",
+          "output": "The field fills its parent but stops growing after 32rem.",
+          "happened": "With border-box, the full width includes borders and padding."
+        },
+        {
+          "title": "Use gap for layout spacing",
+          "body": "Grid and flex gap often express spacing more clearly than child margins.",
+          "code": ".cards {\n  display: grid;\n  gap: 1rem;\n}",
+          "output": "A consistent gap appears between grid items without adding space around the grid.",
+          "happened": "gap belongs to the layout container and avoids margin-collapsing surprises."
+        }
+      ],
+      "useWhen": "Set box-sizing:border-box globally for easier sizing. Use padding for inner breathing room, margin for outside separation, and gap for space between children in a flex or grid layout.",
+      "mistakes": [
+        "Forgetting that default content-box widths grow when padding is added.",
+        "Using large negative margins to compensate for incorrect box sizing."
+      ],
+      "exercises": [
+        {
+          "question": "Make a 300px card whose border and padding fit inside 300px.",
+          "hint": "Use box-sizing:border-box."
+        },
+        {
+          "question": "Add equal spacing between grid cards.",
+          "hint": "Use gap on the grid container."
+        }
+      ]
+    },
+    "css-typography-colors": {
+      "title": "Typography and color",
+      "intro": "Set readable type, spacing, and contrast that adapts across screens.",
+      "what": "Typography controls how text is shaped and spaced. Color communicates emphasis and state; it must keep enough contrast and should not be the only way to convey meaning.",
+      "realLife": "A sign needs a legible type size and enough contrast to be read in bright or dim light.",
+      "language": "javascript",
+      "code": ".lesson-title {\n  font-family: system-ui, sans-serif;\n  font-size: clamp(1.8rem, 4vw, 2.6rem);\n  line-height: 1.15;\n  letter-spacing: -0.03em;\n  color: #edf3f8;\n}",
+      "output": "A heading scales within readable minimum and maximum sizes, with a compact line height.",
+      "happened": "clamp() limits a fluid value. Unitless line-height scales with the current font size.",
+      "lines": [
+        "Choose a typeface with readable glyphs and a sensible fallback.",
+        "Use rem for type sizes that should respect user font preferences.",
+        "Keep body line height generous enough for comfortable reading.",
+        "Check text and control contrast; pair color with labels, icons, or shape."
+      ],
+      "examples": [
+        {
+          "title": "Use a fluid body size",
+          "body": "Clamp type within a comfortable range instead of changing at many breakpoints.",
+          "code": "body {\n  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);\n  line-height: 1.7;\n}",
+          "output": "Body text grows slightly on larger screens but remains within defined bounds.",
+          "happened": "The middle value responds to viewport width; clamp sets the floor and ceiling."
+        },
+        {
+          "title": "Add a non-color status cue",
+          "body": "Pair a color with text so the status remains clear for more people.",
+          "code": ".status-error { color: #ffaaa5; }\n<span class=\"status-error\">Error: email is required</span>",
+          "output": "The color highlights a status already named by the text.",
+          "happened": "Text preserves meaning when colors are hard to distinguish or styles are unavailable."
+        }
+      ],
+      "useWhen": "Use a small type scale and rem-based sizes for content. Use clamp for fluid headings when intermediate sizes help. Choose colors from a documented palette and verify contrast for normal and large text.",
+      "mistakes": [
+        "Using very low-contrast muted text for important instructions.",
+        "Using color alone to show success, failure, or selection."
+      ],
+      "exercises": [
+        {
+          "question": "Set a heading size that scales from 28px to 42px.",
+          "hint": "Use clamp() with a fluid middle value."
+        },
+        {
+          "question": "Show an error without relying only on red.",
+          "hint": "Add explicit error text or an icon with an accessible name."
+        }
+      ]
+    },
+    "css-flexbox": {
+      "title": "Flexbox layouts",
+      "intro": "Arrange items along one main axis and control alignment, wrapping, and available space.",
+      "what": "Flexbox is a one-dimensional layout system. A container chooses a main axis; its items can grow, shrink, wrap, and align along main and cross axes.",
+      "realLife": "A row of seats can keep a gap, distribute extra space, and wrap overflow into another row.",
+      "language": "javascript",
+      "code": ".toolbar {\n  display: flex;\n  align-items: center;\n  gap: 0.75rem;\n}\n.toolbar .search {\n  flex: 1 1 16rem;\n  min-width: 0;\n}",
+      "output": "Toolbar items align vertically; the search field takes spare space while being allowed to shrink.",
+      "happened": "display:flex establishes a flex formatting context. flex shorthand sets grow, shrink, and basis; min-width:0 permits shrinking below min-content size.",
+      "lines": [
+        "Choose row or column with flex-direction.",
+        "Use gap for consistent spacing between items.",
+        "align-items controls the cross axis; justify-content distributes main-axis space.",
+        "flex-wrap lets items move onto another line.",
+        "Set min-width:0 on shrinking text or inputs when intrinsic width causes overflow."
+      ],
+      "examples": [
+        {
+          "title": "Wrap a group of tags",
+          "body": "Allow items to wrap when the container narrows.",
+          "code": ".tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n}",
+          "output": "Tags flow to another row rather than forcing horizontal overflow.",
+          "happened": "flex-wrap changes whether items stay on one line or can wrap."
+        },
+        {
+          "title": "Push one action to the far edge",
+          "body": "Use auto margin when a single item should take the remaining space.",
+          "code": ".toolbar .account {\n  margin-left: auto;\n}",
+          "output": "The account action sits at the end of the row after other items.",
+          "happened": "The auto margin absorbs available free space along the main axis."
+        }
+      ],
+      "useWhen": "Use Flexbox for a row or column of related items, such as toolbars, nav items, or aligned controls. Use Grid when rows and columns must be controlled together.",
+      "mistakes": [
+        "Using justify-content when the problem is cross-axis alignment.",
+        "Forgetting flex items’ min-content width and causing narrow-screen overflow."
+      ],
+      "exercises": [
+        {
+          "question": "Center items vertically in a toolbar.",
+          "hint": "Use align-items:center."
+        },
+        {
+          "question": "Let cards wrap with a consistent 12px gap.",
+          "hint": "Use flex-wrap:wrap and gap:12px."
+        }
+      ]
+    },
+    "css-grid": {
+      "title": "CSS Grid layouts",
+      "intro": "Build two-dimensional layouts with explicit rows, columns, and responsive tracks.",
+      "what": "Grid lays items out in rows and columns simultaneously. You can define tracks, gaps, alignment, and placement for a whole area.",
+      "realLife": "A spreadsheet has row and column tracks; Grid uses similar structure for page layouts.",
+      "language": "javascript",
+      "code": ".lesson-grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 1rem;\n}",
+      "output": "Three equal, shrinkable columns appear with a 1rem gap.",
+      "happened": "repeat creates tracks. minmax(0,1fr) allows content to shrink instead of forcing columns wider than the container.",
+      "lines": [
+        "Choose grid-template-columns and rows to define tracks.",
+        "fr distributes available space after fixed sizes and gaps.",
+        "minmax sets a track’s lower and upper bounds.",
+        "Use gap rather than margins for spacing between grid cells."
+      ],
+      "examples": [
+        {
+          "title": "Responsive auto-fit cards",
+          "body": "Let the browser choose how many cards fit at the available width.",
+          "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));\n  gap: 1rem;\n}",
+          "output": "Cards form as many columns as fit, then wrap to fewer columns on narrow screens.",
+          "happened": "auto-fit packs tracks into the container; minmax gives each card a useful minimum."
+        },
+        {
+          "title": "Name page areas",
+          "body": "Named areas make larger page layouts easier to read.",
+          "code": ".page {\n  display: grid;\n  grid-template-areas: \"header header\" \"nav main\";\n}\n.header { grid-area: header; }\n.main { grid-area: main; }",
+          "output": "Header spans both columns while navigation and main content occupy the second row.",
+          "happened": "The template names areas; children opt into those areas with grid-area."
+        }
+      ],
+      "useWhen": "Use Grid when both rows and columns matter, for dashboards, galleries, and page shells. Use Flexbox for one-dimensional alignment or a simple row/column of items.",
+      "mistakes": [
+        "Setting fixed pixel tracks that cannot shrink on phones.",
+        "Using Grid for simple text flow when normal block layout already works."
+      ],
+      "exercises": [
+        {
+          "question": "Create two equal columns with a 16px gap.",
+          "hint": "Use repeat(2, minmax(0, 1fr)) and gap:16px."
+        },
+        {
+          "question": "Make cards auto-wrap with a 240px minimum.",
+          "hint": "Use repeat(auto-fit, minmax(15rem, 1fr))."
+        }
+      ]
+    },
+    "css-responsive-design": {
+      "title": "Responsive CSS",
+      "intro": "Make layouts adapt to available space, content, and user preferences.",
+      "what": "Responsive design lets content remain usable on different viewports. Flexible sizing, wrapping, and intrinsic layout often work before media queries; breakpoints handle genuine layout changes.",
+      "realLife": "A good room layout adjusts its furniture arrangement when the room is smaller.",
+      "language": "javascript",
+      "code": ".content {\n  width: min(100% - 2rem, 72rem);\n  margin-inline: auto;\n}\n.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));\n  gap: 1rem;\n}",
+      "output": "Content stays within the viewport and a readable maximum; cards wrap to as many columns as fit.",
+      "happened": "min() constrains width. auto-fit and minmax make the grid respond without a fixed breakpoint.",
+      "lines": [
+        "Start from content that fits a narrow viewport.",
+        "Use percentages, max-width, minmax, and wrapping to make components flexible.",
+        "Add a media query when content needs a true layout change.",
+        "Test zoom, long text, touch targets, and keyboard focus as well as screen widths."
+      ],
+      "examples": [
+        {
+          "title": "Change columns at a content breakpoint",
+          "body": "Use a media query when the two-column layout becomes cramped.",
+          "code": ".layout { display: grid; grid-template-columns: 16rem 1fr; }\n@media (max-width: 48rem) {\n  .layout { grid-template-columns: 1fr; }\n}",
+          "output": "The sidebar and content stack when the viewport is narrow.",
+          "happened": "The breakpoint describes the layout constraint, not a specific device model."
+        },
+        {
+          "title": "Respect reduced motion",
+          "body": "Some visitors ask the operating system to reduce motion.",
+          "code": "@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    scroll-behavior: auto !important;\n    animation-duration: 0.01ms !important;\n  }\n}",
+          "output": "Motion effects are minimized for users who requested reduced motion.",
+          "happened": "This media feature reads a user preference rather than guessing from viewport size."
+        }
+      ],
+      "useWhen": "Use fluid layout first. Add width-based media queries for layout changes and preference queries for reduced motion or color scheme. Use container queries when a reusable component should respond to its own container rather than the whole viewport.",
+      "mistakes": [
+        "Designing only for popular device widths and ignoring intermediate sizes.",
+        "Hiding content on mobile to avoid solving a layout issue."
+      ],
+      "exercises": [
+        {
+          "question": "Make a centered content area no wider than 70rem.",
+          "hint": "Use width:min(100% - padding, 70rem) and margin-inline:auto."
+        },
+        {
+          "question": "Stack columns below a content-based breakpoint.",
+          "hint": "Use a max-width media query and switch to one column."
+        }
+      ]
+    },
+    "css-positioning": {
+      "title": "Positioning and stacking",
+      "intro": "Place elements relative to normal flow, a containing block, or the viewport.",
+      "what": "Static positioning follows normal flow. Relative offsets an element from its normal spot; absolute removes it from flow and uses a positioned ancestor; fixed anchors to the viewport; sticky switches behavior while scrolling.",
+      "realLife": "A sticky note stays attached to a page section, while a fixed sign remains in the same place as you move through a building.",
+      "language": "javascript",
+      "code": ".card { position: relative; }\n.card__badge {\n  position: absolute;\n  inset-block-start: 0.75rem;\n  inset-inline-end: 0.75rem;\n}\n.site-header { position: sticky; top: 0; z-index: 10; }",
+      "output": "The badge is positioned in the card corner; the header sticks to the top while scrolling.",
+      "happened": "The card establishes a containing block. Logical inset properties adapt to writing direction. z-index places the header in a stacking context order.",
+      "lines": [
+        "Normal flow is simplest and should be the default.",
+        "position:relative keeps the element in flow while enabling positioned descendants.",
+        "absolute uses the nearest positioned ancestor and leaves normal flow.",
+        "fixed and sticky have different scrolling and containing-block behavior.",
+        "z-index only compares elements within stacking-context rules."
+      ],
+      "examples": [
+        {
+          "title": "Center an overlay",
+          "body": "Use grid alignment for a centered overlay when possible.",
+          "code": ".dialog-backdrop {\n  position: fixed;\n  inset: 0;\n  display: grid;\n  place-items: center;\n}",
+          "output": "A full-screen backdrop centers its dialog in both directions.",
+          "happened": "inset:0 covers the viewport for a fixed element; Grid handles centering."
+        },
+        {
+          "title": "Keep a section heading visible",
+          "body": "Sticky works when a heading should remain near the top during its section.",
+          "code": ".section-title {\n  position: sticky;\n  top: 1rem;\n}",
+          "output": "The heading sticks while its scroll container moves past it.",
+          "happened": "Sticky is constrained by its scrolling ancestor and containing block."
+        }
+      ],
+      "useWhen": "Use normal flow and Flexbox/Grid before positioning. Use absolute for badges or overlays anchored to a local component; use fixed for viewport controls; use sticky for scroll-linked headers. Create stacking contexts deliberately.",
+      "mistakes": [
+        "Positioning everything absolutely and breaking content flow.",
+        "Using a huge z-index without understanding ancestor stacking contexts."
+      ],
+      "exercises": [
+        {
+          "question": "Anchor a notification badge to a card corner.",
+          "hint": "Set the card relative and badge absolute."
+        },
+        {
+          "question": "Keep a toolbar at the top while its panel scrolls.",
+          "hint": "Try sticky with top and a bounded scroll container."
+        }
+      ]
+    },
+    "css-pseudo-states": {
+      "title": "Pseudo-classes and pseudo-elements",
+      "intro": "Style interaction states and selected parts of an element without extra markup.",
+      "what": "Pseudo-classes match a state or relationship, such as :hover, :focus-visible, :disabled, or :first-child. Pseudo-elements style a generated part, such as ::before or ::after.",
+      "realLife": "A control can have a different finish when pressed; a pseudo-class describes that state without adding a separate HTML element.",
+      "language": "javascript",
+      "code": ".button:hover { background: #204532; }\n.button:focus-visible { outline: 2px solid #62e2a8; outline-offset: 2px; }\n.badge::before { content: \"•\"; margin-inline-end: 0.4em; }",
+      "output": "The button changes on hover and keyboard focus; a decorative dot appears before badge content.",
+      "happened": "Pseudo-classes add a state condition to a selector. A pseudo-element targets a generated visual part.",
+      "lines": [
+        "Use :focus-visible for a keyboard-friendly focus treatment.",
+        "Use :disabled for controls that are genuinely disabled.",
+        "Pseudo-elements need content to render generated text or shapes.",
+        "Generated content should decorate, not carry essential information."
+      ],
+      "examples": [
+        {
+          "title": "Style an invalid field",
+          "body": "Use native validity state while still explaining the error in text.",
+          "code": "input:invalid { border-color: #d75b62; }\ninput:focus-visible { outline: 2px solid #42d99a; }",
+          "output": "Invalid fields gain an error border and keyboard focus remains visible.",
+          "happened": "The state can be styled, but text should explain what needs correction."
+        },
+        {
+          "title": "Add a decorative quote mark",
+          "body": "Pseudo-elements are useful for nonessential decoration.",
+          "code": "blockquote::before {\n  content: \"“\";\n  color: #42d99a;\n  font-size: 2rem;\n}",
+          "output": "A large decorative quotation mark appears before the quote.",
+          "happened": "Because it is decoration, essential meaning does not depend on generated content."
+        }
+      ],
+      "useWhen": "Use pseudo-classes for interaction and structural states. Use pseudo-elements for decoration that does not need its own semantic HTML. Add accessible state text when a color or generated icon alone is not enough.",
+      "mistakes": [
+        "Removing focus styles for keyboard users.",
+        "Putting important labels only in ::before or ::after content."
+      ],
+      "exercises": [
+        {
+          "question": "Add a visible keyboard focus style to a link.",
+          "hint": "Use :focus-visible and an outline."
+        },
+        {
+          "question": "Add a decorative star before a heading.",
+          "hint": "Use ::before with content and mark it decorative."
+        }
+      ]
+    },
+    "css-transitions-animations": {
+      "title": "Transitions and animations",
+      "intro": "Add motion to explain change while respecting user preferences and performance.",
+      "what": "A transition interpolates a property when its value changes. Keyframe animations describe a sequence of states. Motion should be short, purposeful, and reducible for visitors who prefer less movement.",
+      "realLife": "A door that closes smoothly communicates movement; it should not keep moving when the person needs a still interface.",
+      "language": "javascript",
+      "code": ".button { transition: background-color 160ms ease, transform 160ms ease; }\n.button:hover { transform: translateY(-1px); }\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }\n}",
+      "output": "The button changes smoothly on hover, while reduced-motion settings minimize the transition.",
+      "happened": "Only the changed properties listed in transition animate. The preference media query overrides durations.",
+      "lines": [
+        "Transition specific properties rather than every property.",
+        "Use transform and opacity for many lightweight effects.",
+        "Use keyframes for a repeated or multi-stage sequence.",
+        "Respect prefers-reduced-motion and avoid flashing content."
+      ],
+      "examples": [
+        {
+          "title": "Fade an element in",
+          "body": "A one-time keyframe sequence can introduce a small hint.",
+          "code": "@keyframes fade-in {\n  from { opacity: 0; transform: translateY(4px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n.hint { animation: fade-in 180ms ease-out both; }",
+          "output": "The hint fades and moves into place once.",
+          "happened": "Keyframes define start and end states; both keeps the end state applied."
+        },
+        {
+          "title": "Prefer instant feedback for reduced motion",
+          "body": "A static state change is often enough.",
+          "code": "@media (prefers-reduced-motion: reduce) {\n  .hint { animation: none; transition: none; }\n}",
+          "output": "The hint appears without movement when reduced motion is requested.",
+          "happened": "The content remains available; only optional motion is removed."
+        }
+      ],
+      "useWhen": "Use transitions for small state changes such as hover, focus, or disclosure. Use keyframes for a meaningful sequence. Avoid animating layout-heavy properties when transform or opacity can communicate the same change.",
+      "mistakes": [
+        "Animating every property with transition:all.",
+        "Making essential content depend on an animation that may never run."
+      ],
+      "exercises": [
+        {
+          "question": "Transition a button background in 150ms.",
+          "hint": "Specify background-color and a short duration."
+        },
+        {
+          "question": "Disable decorative motion for reduced-motion users.",
+          "hint": "Use the prefers-reduced-motion media feature."
+        }
+      ]
+    },
+    "css-custom-properties": {
+      "title": "Custom properties and theming",
+      "intro": "Define reusable design values and build themes without repeating literal colors and spacing.",
+      "what": "CSS custom properties store values under names beginning with two hyphens. They inherit through the cascade and can be read with var(), optionally supplying a fallback.",
+      "realLife": "A set of paint swatches gives every room a shared palette; tokens let components use the same named colors consistently.",
+      "language": "javascript",
+      "code": ":root {\n  --color-accent: #42d99a;\n  --surface-card: #141a22;\n  --space-card: 1rem;\n}\n.card {\n  color: var(--text-primary, #edf3f8);\n  background: var(--surface-card);\n  padding: var(--space-card);\n}",
+      "output": "The card uses shared theme and spacing values; a fallback text color applies if the token is missing.",
+      "happened": "Custom properties inherit. var() substitutes their computed value at use time.",
+      "lines": [
+        "Declare a token with --name inside a selector.",
+        "Read it using var(--name).",
+        "Define global design tokens on :root and local tokens on component roots.",
+        "Override tokens in a theme scope to update many components together."
+      ],
+      "examples": [
+        {
+          "title": "Switch a light theme",
+          "body": "Scope token overrides to a theme class.",
+          "code": ":root { --surface: #fff; --text: #18212a; }\n[data-theme=\"dark\"] { --surface: #0d1117; --text: #e6edf3; }\n.card { background: var(--surface); color: var(--text); }",
+          "output": "Changing data-theme updates the shared colors used by all cards.",
+          "happened": "The nearest inherited custom-property value wins for descendants."
+        },
+        {
+          "title": "Give a component a local size",
+          "body": "A component can expose a custom property with a fallback.",
+          "code": ".avatar {\n  --avatar-size: 3rem;\n  width: var(--avatar-size);\n  height: var(--avatar-size);\n}",
+          "output": "The avatar uses 3rem unless an ancestor overrides --avatar-size.",
+          "happened": "Local custom properties make controlled theming possible without global selectors."
+        }
+      ],
+      "useWhen": "Use custom properties for repeated design decisions such as color, spacing, radius, and motion duration. Use ordinary variables in preprocessors only for build-time calculations; CSS custom properties remain dynamic in the browser and can be themed.",
+      "mistakes": [
+        "Confusing CSS custom properties with Sass variables.",
+        "Defining many near-duplicate tokens with unclear meaning."
+      ],
+      "exercises": [
+        {
+          "question": "Create a reusable accent color token.",
+          "hint": "Declare --color-accent on :root."
+        },
+        {
+          "question": "Override the surface token in dark mode.",
+          "hint": "Declare it under a theme selector."
+        }
+      ]
+    },
+    "css-accessibility": {
+      "title": "Accessible CSS and maintainable styles",
+      "intro": "Keep content readable, focus visible, motion considerate, and styles easy to change.",
+      "what": "CSS affects readability and interaction. Accessible styles preserve visible focus, sufficient contrast, zoom, text resizing, reduced motion, and layout at different widths.",
+      "realLife": "A good sign remains readable from different distances, in bright light, and for people using different ways to navigate.",
+      "language": "javascript",
+      "code": ".link:focus-visible {\n  outline: 2px solid var(--color-accent);\n  outline-offset: 3px;\n}\n@media (forced-colors: active) {\n  .card { border: 1px solid CanvasText; }\n}",
+      "output": "Keyboard focus is emphasized; forced-colors mode retains a visible card boundary.",
+      "happened": "focus-visible gives a clear keyboard indicator. The forced-colors query adapts to a high-contrast system palette.",
+      "lines": [
+        "Never remove focus indication without an equally visible alternative.",
+        "Use relative units and allow text to zoom without clipping.",
+        "Check contrast for text, controls, borders, and states.",
+        "Use preference media queries for reduced motion, contrast, and color scheme."
+      ],
+      "examples": [
+        {
+          "title": "Support a dark or light system preference",
+          "body": "Use a system preference when the product does not provide its own theme control.",
+          "code": "@media (prefers-color-scheme: dark) {\n  :root { color-scheme: dark; --surface: #0d1117; --text: #e6edf3; }\n}",
+          "output": "The page can use dark surfaces and tell native controls to use a dark scheme.",
+          "happened": "The browser exposes the visitor’s operating system color preference."
+        },
+        {
+          "title": "Use logical properties",
+          "body": "Logical properties adapt to right-to-left and vertical writing modes.",
+          "code": ".card {\n  padding-inline: 1rem;\n  border-inline-start: 2px solid var(--color-accent);\n}",
+          "output": "Spacing and accent border follow the writing direction.",
+          "happened": "Inline-start describes a writing direction rather than always meaning left."
+        }
+      ],
+      "useWhen": "Use logical properties for internationalized layouts. Use media features to honor accessibility preferences. Keep styles component-scoped and token-based when possible so changes remain easy to review.",
+      "mistakes": [
+        "Using outline:none without a replacement.",
+        "Clipping enlarged text with fixed heights and hidden overflow."
+      ],
+      "exercises": [
+        {
+          "question": "Add an obvious focus indicator to a button.",
+          "hint": "Use :focus-visible with outline and offset."
+        },
+        {
+          "question": "Make a left-edge accent adapt to RTL.",
+          "hint": "Use border-inline-start."
+        }
+      ]
+    }
+  },
+  "topicTerms": {
+    "html-document-structure": [
+      {
+        "term": "HTML",
+        "fullForm": "HyperText Markup Language",
+        "meaning": "The markup language that names and nests the content and structure of a web page."
+      },
+      {
+        "term": "DOM",
+        "fullForm": "Document Object Model",
+        "meaning": "The browser’s tree representation of parsed HTML; scripts and styles interact with these nodes."
+      },
+      {
+        "term": "DOCTYPE",
+        "fullForm": "Document Type Declaration",
+        "meaning": "The declaration that asks the browser to parse the page using current standards mode."
+      },
+      {
+        "term": "UTF-8",
+        "fullForm": "8-bit Unicode Transformation Format",
+        "meaning": "A widely used character encoding that can represent text from many writing systems."
+      },
+      {
+        "term": "Viewport",
+        "meaning": "The visible layout area. The viewport meta tag tells mobile browsers to use the device width."
+      }
+    ],
+    "html-semantic-elements": [
+      {
+        "term": "Semantic HTML",
+        "meaning": "Elements chosen for their meaning and role, not just their visual appearance."
+      },
+      {
+        "term": "Landmark",
+        "meaning": "A named page region, such as main or navigation, that assistive technology can jump to."
+      },
+      {
+        "term": "ARIA",
+        "fullForm": "Accessible Rich Internet Applications",
+        "meaning": "Attributes for exposing roles, states, and names when native HTML alone cannot express them."
+      },
+      {
+        "term": "article",
+        "meaning": "A self-contained composition that can make sense independently, such as a post or news story."
+      },
+      {
+        "term": "section",
+        "meaning": "A thematic grouping of content, usually introduced by its own heading."
+      }
+    ],
+    "html-text-and-links": [
+      {
+        "term": "URL",
+        "fullForm": "Uniform Resource Locator",
+        "meaning": "The address of a resource, commonly used as the destination in an anchor href."
+      },
+      {
+        "term": "href",
+        "fullForm": "Hypertext Reference",
+        "meaning": "The anchor attribute containing the destination URL or page fragment."
+      },
+      {
+        "term": "Fragment identifier",
+        "meaning": "The part after # in a URL; it usually points to an element whose id matches it."
+      },
+      {
+        "term": "Heading hierarchy",
+        "meaning": "The h1–h6 outline showing page topics and nested sections, independent of visual size."
+      }
+    ],
+    "html-images-and-media": [
+      {
+        "term": "alt text",
+        "fullForm": "Alternative text",
+        "meaning": "A text replacement that communicates an informative image’s purpose or information."
+      },
+      {
+        "term": "Decorative image",
+        "meaning": "An image adding no unique information; use alt=\"\" so it can be skipped by assistive technology."
+      },
+      {
+        "term": "Intrinsic dimensions",
+        "meaning": "An image’s natural width and height, which can reserve layout space before download completes."
+      },
+      {
+        "term": "picture / source",
+        "meaning": "Elements for offering alternate image files or crops; img remains the required fallback."
+      },
+      {
+        "term": "Caption transcript",
+        "meaning": "Text that makes spoken or visual media information available without playing the media."
+      }
+    ],
+    "html-lists-and-tables": [
+      {
+        "term": "ul / ol",
+        "fullForm": "Unordered List / Ordered List",
+        "meaning": "Use ul when sequence is irrelevant and ol when order or steps matter."
+      },
+      {
+        "term": "dl",
+        "fullForm": "Description List",
+        "meaning": "A list of terms and their associated descriptions using dt and dd."
+      },
+      {
+        "term": "caption",
+        "meaning": "A short name or summary for a table, giving users context before its cells."
+      },
+      {
+        "term": "scope",
+        "meaning": "An attribute on th identifying whether it labels a row or a column."
+      },
+      {
+        "term": "Tabular data",
+        "meaning": "Information whose meaning depends on relationships across rows and columns."
+      }
+    ],
+    "html-forms": [
+      {
+        "term": "label",
+        "meaning": "Visible text programmatically associated with a control; clicking it also activates the control."
+      },
+      {
+        "term": "name/value pair",
+        "meaning": "The key and selected value a successful form control contributes during form submission."
+      },
+      {
+        "term": "Constraint validation",
+        "meaning": "Browser checks such as required, type=email, min, and max before submission."
+      },
+      {
+        "term": "GET / POST",
+        "meaning": "Common form methods: GET places data in a URL for retrieval; POST sends a request body for processing."
+      },
+      {
+        "term": "fieldset / legend",
+        "meaning": "Elements for grouping related controls and providing an accessible name for that group."
+      }
+    ],
+    "html-accessibility": [
+      {
+        "term": "WCAG",
+        "fullForm": "Web Content Accessibility Guidelines",
+        "meaning": "W3C guidance for making web content perceivable, operable, understandable, and robust."
+      },
+      {
+        "term": "WAI",
+        "fullForm": "Web Accessibility Initiative",
+        "meaning": "The W3C initiative that develops accessibility standards and supporting resources."
+      },
+      {
+        "term": "Accessibility tree",
+        "meaning": "The browser’s representation of names, roles, states, and relationships exposed to assistive technology."
+      },
+      {
+        "term": "Keyboard operability",
+        "meaning": "The ability to reach and use controls with keyboard keys without requiring a pointer."
+      },
+      {
+        "term": "Focus indicator",
+        "meaning": "A visible cue showing which control currently receives keyboard input."
+      }
+    ],
+    "html-head-metadata": [
+      {
+        "term": "SEO",
+        "fullForm": "Search Engine Optimization",
+        "meaning": "Practices that help search systems discover and understand useful page content; metadata is only one small part."
+      },
+      {
+        "term": "charset",
+        "meaning": "The character encoding declaration; UTF-8 is the standard choice for most new pages."
+      },
+      {
+        "term": "viewport meta",
+        "meaning": "A mobile layout hint commonly set to width=device-width, initial-scale=1."
+      },
+      {
+        "term": "favicon",
+        "fullForm": "Favorite Icon",
+        "meaning": "The small site icon used in tabs, bookmarks, and browser shortcuts."
+      },
+      {
+        "term": "Open Graph",
+        "meaning": "A metadata convention used by many social platforms to build link preview cards."
+      }
+    ],
+    "html-navigation": [
+      {
+        "term": "nav landmark",
+        "meaning": "A major set of navigation links. Multiple nav regions should have distinct accessible names."
+      },
+      {
+        "term": "Skip link",
+        "meaning": "A keyboard-accessible link near the start of a page that jumps past repeated content."
+      },
+      {
+        "term": "aria-current",
+        "meaning": "ARIA state indicating the current page, step, location, or item in a related set."
+      },
+      {
+        "term": "Breadcrumb",
+        "meaning": "A sequence of links showing where the current page sits in the site hierarchy."
+      }
+    ],
+    "html-data-attributes": [
+      {
+        "term": "data-* attribute",
+        "meaning": "A custom string attribute, such as data-course-id, exposed through an element’s dataset."
+      },
+      {
+        "term": "dataset",
+        "meaning": "The DOM property that reads data-course-id as dataset.courseId."
+      },
+      {
+        "term": "iframe",
+        "fullForm": "Inline Frame",
+        "meaning": "An element embedding a separate HTML document inside the current page."
+      },
+      {
+        "term": "sandbox",
+        "meaning": "An iframe attribute that restricts capabilities unless individual permissions are granted."
+      },
+      {
+        "term": "origin",
+        "meaning": "The scheme, host, and port that define a web security boundary."
+      }
+    ],
+    "html-custom-elements": [
+      {
+        "term": "Custom element",
+        "meaning": "A developer-defined HTML element registered under a name containing a hyphen."
+      },
+      {
+        "term": "Web Components",
+        "meaning": "Browser platform technologies commonly including custom elements, Shadow DOM, and HTML templates."
+      },
+      {
+        "term": "Lifecycle callback",
+        "meaning": "A method such as connectedCallback called when a custom element enters the document."
+      },
+      {
+        "term": "Shadow DOM",
+        "meaning": "An encapsulated DOM subtree attached to an element; useful for isolation, but not required for every custom element."
+      },
+      {
+        "term": "customElements.define()",
+        "meaning": "The registry call associating a tag name with its custom element class."
+      }
+    ],
+    "css-selectors": [
+      {
+        "term": "CSS",
+        "fullForm": "Cascading Style Sheets",
+        "meaning": "The stylesheet language that describes how HTML elements are presented and laid out."
+      },
+      {
+        "term": "Selector",
+        "meaning": "A pattern that matches the element or elements to which a CSS rule applies."
+      },
+      {
+        "term": "Combinator",
+        "meaning": "A relationship operator such as space, >, +, or ~ connecting selector parts."
+      },
+      {
+        "term": "Pseudo-class",
+        "meaning": "A selector condition representing state or structure, such as :hover or :checked."
+      },
+      {
+        "term": "Pseudo-element",
+        "meaning": "A selector for a generated or specific part, such as ::before or ::first-line."
+      },
+      {
+        "term": "Specificity",
+        "meaning": "The selector weight used by the cascade after origin, importance, and layer are considered."
+      }
+    ],
+    "css-cascade-specificity": [
+      {
+        "term": "Cascade",
+        "meaning": "The algorithm choosing which declaration wins when multiple CSS rules set the same property."
+      },
+      {
+        "term": "Specificity",
+        "meaning": "A selector weight compared only after cascade origin, importance, and layer."
+      },
+      {
+        "term": "Cascade layer",
+        "meaning": "An author-defined priority group declared with @layer to organize rule precedence."
+      },
+      {
+        "term": "!important",
+        "meaning": "A priority modifier that changes a declaration’s cascade position; avoid using it as a routine override."
+      },
+      {
+        "term": "Inheritance",
+        "meaning": "The process by which selected property values pass from an ancestor to descendants."
+      }
+    ],
+    "css-box-model": [
+      {
+        "term": "Box model",
+        "meaning": "The content, padding, border, and margin areas that determine element dimensions and spacing."
+      },
+      {
+        "term": "content-box",
+        "meaning": "The default sizing model where width/height apply to content alone."
+      },
+      {
+        "term": "border-box",
+        "meaning": "A sizing model where declared width/height include content, padding, and border."
+      },
+      {
+        "term": "Margin collapse",
+        "meaning": "A block-layout behavior where some vertical margins combine instead of adding."
+      },
+      {
+        "term": "gap",
+        "meaning": "Spacing between children in Grid and Flexbox, without adding space outside the container."
+      }
+    ],
+    "css-typography-colors": [
+      {
+        "term": "rem",
+        "fullForm": "Root em",
+        "meaning": "A relative unit based on the root element’s font size."
+      },
+      {
+        "term": "em",
+        "meaning": "A relative unit based on the current font size context; it can compound when nested."
+      },
+      {
+        "term": "CSS pixel",
+        "meaning": "A layout unit independent of a physical screen pixel; zoom and device scale can map it differently."
+      },
+      {
+        "term": "line-height",
+        "meaning": "The height of a line box; unitless values scale naturally with the element’s font size."
+      },
+      {
+        "term": "Contrast ratio",
+        "meaning": "A measure of luminance difference between foreground and background colors."
+      }
+    ],
+    "css-flexbox": [
+      {
+        "term": "Flexbox",
+        "fullForm": "Flexible Box Layout",
+        "meaning": "A one-dimensional CSS layout model for arranging and aligning items along an axis."
+      },
+      {
+        "term": "Main axis",
+        "meaning": "The axis along which flex items are placed, set by flex-direction."
+      },
+      {
+        "term": "Cross axis",
+        "meaning": "The axis perpendicular to the main axis."
+      },
+      {
+        "term": "flex-grow / flex-shrink",
+        "meaning": "Factors controlling how items share extra space or shrink when space is limited."
+      },
+      {
+        "term": "flex-basis",
+        "meaning": "The starting main-size of a flex item before free space is distributed."
+      }
+    ],
+    "css-grid": [
+      {
+        "term": "CSS Grid Layout",
+        "meaning": "A two-dimensional layout system controlling rows and columns together."
+      },
+      {
+        "term": "Explicit / implicit grid",
+        "meaning": "Explicit tracks are defined in templates; implicit tracks are created for extra content."
+      },
+      {
+        "term": "fr",
+        "fullForm": "Fractional unit",
+        "meaning": "A share of available free space in a Grid track after fixed sizes and gaps."
+      },
+      {
+        "term": "minmax()",
+        "meaning": "A Grid sizing function defining minimum and maximum track sizes."
+      },
+      {
+        "term": "auto-fit / auto-fill",
+        "meaning": "Repeat keywords that create as many tracks as fit; auto-fit can collapse unused tracks."
+      }
+    ],
+    "css-responsive-design": [
+      {
+        "term": "RWD",
+        "fullForm": "Responsive Web Design",
+        "meaning": "A design approach where content and layout adapt to available space and user settings."
+      },
+      {
+        "term": "Media query",
+        "meaning": "A conditional CSS block based on viewport, device, or user preference features."
+      },
+      {
+        "term": "Viewport",
+        "meaning": "The browser’s visible layout area, which can differ from the physical display size."
+      },
+      {
+        "term": "Container query",
+        "meaning": "A condition that lets a component respond to the size or style of its containing element."
+      },
+      {
+        "term": "Fluid sizing",
+        "meaning": "Sizing that adapts continuously using flexible units and functions such as min(), max(), and clamp()."
+      }
+    ],
+    "css-positioning": [
+      {
+        "term": "Containing block",
+        "meaning": "The reference rectangle used to calculate offsets and dimensions for positioned elements."
+      },
+      {
+        "term": "Stacking context",
+        "meaning": "An isolated z-order group whose descendants are layered together against sibling contexts."
+      },
+      {
+        "term": "z-index",
+        "meaning": "A stacking order value compared within the applicable stacking context."
+      },
+      {
+        "term": "Sticky positioning",
+        "meaning": "A flow element that sticks after reaching an offset, constrained by its scroll container."
+      },
+      {
+        "term": "Logical inset",
+        "meaning": "Properties such as inset-inline-start that follow writing direction instead of fixed left/right."
+      }
+    ],
+    "css-pseudo-states": [
+      {
+        "term": "Pseudo-class",
+        "meaning": "A selector for state or relationship, such as :focus-visible or :disabled."
+      },
+      {
+        "term": "Pseudo-element",
+        "meaning": "A selector for a generated or specialized part, written with :: such as ::before."
+      },
+      {
+        "term": ":focus-visible",
+        "meaning": "A focus state that lets browsers show a focus indicator when useful, especially for keyboard input."
+      },
+      {
+        "term": "Generated content",
+        "meaning": "Visual content created with CSS content; it should not carry essential information."
+      }
+    ],
+    "css-transitions-animations": [
+      {
+        "term": "Transition",
+        "meaning": "A timed interpolation between property values after a state change."
+      },
+      {
+        "term": "Keyframe",
+        "meaning": "A named animation state declared inside @keyframes."
+      },
+      {
+        "term": "Easing function",
+        "meaning": "A curve controlling how animation speed changes over time, such as ease-out."
+      },
+      {
+        "term": "Compositor-friendly property",
+        "meaning": "A property such as transform or opacity that often animates without recalculating layout."
+      },
+      {
+        "term": "prefers-reduced-motion",
+        "meaning": "A media feature reflecting the visitor’s system preference for less motion."
+      }
+    ],
+    "css-custom-properties": [
+      {
+        "term": "CSS custom property",
+        "meaning": "A cascade-aware, inheriting property declared with a name such as --surface."
+      },
+      {
+        "term": "var()",
+        "meaning": "A function that reads a custom property and can provide a fallback value."
+      },
+      {
+        "term": "Computed value",
+        "meaning": "A property value after the cascade and value resolution are applied for an element."
+      },
+      {
+        "term": "Fallback",
+        "meaning": "The second argument in var(--token, fallback) used when the referenced token is unavailable or invalid."
+      }
+    ],
+    "css-accessibility": [
+      {
+        "term": "WCAG",
+        "fullForm": "Web Content Accessibility Guidelines",
+        "meaning": "W3C recommendations for accessible web content and interactions."
+      },
+      {
+        "term": "forced-colors",
+        "meaning": "A media feature for user agents using a forced high-contrast color palette."
+      },
+      {
+        "term": "prefers-color-scheme",
+        "meaning": "A media feature reflecting a light or dark system color preference."
+      },
+      {
+        "term": "Logical properties",
+        "meaning": "Properties such as padding-inline and border-inline-start that adapt to writing direction."
+      },
+      {
+        "term": "Reflow",
+        "meaning": "Content rearranging to fit a narrow viewport or zoom level without requiring two-dimensional scrolling."
+      }
+    ]
+  },
+  "codeWalkthroughs": {
+    "html-document-structure": [
+      "The doctype selects standards parsing; the html root and lang=\"en\" identify the document and its language.",
+      "The head holds UTF-8 encoding, viewport settings, and the tab title; none of these become body paragraphs.",
+      "The body contains the h1 and paragraph that the browser displays as page content."
+    ],
+    "html-semantic-elements": [
+      "header identifies introductory site content; the nav groups links and its aria-label distinguishes this navigation.",
+      "main identifies the unique central region; article marks a self-contained lesson with its own heading.",
+      "footer contains closing information; CSS can change appearance without changing these meanings."
+    ],
+    "html-text-and-links": [
+      "h1 names the page subject; h2 names a section within it, forming a document outline.",
+      "p groups prose into a paragraph rather than relying on line breaks.",
+      "The anchor’s href chooses the destination while its text tells users what they will find."
+    ],
+    "html-images-and-media": [
+      "figure groups an image with its related caption; alt provides the image’s text replacement.",
+      "figcaption names or explains the figure without needing a separate unrelated paragraph.",
+      "video controls exposes playback; preload=\"metadata\" limits initial media loading and source identifies the media file."
+    ],
+    "html-lists-and-tables": [
+      "ol announces an ordered sequence and each li is one task in that sequence.",
+      "table groups comparable data; caption names what is being compared.",
+      "thead and th mark headers, while scope=\"col\" associates the column label with its values."
+    ],
+    "html-forms": [
+      "action names the endpoint and method=\"post\" sends submitted data in a request body.",
+      "for=\"email\" connects the visible label to input id=\"email\"; name=\"email\" becomes the submitted key.",
+      "type, required, and autocomplete communicate expected data, validation, and browser autofill behavior."
+    ],
+    "html-accessibility": [
+      "The skip link is reachable early and targets the main region by id.",
+      "header and nav expose navigable page regions; the navigation name distinguishes it from other nav landmarks.",
+      "main provides a landmark; h1 names its page and a native button remains keyboard-operable."
+    ],
+    "html-head-metadata": [
+      "charset declares how bytes become text; viewport sets the mobile layout width and initial scale.",
+      "title identifies this page in tabs, history, and assistive technology.",
+      "description offers a concise summary to external tools; it does not replace visible page content."
+    ],
+    "html-navigation": [
+      "The skip link targets the main id and lets keyboard users bypass repeated content.",
+      "nav groups destination links and aria-label names this navigation region.",
+      "main is the target and holds the page’s primary heading and content."
+    ],
+    "html-data-attributes": [
+      "data-topic-id stores the small string identifier on the button; JavaScript can read it as dataset.topicId.",
+      "iframe embeds a separate document and title gives it an accessible name.",
+      "loading=\"lazy\" can defer offscreen work; sandbox restricts frame powers to explicitly allowed capabilities."
+    ],
+    "html-custom-elements": [
+      "The class extends HTMLElement, which is the browser base class for custom elements.",
+      "connectedCallback runs when an instance is attached; the code reads its label attribute and supplies a fallback.",
+      "customElements.define registers the hyphenated tag so the browser can construct matching markup."
+    ],
+    "css-selectors": [
+      ".lesson-card matches every element with that class and gives it interior spacing.",
+      "A space in .lesson-card h2 selects nested headings; the attribute selector matches disabled buttons.",
+      "nav a:hover applies only while a link inside nav is under the pointer."
+    ],
+    "css-cascade-specificity": [
+      "The first rule matches all .button elements.",
+      "The compound .toolbar .button selector requires both a toolbar ancestor and a button class, so it has greater specificity.",
+      "The later simple .button rule cannot override that more-specific declaration even though it appears later."
+    ],
+    "css-box-model": [
+      "box-sizing:border-box makes the declared 20rem width include the padding and border.",
+      "padding is internal space and border draws the card edge around the content area.",
+      "margin-block adds outside space before and after the card, following the writing mode’s block axis."
+    ],
+    "css-typography-colors": [
+      "font-family lists a preferred family and a reliable fallback.",
+      "clamp sets a lower bound, a fluid value, and an upper bound for the heading size.",
+      "line-height controls line spacing; letter-spacing adjusts glyph spacing; color sets the foreground."
+    ],
+    "css-flexbox": [
+      "display:flex makes toolbar children flex items in one row by default.",
+      "align-items:center aligns them on the cross axis, while gap adds spacing between items.",
+      "flex:1 1 16rem lets search grow and shrink from a basis; min-width:0 allows it to shrink below intrinsic content width."
+    ],
+    "css-grid": [
+      "display:grid creates a two-dimensional track layout.",
+      "repeat(3,...) creates three equal fractional columns.",
+      "minmax(0,1fr) allows tracks to shrink to zero minimum; gap reserves consistent space between cells."
+    ],
+    "css-responsive-design": [
+      "min() limits the content width to the smaller of viewport space minus padding or the readable maximum.",
+      "margin-inline:auto centers the block in either left-to-right or right-to-left writing.",
+      "auto-fit creates only columns that fit; minmax sets a usable card minimum and lets tracks share extra width."
+    ],
+    "css-positioning": [
+      "position:relative keeps the card in normal flow but establishes a containing block for its badge.",
+      "position:absolute removes the badge from flow and anchors it to that card.",
+      "logical inset properties place the badge at the block start and inline end; sticky keeps the header near the viewport top while scrolling."
+    ],
+    "css-pseudo-states": [
+      ":hover matches the pointer state and changes the button background.",
+      "focus-visible matches a visible keyboard focus state and draws an outline outside the control.",
+      "::before generates a decorative dot; content supplies the character, while margin-inline-end leaves direction-aware spacing."
+    ],
+    "css-transitions-animations": [
+      "transition names the background and transform properties and their duration/easing.",
+      "The hover rule changes transform, so the browser interpolates the movement.",
+      "The reduced-motion media query shortens optional motion for visitors who request less movement."
+    ],
+    "css-custom-properties": [
+      ":root defines global tokens that descendant components inherit.",
+      "var() reads a token; the second argument is used if --text-primary is unavailable.",
+      "The card uses these shared values for foreground, surface, and spacing, so changing a token updates multiple components."
+    ],
+    "css-accessibility": [
+      "focus-visible draws a clear keyboard focus indicator without removing the browser’s navigation feedback.",
+      "outline-offset separates the indicator from the control border.",
+      "forced-colors allows a visible boundary to use the visitor’s high-contrast system color."
+    ]
+  },
+  "deepExplanations": {
+    "html-document-structure": "The browser parses the document and builds a nested DOM tree. The doctype avoids legacy quirks mode; root lang, character encoding, title, and viewport metadata affect how browser features interpret the page. Keep metadata in head and visible content in body so browser tools can reliably find the right information.",
+    "html-semantic-elements": "Semantic elements contribute roles and landmarks to the accessibility tree in addition to creating DOM nodes. Screen-reader users can jump between main, navigation, and headings rather than hearing an undifferentiated list of containers. Choose article for content that can stand alone, section for a titled theme, and div when no semantic role fits.",
+    "html-text-and-links": "Headings create a navigable hierarchy, so their order should represent the outline rather than visual size. An anchor with a meaningful href gives browser history, open-in-new-tab, copy-link, and keyboard behavior. Use a button when the purpose is an action, not movement to another location.",
+    "html-images-and-media": "Alt text replaces an image when it cannot be seen, so describe the information it contributes in context. Empty alt is correct for decoration; missing alt may cause assistive technology to announce a filename. Width and height reserve image space before loading and reduce layout shift; native media controls expose playback to keyboards and assistive technology.",
+    "html-lists-and-tables": "List markup tells assistive technology how many items there are and whether order matters. A data table establishes row and column relationships; header cells and scope help users understand a value while navigating cell by cell. Tables represent data, while Grid and Flexbox arrange visual layout.",
+    "html-forms": "A successful form control contributes a name/value pair when submitted; controls without name are generally omitted. Labels provide accessible names, and input types provide built-in validation and mobile keyboard hints. Client-side constraints improve feedback but can be bypassed, so the server must validate submitted data too.",
+    "html-accessibility": "Semantic HTML gives keyboard and assistive technology predictable behavior before custom scripting is added. A button receives keyboard activation automatically, while a clickable generic element does not. Labels, focus indicators, headings, skip links, and status messages solve different access problems; test them by keyboard as well as visually.",
+    "html-head-metadata": "The head is consumed by browser features, search systems, and link previews rather than rendered as ordinary page text. A title distinguishes the current page in tabs and history; a description suggests a summary but does not command search engines. Viewport metadata asks mobile browsers to lay out at the device CSS width.",
+    "html-navigation": "Landmarks and skip links reduce repeated navigation work on every page. If there are multiple nav regions, distinct labels help users choose primary links, breadcrumbs, or local links. Convey the current location programmatically, for example with aria-current, rather than only by color.",
+    "html-data-attributes": "A data attribute is part of markup and its value is text; dataset converts dash-separated names to camelCase. It is suitable for small public identifiers, not secrets or a duplicate database. An iframe creates a separate document, so give it a descriptive title and only the sandbox permissions it needs.",
+    "html-custom-elements": "The custom-element registry maps a hyphenated tag to a class. connectedCallback and attribute callbacks let an element respond to insertion and configuration changes; disconnection is a place to clean up listeners. A custom element does not automatically have the semantics of a button or input.",
+    "css-selectors": "The browser matches selectors against elements, then sends matching declarations through the cascade. Selectors should describe stable component or state relationships rather than fragile paths through many ancestors. focus-visible is useful because it preserves clear keyboard feedback.",
+    "css-cascade-specificity": "The cascade considers origin, importance, layer, specificity, and source order—in that order. A low-specificity rule in a higher-priority layer can beat a complex selector in a lower layer. When overrides become hard to manage, simplify ownership and layers instead of adding ancestors or !important.",
+    "css-box-model": "With content-box, width measures only content, so padding and borders make the rendered box wider. With border-box, declared width includes content, padding, and border. Margin is outside the box; margins can collapse between blocks, while flex/grid gap gives predictable spacing between items.",
+    "css-typography-colors": "Readable text needs appropriate size, line height, line length, and contrast together. rem sizes respect the root text size, while unitless line-height scales with the font size. Fluid values such as clamp adapt smoothly but still need bounds so text stays usable.",
+    "css-flexbox": "Flexbox has a main axis from flex-direction and a perpendicular cross axis. justify-content distributes along the main axis; align-items aligns the cross axis. Flex items have intrinsic minimum sizes, so min-width:0 is often needed for a search field or long label to shrink without widening the whole toolbar.",
+    "css-grid": "Grid creates explicit tracks from its template and can add implicit tracks when content needs more. fr distributes leftover space; minmax sets bounds so a track can shrink or grow within a range. auto-fit with minmax can create responsive cards without a breakpoint for every column count.",
+    "css-responsive-design": "Responsive layout starts with flexible constraints, intrinsic sizing, and content that can wrap. Add a breakpoint when the layout stops working at a particular available width, not because a device model has a fixed name. Test zoom, long translated text, narrow sizes, and reduced-motion preferences.",
+    "css-positioning": "Absolute positioning uses the nearest ancestor that establishes a containing block; otherwise it may use the initial containing block. Fixed is usually viewport-relative, but transforms and containment can change its containing block. z-index is scoped by stacking contexts, so a child cannot escape a lower ancestor context with a huge number.",
+    "css-pseudo-states": "Pseudo-classes match state or structural position; pseudo-elements target a generated or specific rendered part. A focus indicator is essential feedback, not decoration to remove. Generated content is not reliable for essential words because it may not be announced consistently and can disappear when styles are disabled.",
+    "css-transitions-animations": "A transition interpolates between computed values after a state change; an animation follows explicit keyframes and may repeat. Prefer opacity and transform for small effects because they often avoid recalculating layout. Keep motion brief, purposeful, and reduced when the visitor requests it.",
+    "css-custom-properties": "Custom properties participate in the cascade and inherit, so a theme can override a token on an ancestor and update descendants. var() substitutes a value at computed-value time and can provide a fallback. Unlike preprocessor variables, CSS custom properties remain available for runtime themes and JavaScript.",
+    "css-accessibility": "Accessible styling is part of functionality: focus shows where keyboard input goes, contrast helps distinguish content, and zoom must not clip information. Logical properties such as inline-start follow writing direction, including RTL. Preference media queries should adapt optional effects without hiding content."
+  },
+  "practiceSolutions": {
+    "html-document-structure": [
+      {
+        "answer": "Put the title and viewport meta element inside the head element.",
+        "keywords": [
+          "head",
+          "title",
+          "viewport"
+        ]
+      },
+      {
+        "answer": "Set the root element to <html lang=\"hi\">.",
+        "keywords": [
+          "html",
+          "lang",
+          "hi"
+        ]
+      }
+    ],
+    "html-semantic-elements": [
+      {
+        "answer": "Wrap the unique central page content in a main element.",
+        "keywords": [
+          "main",
+          "content"
+        ]
+      },
+      {
+        "answer": "Use an article for the self-contained story, with its own heading.",
+        "keywords": [
+          "article",
+          "heading"
+        ]
+      }
+    ],
+    "html-text-and-links": [
+      {
+        "answer": "Start with an h1 for the recipe title, then h2 headings for ingredients and method.",
+        "keywords": [
+          "h1",
+          "h2"
+        ]
+      },
+      {
+        "answer": "Give the target id=\"tips\" and link to it with href=\"#tips\".",
+        "keywords": [
+          "id",
+          "tips",
+          "href"
+        ]
+      }
+    ],
+    "html-images-and-media": [
+      {
+        "answer": "Describe the main trend or values in the chart in the alt text.",
+        "keywords": [
+          "trend",
+          "alt"
+        ]
+      },
+      {
+        "answer": "Use alt=\"\" for a decorative divider image.",
+        "keywords": [
+          "alt",
+          "decorative"
+        ]
+      }
+    ],
+    "html-lists-and-tables": [
+      {
+        "answer": "Use <ol> with one <li> for each setup instruction.",
+        "keywords": [
+          "ol",
+          "li"
+        ]
+      },
+      {
+        "answer": "Use <th scope=\"col\">Price</th> for a column header.",
+        "keywords": [
+          "th",
+          "scope",
+          "col"
+        ]
+      }
+    ],
+    "html-forms": [
+      {
+        "answer": "Connect a visible label using matching for and id values; include a name on the input.",
+        "keywords": [
+          "label",
+          "for",
+          "id",
+          "name"
+        ]
+      },
+      {
+        "answer": "Use radios for one plan and checkboxes for independent, multiple preferences.",
+        "keywords": [
+          "radio",
+          "checkbox"
+        ]
+      }
+    ],
+    "html-accessibility": [
+      {
+        "answer": "Use a button with aria-label=\"Close dialog\" around the icon.",
+        "keywords": [
+          "button",
+          "aria-label",
+          "close"
+        ]
+      },
+      {
+        "answer": "Make a first-focusable anchor point to the main element id.",
+        "keywords": [
+          "a",
+          "main",
+          "href"
+        ]
+      }
+    ],
+    "html-head-metadata": [
+      {
+        "answer": "Use a specific title such as “CSS Grid basics | DevNotes”.",
+        "keywords": [
+          "title",
+          "css",
+          "grid"
+        ]
+      },
+      {
+        "answer": "Use <meta name=\"description\" content=\"...\"> in the head.",
+        "keywords": [
+          "meta",
+          "description",
+          "head"
+        ]
+      }
+    ],
+    "html-navigation": [
+      {
+        "answer": "Place an anchor before navigation that links to href=\"#main\", and give main id=\"main\".",
+        "keywords": [
+          "href",
+          "main",
+          "id"
+        ]
+      },
+      {
+        "answer": "Give each nav a distinct accessible label, such as “Primary” and “Breadcrumb”.",
+        "keywords": [
+          "nav",
+          "label"
+        ]
+      }
+    ],
+    "html-data-attributes": [
+      {
+        "answer": "Read data-course-id with element.dataset.courseId.",
+        "keywords": [
+          "dataset",
+          "courseid"
+        ]
+      },
+      {
+        "answer": "Add a descriptive title attribute to the iframe.",
+        "keywords": [
+          "iframe",
+          "title"
+        ]
+      }
+    ],
+    "html-custom-elements": [
+      {
+        "answer": "A valid example is <study-timer></study-timer>; custom tag names include a hyphen.",
+        "keywords": [
+          "study",
+          "timer",
+          "hyphen"
+        ]
+      },
+      {
+        "answer": "Use a native <button> for a simple save action.",
+        "keywords": [
+          "button",
+          "native"
+        ]
+      }
+    ],
+    "css-selectors": [
+      {
+        "answer": "Use nav > a to select links that are direct children of nav.",
+        "keywords": [
+          "nav",
+          "a",
+          "direct"
+        ]
+      },
+      {
+        "answer": "Use input:checked to select checked inputs.",
+        "keywords": [
+          "input",
+          "checked"
+        ]
+      }
+    ],
+    "css-cascade-specificity": [
+      {
+        "answer": "The .page .card selector is more specific than .card.",
+        "keywords": [
+          "page",
+          "card",
+          "specific"
+        ]
+      },
+      {
+        "answer": "Use a named modifier such as .button--danger for the variant.",
+        "keywords": [
+          "button",
+          "modifier"
+        ]
+      }
+    ],
+    "css-box-model": [
+      {
+        "answer": "Set box-sizing: border-box so width includes padding and border.",
+        "keywords": [
+          "box-sizing",
+          "border-box"
+        ]
+      },
+      {
+        "answer": "Use gap on the grid container to space its cards.",
+        "keywords": [
+          "gap",
+          "grid"
+        ]
+      }
+    ],
+    "css-typography-colors": [
+      {
+        "answer": "Use clamp(28px, a fluid value, 42px) to set a responsive size range.",
+        "keywords": [
+          "clamp",
+          "28",
+          "42"
+        ]
+      },
+      {
+        "answer": "Include explanatory error text or an icon as well as the red color.",
+        "keywords": [
+          "error",
+          "text"
+        ]
+      }
+    ],
+    "css-flexbox": [
+      {
+        "answer": "Use align-items: center to center items on the cross axis of a row.",
+        "keywords": [
+          "align-items",
+          "center"
+        ]
+      },
+      {
+        "answer": "Use flex-wrap: wrap and gap: 12px on the flex container.",
+        "keywords": [
+          "flex-wrap",
+          "wrap",
+          "gap"
+        ]
+      }
+    ],
+    "css-grid": [
+      {
+        "answer": "Use grid-template-columns: repeat(2, minmax(0, 1fr)) with gap: 16px.",
+        "keywords": [
+          "repeat",
+          "minmax",
+          "gap"
+        ]
+      },
+      {
+        "answer": "Use repeat(auto-fit, minmax(15rem, 1fr)) for wrapping cards.",
+        "keywords": [
+          "auto-fit",
+          "minmax"
+        ]
+      }
+    ],
+    "css-responsive-design": [
+      {
+        "answer": "Constrain a fluid width with min() and center it with margin-inline: auto.",
+        "keywords": [
+          "min",
+          "margin-inline",
+          "auto"
+        ]
+      },
+      {
+        "answer": "Use a max-width media query to switch to one column when space is tight.",
+        "keywords": [
+          "media",
+          "max-width",
+          "column"
+        ]
+      }
+    ],
+    "css-positioning": [
+      {
+        "answer": "Set the card to position: relative and its badge to position: absolute.",
+        "keywords": [
+          "relative",
+          "absolute"
+        ]
+      },
+      {
+        "answer": "Use position: sticky with a top offset inside the scrolling panel.",
+        "keywords": [
+          "sticky",
+          "top"
+        ]
+      }
+    ],
+    "css-pseudo-states": [
+      {
+        "answer": "Use :focus-visible and an outline with an offset.",
+        "keywords": [
+          "focus-visible",
+          "outline"
+        ]
+      },
+      {
+        "answer": "Use ::before with content for a decorative star.",
+        "keywords": [
+          "before",
+          "content"
+        ]
+      }
+    ],
+    "css-transitions-animations": [
+      {
+        "answer": "Set transition: background-color 150ms ease on the button.",
+        "keywords": [
+          "transition",
+          "background-color",
+          "150"
+        ]
+      },
+      {
+        "answer": "Use prefers-reduced-motion to turn off or shorten decorative motion.",
+        "keywords": [
+          "prefers-reduced-motion",
+          "motion"
+        ]
+      }
+    ],
+    "css-custom-properties": [
+      {
+        "answer": "Declare --color-accent on :root, then read it using var(--color-accent).",
+        "keywords": [
+          "color-accent",
+          "root",
+          "var"
+        ]
+      },
+      {
+        "answer": "Override the token under a dark-theme selector such as [data-theme=\"dark\"].",
+        "keywords": [
+          "data-theme",
+          "dark"
+        ]
+      }
+    ],
+    "css-accessibility": [
+      {
+        "answer": "Use :focus-visible with a clearly visible outline.",
+        "keywords": [
+          "focus-visible",
+          "outline"
+        ]
+      },
+      {
+        "answer": "Use border-inline-start instead of border-left.",
+        "keywords": [
+          "border-inline-start"
+        ]
+      }
+    ]
+  },
+  "topicMetadata": {
+    "html-accessibility": {
+      "id": "html-accessibility",
+      "title": "Accessible HTML basics",
+      "category": "html",
+      "order": 7,
+      "tags": [
+        "HTML",
+        "accessibility",
+        "keyboard"
+      ]
+    },
+    "html-custom-elements": {
+      "id": "html-custom-elements",
+      "title": "HTML custom elements",
+      "category": "html",
+      "order": 11,
+      "tags": [
+        "HTML",
+        "custom elements",
+        "web components"
+      ]
+    },
+    "html-data-attributes": {
+      "id": "html-data-attributes",
+      "title": "Data attributes and embedded content",
+      "category": "html",
+      "order": 10,
+      "tags": [
+        "HTML",
+        "data attributes",
+        "iframe"
+      ]
+    },
+    "html-document-structure": {
+      "id": "html-document-structure",
+      "title": "HTML document structure",
+      "category": "html",
+      "order": 1,
+      "tags": [
+        "HTML",
+        "document",
+        "head",
+        "body"
+      ]
+    },
+    "html-forms": {
+      "id": "html-forms",
+      "title": "Forms and validation",
+      "category": "html",
+      "order": 6,
+      "tags": [
+        "HTML",
+        "forms",
+        "input",
+        "validation"
+      ]
+    },
+    "html-head-metadata": {
+      "id": "html-head-metadata",
+      "title": "Page titles and metadata",
+      "category": "html",
+      "order": 8,
+      "tags": [
+        "HTML",
+        "metadata",
+        "title",
+        "SEO"
+      ]
+    },
+    "html-images-and-media": {
+      "id": "html-images-and-media",
+      "title": "Images and media",
+      "category": "html",
+      "order": 4,
+      "tags": [
+        "HTML",
+        "images",
+        "media",
+        "alt"
+      ]
+    },
+    "html-lists-and-tables": {
+      "id": "html-lists-and-tables",
+      "title": "Lists and data tables",
+      "category": "html",
+      "order": 5,
+      "tags": [
+        "HTML",
+        "lists",
+        "tables"
+      ]
+    },
+    "html-navigation": {
+      "id": "html-navigation",
+      "title": "Navigation and page landmarks",
+      "category": "html",
+      "order": 9,
+      "tags": [
+        "HTML",
+        "navigation",
+        "landmarks"
+      ]
+    },
+    "html-semantic-elements": {
+      "id": "html-semantic-elements",
+      "title": "Semantic HTML elements",
+      "category": "html",
+      "order": 2,
+      "tags": [
+        "HTML",
+        "semantic",
+        "elements"
+      ]
+    },
+    "html-text-and-links": {
+      "id": "html-text-and-links",
+      "title": "Headings, text, and links",
+      "category": "html",
+      "order": 3,
+      "tags": [
+        "HTML",
+        "headings",
+        "links"
+      ]
+    },
+    "css-accessibility": {
+      "id": "css-accessibility",
+      "title": "Accessible CSS and maintainable styles",
+      "category": "css",
+      "order": 12,
+      "tags": [
+        "CSS",
+        "accessibility",
+        "maintainability"
+      ]
+    },
+    "css-box-model": {
+      "id": "css-box-model",
+      "title": "The CSS box model",
+      "category": "css",
+      "order": 3,
+      "tags": [
+        "CSS",
+        "box model",
+        "spacing"
+      ]
+    },
+    "css-cascade-specificity": {
+      "id": "css-cascade-specificity",
+      "title": "Cascade and specificity",
+      "category": "css",
+      "order": 2,
+      "tags": [
+        "CSS",
+        "cascade",
+        "specificity"
+      ]
+    },
+    "css-custom-properties": {
+      "id": "css-custom-properties",
+      "title": "Custom properties and theming",
+      "category": "css",
+      "order": 11,
+      "tags": [
+        "CSS",
+        "custom properties",
+        "theming"
+      ]
+    },
+    "css-flexbox": {
+      "id": "css-flexbox",
+      "title": "Flexbox layouts",
+      "category": "css",
+      "order": 5,
+      "tags": [
+        "CSS",
+        "Flexbox",
+        "layout"
+      ]
+    },
+    "css-grid": {
+      "id": "css-grid",
+      "title": "CSS Grid layouts",
+      "category": "css",
+      "order": 6,
+      "tags": [
+        "CSS",
+        "Grid",
+        "layout"
+      ]
+    },
+    "css-positioning": {
+      "id": "css-positioning",
+      "title": "Positioning and stacking",
+      "category": "css",
+      "order": 8,
+      "tags": [
+        "CSS",
+        "position",
+        "z-index"
+      ]
+    },
+    "css-pseudo-states": {
+      "id": "css-pseudo-states",
+      "title": "Pseudo-classes and pseudo-elements",
+      "category": "css",
+      "order": 9,
+      "tags": [
+        "CSS",
+        "pseudo-class",
+        "pseudo-element"
+      ]
+    },
+    "css-responsive-design": {
+      "id": "css-responsive-design",
+      "title": "Responsive CSS",
+      "category": "css",
+      "order": 7,
+      "tags": [
+        "CSS",
+        "responsive",
+        "media queries"
+      ]
+    },
+    "css-selectors": {
+      "id": "css-selectors",
+      "title": "CSS selectors",
+      "category": "css",
+      "order": 1,
+      "tags": [
+        "CSS",
+        "selectors",
+        "pseudo-classes"
+      ]
+    },
+    "css-transitions-animations": {
+      "id": "css-transitions-animations",
+      "title": "Transitions and animations",
+      "category": "css",
+      "order": 10,
+      "tags": [
+        "CSS",
+        "animation",
+        "transition",
+        "motion"
+      ]
+    },
+    "css-typography-colors": {
+      "id": "css-typography-colors",
+      "title": "Typography and color",
+      "category": "css",
+      "order": 4,
+      "tags": [
+        "CSS",
+        "typography",
+        "color",
+        "contrast"
+      ]
+    }
+  }
+}
