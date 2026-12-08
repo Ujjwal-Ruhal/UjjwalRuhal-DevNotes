@@ -91,3 +91,31 @@ body:has(.sidebar.open) .topbar button.mobile-menu{display:grid!important;left:8
 .topic-terms td{vertical-align:top;line-height:1.65}
 @media(max-width:420px){.practice-card{padding:11px}.practice-actions{gap:9px}.practice-card textarea{min-height:78px}}
 body:has(.sidebar.open) .topbar button.mobile-menu svg{transform:rotate(45deg)!important}
+.further-reading-link{color:#57d99c;text-decoration:underline;text-underline-offset:3px}.further-reading-link:hover{color:#8bf0c2}
+
+/* Keep category hints inside the scrollable learning path. */
+.sidebar .category-toggle[aria-label]::after {
+  left: auto;
+  right: 0;
+  transform: translateY(-3px);
+}
+
+.sidebar .category-toggle[aria-label]:is(:hover, :focus-visible)::after {
+  transform: translateY(0);
+}
+
+.welcome-page {
+  height: 100dvh;
+  overflow: auto;
+  display: grid;
+  padding: clamp(20px, 6vw, 80px);
+  background: #0d1218;
+  color: #e6edf3;
+}
+.welcome-page section { margin: auto; max-width: 40rem; }
+.welcome-brand, .welcome-signature { color: #53dfa4; }
+.welcome-brand { font-size: 1.25rem; font-weight: 700; }
+.welcome-page h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.12; margin: 1.5rem 0; }
+.welcome-page p { line-height: 1.7; margin: 1rem 0; }
+.welcome-page button { margin-top: 1rem; padding: .8rem 1.3rem; border: 0; border-radius: 7px; background: #53dfa4; color: #10221a; font-weight: 700; cursor: pointer; }
+.welcome-page button:focus-visible { outline: 2px solid white; outline-offset: 4px; }

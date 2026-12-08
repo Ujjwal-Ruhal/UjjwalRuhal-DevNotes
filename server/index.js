@@ -20,7 +20,7 @@ if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET || !process.env.WEB
 if (process.env.SESSION_SECRET.length < 32) throw new Error('SESSION_SECRET must contain at least 32 characters.')
 if (production && process.env.TRUST_PROXY === '1') app.set('trust proxy', 1)
 app.disable('x-powered-by')
-app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], baseUri: ["'self'"], connectSrc: ["'self'"], fontSrc: ["'self'", 'data:'], formAction: ["'self'"], frameAncestors: ["'none'"], imgSrc: ["'self'", 'data:'], objectSrc: ["'none'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"] } } }))
+app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], baseUri: ["'self'"], connectSrc: ["'self'"], fontSrc: ["'self'", 'data:', "https://fonts.gstatic.com"], formAction: ["'self'"], frameAncestors: ["'none'"], imgSrc: ["'self'", 'data:'], objectSrc: ["'none'"], scriptSrc: ["'self'", "'sha256-3yBUcccJD0RgRYYXeU2ZA0tRX8lm54srPVP3dr4YLgw='"], styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"] } } }))
 app.use(cors({ origin: process.env.WEB_ORIGIN, credentials: true, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allowedHeaders: ['Content-Type', 'X-CSRF-Token'] }))
 // 128 KB supports the note limit (20,000 characters) while keeping request bodies bounded.
 app.use(express.json({ limit: '128kb', type: 'application/json' }))

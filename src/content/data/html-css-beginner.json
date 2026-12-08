@@ -1,0 +1,256 @@
+{
+  "html-document-structure": {
+    "idea": "HTML is a markup language: tags describe what content means, and the browser parses that markup into a document tree. The doctype is a declaration that selects standards-mode parsing; it is not an HTML element.",
+    "steps": [
+      "Start with <!doctype html>, then create one html root and set its lang attribute.",
+      "Place character encoding, viewport, title, and stylesheet links in head; put visible page content in body.",
+      "Build an understandable heading outline instead of choosing headings for their default size."
+    ],
+    "check": "Check the tab title and visible page. If mobile content is zoomed out or language tools pronounce it incorrectly, check viewport and lang."
+  },
+  "html-semantic-elements": {
+    "idea": "HTML elements carry meaning as well as structure. Browsers expose that meaning to assistive technology and search systems, while CSS controls visual appearance separately.",
+    "steps": [
+      "Choose an element by its job: nav for important navigation, main for unique page content, and article for independent content.",
+      "Use section for a related topic with a heading; use div only when no semantic element fits.",
+      "Nest landmarks in a clear outline; do not select a semantic tag only for its default appearance."
+    ],
+    "check": "Temporarily disable CSS and scan the page outline. Headings, navigation, and main content should still make sense."
+  },
+  "html-text-and-links": {
+    "idea": "Text elements form a navigable outline. An anchor is a link because it has an href destination; link wording is part of the interface and should describe that destination.",
+    "steps": [
+      "Use heading levels for outline hierarchy, not visual size; use CSS to change appearance.",
+      "Use p for paragraphs and strong/em only when importance or emphasis is intended.",
+      "Use absolute URLs for external destinations, relative paths for project files, and #id fragments for same-page locations."
+    ],
+    "check": "Read only the heading outline and confirm its hierarchy. Tab through links and verify their names and destinations."
+  },
+  "html-images-and-media": {
+    "idea": "Images and media are resources embedded in the document. The browser needs a valid source and enough context to present each resource accessibly and at the right size.",
+    "steps": [
+      "Give img a valid src and useful alt text; use alt=\"\" for decoration that adds no information.",
+      "Set dimensions or aspect ratio so space is reserved while an image loads.",
+      "Provide media controls and captions or transcripts when audio carries information."
+    ],
+    "check": "Disable images and use the page with a keyboard. Important meaning should remain in text and media controls should be operable."
+  },
+  "html-lists-and-tables": {
+    "idea": "Lists express a collection or sequence; tables express relationships between row and column data. Structure helps people and assistive technology understand how items relate.",
+    "steps": [
+      "Use ul when order is unimportant, ol when sequence matters, and li for each item.",
+      "Use table only for tabular data; use th for headers and scope to describe their direction.",
+      "Keep tables readable on narrow screens; use CSS Grid or Flexbox for page layout."
+    ],
+    "check": "Ask what the list order or table headers mean. If the relationship is unclear without visual styling, improve the markup."
+  },
+  "html-forms": {
+    "idea": "A form gathers user input and submits named values. Native controls already provide keyboard behavior, labels, and validation, making them a good starting point.",
+    "steps": [
+      "Connect each control to a label, usually by matching label for with the input id.",
+      "Choose the suitable input type; related radio controls share a name, while checkboxes represent independent choices.",
+      "Use name for submitted keys and constraints such as required, min, max, or pattern for helpful client feedback."
+    ],
+    "check": "Submit with the keyboard and try missing or invalid values. Explain errors in text and validate again on the server."
+  },
+  "html-accessibility": {
+    "idea": "Accessibility means people with different senses, movement, and interaction methods can use the same content. Native HTML supplies many accessible behaviors without custom code.",
+    "steps": [
+      "Prefer native button, a, label, input, and heading elements because their roles and keyboard behavior are built in.",
+      "Give controls accessible names and give meaningful images text alternatives.",
+      "Keep focus visible, keyboard order logical, and validation errors connected to their fields."
+    ],
+    "check": "Use keyboard-only navigation and inspect the accessibility tree. Each control needs an understandable name, role, state, and focus indicator."
+  },
+  "html-head-metadata": {
+    "idea": "The head holds document-level information rather than ordinary page content. Metadata affects the tab title, character decoding, mobile viewport, previews, and resource loading.",
+    "steps": [
+      "Set charset near the start of head so text is decoded correctly.",
+      "Use a useful title and viewport meta tag on each page.",
+      "Add description, icon, stylesheet, and sharing metadata when they serve a clear purpose; they do not replace visible content."
+    ],
+    "check": "Inspect the tab title, mobile view, and source. Verify metadata lives in head and the title identifies this page."
+  },
+  "html-navigation": {
+    "idea": "Navigation is a group of links that helps people move between pages or page sections. Semantic landmarks and descriptive link text remain useful beyond visual styling.",
+    "steps": [
+      "Group major navigation links in nav; label distinct navigation regions such as primary links and breadcrumbs.",
+      "Use anchors for movement and buttons for actions that change the current interface.",
+      "Identify the current page programmatically and offer a skip link when repeated navigation precedes main content."
+    ],
+    "check": "Navigate with Tab and Enter. Confirm links have clear names, the current page is identifiable, and skip links reach main content."
+  },
+  "html-data-attributes": {
+    "idea": "A data-* attribute stores public string data for a script or styling hook. It adds no built-in semantic meaning and is not a secure storage location.",
+    "steps": [
+      "Choose a descriptive name such as data-course-id and quote its value.",
+      "Read it as element.dataset.courseId; dash-separated names become camelCase.",
+      "Treat dataset values as strings and validate or convert them before calculations or sensitive actions."
+    ],
+    "check": "Inspect the element and log dataset. Never store passwords, secrets, or trusted authorization data in page markup."
+  },
+  "html-custom-elements": {
+    "idea": "Custom elements allow an application to define reusable hyphenated tag names. A tag gains custom behavior only after JavaScript registers its definition.",
+    "steps": [
+      "Choose a valid name containing a hyphen, such as study-card.",
+      "Define a class extending HTMLElement, then register it with customElements.define.",
+      "Use lifecycle callbacks for connection and attribute changes; use native HTML for simple controls."
+    ],
+    "check": "Look for browser registration errors and inspect the element. A tag without a definition has no custom behavior or automatic button semantics."
+  },
+  "css-selectors": {
+    "idea": "A selector identifies elements to which a CSS rule may apply. Selectors describe element names, classes, relationships, attributes, or states.",
+    "steps": [
+      "Use element selectors for broad defaults, classes for reusable component styles, and IDs only for unique targets.",
+      "A space matches descendants; > matches direct children. Prefer the simplest selector that expresses the relationship.",
+      "Use pseudo-classes for state such as :hover or :focus-visible, and avoid long selectors tied to incidental nesting."
+    ],
+    "check": "Inspect the Styles panel to confirm the selector matches. If the rule is crossed out, check the cascade before adding !important."
+  },
+  "css-cascade-specificity": {
+    "idea": "When declarations conflict, the cascade chooses a winner. Importance, origin, layer, specificity, and source order participate; specificity is only one part.",
+    "steps": [
+      "First check that the selector matches and the property/value are valid.",
+      "Compare importance and cascade layer before comparing selector specificity.",
+      "When priority and specificity tie, the later declaration wins. Prefer clear ownership over increasingly complex overrides."
+    ],
+    "check": "Use DevTools to find the winning declaration. Avoid !important as a first fix because it can make future changes harder."
+  },
+  "css-box-model": {
+    "idea": "A CSS box contains content, padding, border, and margin. These layers determine rendered size and spacing between elements.",
+    "steps": [
+      "Under content-box, width measures content only; padding and border increase the outside size.",
+      "Under border-box, the declared width includes content, padding, and border, making sizing easier to predict.",
+      "Padding is inside the border and margin outside; use layout gap for predictable spacing between flex/grid items."
+    ],
+    "check": "Inspect DevTools’ box-model diagram. If content overflows, check padding, borders, min-width, and long unbreakable text."
+  },
+  "css-typography-colors": {
+    "idea": "Typography and color communicate hierarchy and readability. Some text properties inherit, so a small number of well-placed rules can style many descendants.",
+    "steps": [
+      "Set a readable font stack and line-height, then adjust headings and labels by role.",
+      "Use scalable or fluid sizes for text that must adapt; choose colors with sufficient contrast.",
+      "Centralize repeated colors in custom properties and use rem when text should respect root sizing."
+    ],
+    "check": "Zoom to 200% and test a narrow viewport. Verify contrast and ensure long text wraps instead of clipping."
+  },
+  "css-flexbox": {
+    "idea": "Flexbox arranges direct children along a main axis and a cross axis. It is useful for one-dimensional groups whose item sizes may vary.",
+    "steps": [
+      "Set display:flex on the parent to create a flex container.",
+      "Use flex-direction to choose the main axis; justify-content works on that axis and align-items on the cross axis.",
+      "Use gap for spacing and flex-wrap when items should move to another line."
+    ],
+    "check": "Outline the container and resize the screen. Confirm the axis matches the design and items do not shrink or overflow unexpectedly."
+  },
+  "css-grid": {
+    "idea": "Grid creates a two-dimensional layout of rows and columns. The container defines tracks and its children occupy cells or spans.",
+    "steps": [
+      "Set display:grid on the parent and define columns with fixed, fractional, or responsive tracks.",
+      "Use gap between tracks; add explicit placement only when the layout needs deliberate positioning.",
+      "Use minmax() and repeat() to create flexible tracks, and let implicit rows grow with content."
+    ],
+    "check": "Inspect the grid overlay and test longer text. Confirm tracks shrink appropriately and auto-placement preserves reading order."
+  },
+  "css-responsive-design": {
+    "idea": "Responsive design adapts one content structure to available space and user preferences. Flexible sizing, wrapping, media queries, and accessible zoom work together.",
+    "steps": [
+      "Include the HTML viewport meta tag so CSS pixels map sensibly to a device screen.",
+      "Start with fluid containers and flexible media; add a breakpoint only when the content stops fitting well.",
+      "Use media queries for meaningful layout changes and consider zoom and reduced-motion preferences."
+    ],
+    "check": "Resize gradually and check horizontal scroll, clipped controls, tiny text, long translations, and whether the reading order remains sensible."
+  },
+  "css-positioning": {
+    "idea": "Positioning controls how an element relates to normal document flow or a containing block. Normal flow is the safest default for content that changes size.",
+    "steps": [
+      "Static elements stay in normal flow; relative offsets an element but preserves its original space.",
+      "Absolute uses the nearest positioned containing block and leaves normal flow; fixed usually follows the viewport.",
+      "Sticky behaves like flow until reaching its offset inside a scroll container. Stacking contexts limit z-index comparisons."
+    ],
+    "check": "Find the containing block and scrolling ancestor in DevTools. If sticky or absolute placement fails, inspect ancestor position and overflow."
+  },
+  "css-pseudo-states": {
+    "idea": "Pseudo-classes select an element based on state or structure; pseudo-elements target a generated or specific rendered part without adding ordinary HTML nodes.",
+    "steps": [
+      "Use :hover for pointer feedback, :focus-visible for keyboard focus, and :checked for selected controls.",
+      "Use ::before/::after for decoration, not essential wording or interactive controls.",
+      "Keep focus indicators visible and distinguish important states with more than color alone."
+    ],
+    "check": "Test with keyboard, pointer, and touch. Any important hover state needs a useful focus or selected equivalent."
+  },
+  "css-transitions-animations": {
+    "idea": "A transition interpolates between property values after a state change; a keyframe animation can run a multi-stage sequence. Motion should clarify feedback.",
+    "steps": [
+      "Use a transition for a change caused by a state or interaction.",
+      "Use keyframes for a sequence; animate transform and opacity when possible to avoid repeated layout calculations.",
+      "Respect prefers-reduced-motion and do not let decorative motion block reading or interaction."
+    ],
+    "check": "Enable reduced motion and check that the interface still works. Verify animations do not cause layout jumps or delay essential feedback."
+  },
+  "css-custom-properties": {
+    "idea": "Custom properties are named CSS values that participate in the cascade. They can inherit and be overridden by themes or component scopes at runtime.",
+    "steps": [
+      "Declare a token such as --color-accent on :root or the component that owns it.",
+      "Read it with var(--color-accent); provide a fallback if an unset token should still render safely.",
+      "Override tokens at a theme boundary instead of repeating values across many selectors."
+    ],
+    "check": "Inspect computed styles and confirm the variable is in scope. A misspelled name invalidates the declaration unless var() has a fallback."
+  },
+  "css-accessibility": {
+    "idea": "Accessible styling preserves legibility and interaction across devices, input methods, and user settings. CSS cannot replace semantic HTML or accessible names.",
+    "steps": [
+      "Keep text contrast sufficient and make keyboard focus clearly visible.",
+      "Do not express errors, selection, or status through color alone; add wording or another cue.",
+      "Use logical properties for writing direction and respect preferences such as reduced motion."
+    ],
+    "check": "Use keyboard-only navigation, zoom, and reduced-motion settings. Nothing important should become hidden, unreadable, or impossible to activate."
+  },
+  "html-seo-performance": {
+    "idea": "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text. Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code. Validate markup with the W3C Validator, then manually test accessibility and behavior.",
+    "steps": [
+      "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text",
+      "Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code",
+      "Validate markup with the W3C Validator, then manually test accessibility and behavior."
+    ],
+    "check": "Explain what the browser displays and which markup gives structure, meaning, or behavior."
+  },
+  "html-project-profile": {
+    "idea": "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links.",
+    "steps": [
+      "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links."
+    ],
+    "check": "Explain what the browser displays and which markup gives structure, meaning, or behavior."
+  },
+  "html-project-resume": {
+    "idea": "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons. Avoid layout tables.",
+    "steps": [
+      "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons",
+      "Avoid layout tables."
+    ],
+    "check": "Explain what the browser displays and which markup gives structure, meaning, or behavior."
+  },
+  "html-project-form": {
+    "idea": "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints. Server validation is still required.",
+    "steps": [
+      "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints",
+      "Server validation is still required."
+    ],
+    "check": "Explain what the browser displays and which markup gives structure, meaning, or behavior."
+  },
+  "html-project-blog": {
+    "idea": "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link.",
+    "steps": [
+      "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link."
+    ],
+    "check": "Explain what the browser displays and which markup gives structure, meaning, or behavior."
+  },
+  "html-project-landing": {
+    "idea": "Combine metadata, navigation, hero, benefits, media, FAQ, and footer. Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing.",
+    "steps": [
+      "Combine metadata, navigation, hero, benefits, media, FAQ, and footer",
+      "Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing."
+    ],
+    "check": "Explain what the browser displays and which markup gives structure, meaning, or behavior."
+  }
+}

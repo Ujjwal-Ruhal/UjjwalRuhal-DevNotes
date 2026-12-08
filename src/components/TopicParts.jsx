@@ -50,26 +50,11 @@ function TopicTerms({ topic }) {
   return <Section title="Key terms and full forms"><div className="table-wrap"><table className="compare-table topic-terms"><thead><tr><th>Term</th><th>Full form</th><th>Meaning</th></tr></thead><tbody>{relevant.map((term) => <tr key={term.term}><th scope="row">{term.term}</th><td>{term.fullForm ?? '—'}</td><td>{term.meaning}</td></tr>)}</tbody></table></div></Section>
 }
 
+export function TopicGlossary() { const topic = useContext(TopicContext); return <>{TopicTerms({ topic })}</> }
 export function Section({ title, children }) { return <section className="lesson-section"><h2>{title}</h2>{children}</section> }
 export function RealLifeExample({ children }) { return <div className="real-life"><span className="eyebrow">A real-life way to think about it</span><p>{children}</p></div> }
 export function Callout({ type = 'tip', children }) { const Icon = type === 'warning' ? TriangleAlert : Lightbulb; return <aside className={`callout ${type}`}><Icon size={18}/><p>{children}</p></aside> }
 export function CommonMistakes({ items }) { return <Section title="Common mistakes"><ul className="mistake-list">{items.map((item) => <li key={item}>{item}</li>)}</ul></Section> }
-export function Exercises({ items = [] }) {
-  const [responses, setResponses] = useState({}); const [feedback, setFeedback] = useState({}); const [hints, setHints] = useState({}); const [answers, setAnswers] = useState({})
-  const topic = useContext(TopicContext)
-  function checkAnswer(exercise, index) {
-    const response = (responses[index] ?? '').toLowerCase().replace(/[^a-z0-9#-]+/g, ' ').replace(/\s+/g, ' ').trim()
-    if (!response) { setFeedback((current) => ({ ...current, [index]: { correct:false, text:'Write your answer first, then check it.' } })); return }
-    const reference = exercise.answer ?? exercise.solution ?? exercise.hint ?? ''
-    const ignored = new Set(['about','after','also','because','before','choose','create','does','each','from','give','into','make','only','should','that','then','this','when','where','which','with','would','your'])
-    const keywords = exercise.keywords ?? reference.toLowerCase().replace(/[^a-z0-9#-]+/g, ' ').split(/\s+/).filter((word) => word.length > 3 && !ignored.has(word)).slice(0, 5)
-    const matched = keywords.filter((word) => response.includes(String(word).toLowerCase()))
-    const correct = keywords.length > 0 && matched.length >= Math.max(1, Math.ceil(keywords.length * 0.5))
-    setFeedback((current) => ({ ...current, [index]: { correct, text:correct ? 'Likely correct: your answer includes the main idea. Compare it with the sample for details.' : `Not quite yet: ${matched.length}/${keywords.length} key terms matched. Use the hint and sample answer to revise.` } }))
-  }
-  return <>{(topic?.category === 'react' || topic?.category === 'javascript') && <TopicTerms topic={topic}/>}<Section title="Try it yourself"><p className="practice-intro">Write your answer, check for key ideas, and compare it with the sample answer. The checker uses keyword matching, so equivalent wording can receive approximate feedback.</p><ol className="practice-list">{items.map((exercise, index) => { const sample = exercise.answer ?? exercise.solution ?? exercise.hint ?? 'Review the lesson examples and explain the main idea in your own words.'; return <li className="practice-card" key={exercise.question}><strong>{exercise.question}</strong><label className="sr-only" htmlFor={`topic-answer-${index}`}>Your answer</label><textarea id={`topic-answer-${index}`} value={responses[index] ?? ''} onChange={(event) => { setResponses((current) => ({ ...current, [index]:event.target.value })); setFeedback((current) => { const next = { ...current }; delete next[index]; return next }) }} placeholder="Write your answer here…"/><div className="practice-actions"><button className="practice-check" onClick={() => checkAnswer(exercise,index)}>Check answer</button><button className="text-button" onClick={() => setHints((current) => ({ ...current, [index]:!current[index] }))}>{hints[index] ? 'Hide hint' : 'Show hint'}</button><button className="text-button" onClick={() => setAnswers((current) => ({ ...current, [index]:!current[index] }))}>{answers[index] ? 'Hide answer' : 'Show answer'}</button></div>{feedback[index] && <p className={`practice-feedback ${feedback[index].correct ? 'correct' : 'incorrect'}`} role="status">{feedback[index].text}</p>}{hints[index] && <p className="practice-hint"><strong>Hint:</strong> {exercise.hint ?? 'Review the matching example in this lesson.'}</p>}{answers[index] && <p className="practice-model"><strong>{exercise.answer || exercise.solution ? 'Sample answer:' : 'Answer idea from the lesson hint:'}</strong> {sample}</p>}</li> })}</ol></Section></>
-}
-
 // Input: code, expected output, and explanation strings. Output: a three-tab lesson panel. Failure: copying can be blocked by browser permissions, so the button gives feedback.
 export function CodeWithOutput({ code, output, happened, preview, livePreview, language = 'jsx' }) {
   const [tab, setTab] = useState('Code'); const [copied, setCopied] = useState(false); const [previewOpen, setPreviewOpen] = useState(false)

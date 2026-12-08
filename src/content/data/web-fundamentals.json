@@ -1,14 +1,14 @@
 {
   "lessons": {
     "html-document-structure": {
-      "title": "HTML document structure",
+      "title": "Module 1: Web and HTML introduction",
       "intro": "Build a valid page shell and understand how the browser reads its markup.",
-      "what": "HTML describes the meaning and structure of page content. The doctype selects modern HTML parsing; html is the root, head contains page information, and body contains visible content.",
+      "what": "A website is a set of resources served to a browser. The browser requests HTML, CSS, JavaScript, and media from a server, then parses them to display a page. HTML means HyperText Markup Language: it describes page structure and meaning. Create index.html in an editor such as VS Code. A document uses <!doctype html>, one <html> root, metadata in <head>, and visible content in <body>. Tags are markup tokens; an element is the full start/content/end structure; attributes configure an element. Comments use <!-- like this -->. Indentation makes nesting easier to read.",
       "realLife": "Think of a document as a book: the head is its cover information and the body is the pages readers see.",
       "language": "jsx",
       "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>My learning page</title>\n  </head>\n  <body>\n    <h1>Welcome</h1>\n    <p>Start learning HTML.</p>\n  </body>\n</html>",
       "output": "A browser tab titled “My learning page” and a page with a Welcome heading.",
-      "happened": "The doctype enables standards mode. lang describes the document language. The head sets metadata and the title; the body holds rendered content.",
+      "happened": "A website is a set of resources served to a browser. The browser requests HTML, CSS, JavaScript, and media from a server, then parses them to display a page. HTML means HyperText Markup Language: it describes page structure and meaning. Create index.html in an editor such as VS Code. A document uses <!doctype html>, one <html> root, metadata in <head>, and visible content in <body>. Tags are markup tokens; an element is the full start/content/end structure; attributes configure an element. Comments use <!-- like this -->. Indentation makes nesting easier to read.",
       "lines": [
         "doctype tells the browser to use modern HTML rules.",
         "html lang=\"en\" identifies the page language for browsers and assistive technology.",
@@ -45,17 +45,18 @@
           "question": "Set the document language for a Hindi page.",
           "hint": "Put lang=\"hi\" on the html element."
         }
-      ]
+      ],
+      "deepExplanation": "A website is a set of resources served to a browser. The browser requests HTML, CSS, JavaScript, and media from a server, then parses them to display a page. HTML means HyperText Markup Language: it describes page structure and meaning. Create index.html in an editor such as VS Code. A document uses <!doctype html>, one <html> root, metadata in <head>, and visible content in <body>. Tags are markup tokens; an element is the full start/content/end structure; attributes configure an element. Comments use <!-- like this -->. Indentation makes nesting easier to read."
     },
     "html-semantic-elements": {
-      "title": "Semantic HTML elements",
+      "title": "Module 6: Semantic HTML",
       "intro": "Choose elements by meaning so pages are easier to navigate, understand, and maintain.",
-      "what": "Semantic elements describe the role of content. header, nav, main, article, section, aside, and footer communicate structure to browsers, search engines, and assistive technology.",
+      "what": "header introduces a page/section; nav groups important links; main identifies unique primary content; section groups a theme, usually with a heading; article is independently reusable; aside is complementary; footer closes a page/section. figure/figcaption pair media and caption; time datetime exposes machine-readable dates; details/summary make a disclosure. div and span have no semantic meaning. Block/inline describe default layout, not importance; CSS can change display without changing meaning.",
       "realLife": "A building has labeled rooms and exits; semantic elements label the important areas of a page.",
       "language": "jsx",
       "code": "<header><a href=\"/\">DevNotes</a></header>\n<nav aria-label=\"Main navigation\">\n  <a href=\"/lessons\">Lessons</a>\n</nav>\n<main>\n  <article>\n    <h1>Learn HTML</h1>\n    <p>Build pages with meaning.</p>\n  </article>\n</main>\n<footer>Updated today</footer>",
       "output": "A page with a clear header, navigation, main content, article, and footer.",
-      "happened": "These elements look like ordinary containers unless styled, but their names tell tools what each region is for.",
+      "happened": "header introduces a page/section; nav groups important links; main identifies unique primary content; section groups a theme, usually with a heading; article is independently reusable; aside is complementary; footer closes a page/section. figure/figcaption pair media and caption; time datetime exposes machine-readable dates; details/summary make a disclosure. div and span have no semantic meaning. Block/inline describe default layout, not importance; CSS can change display without changing meaning.",
       "lines": [
         "Use header for introductory content of a page or section.",
         "nav groups important navigation links.",
@@ -93,17 +94,18 @@
           "question": "Group a standalone news story that can be reused elsewhere.",
           "hint": "Use article with its own heading."
         }
-      ]
+      ],
+      "deepExplanation": "header introduces a page/section; nav groups important links; main identifies unique primary content; section groups a theme, usually with a heading; article is independently reusable; aside is complementary; footer closes a page/section. figure/figcaption pair media and caption; time datetime exposes machine-readable dates; details/summary make a disclosure. div and span have no semantic meaning. Block/inline describe default layout, not importance; CSS can change display without changing meaning."
     },
     "html-text-and-links": {
-      "title": "Headings, text, and links",
+      "title": "Module 2: Text, headings, and HTML entities",
       "intro": "Create a readable content outline and links that explain where they go.",
-      "what": "Headings form a navigable outline; paragraphs group prose; anchors link to another location. Heading levels show hierarchy, not font size.",
+      "what": "Headings h1–h6 form an outline, p is a paragraph, br marks a meaningful line break, and hr marks a thematic shift. strong means importance, em stress, u an annotation, and mark a relevant highlight. sup/sub mark superscript/subscript; blockquote marks an extended quotation; code marks code and pre preserves whitespace. HTML entities write reserved characters: &amp; displays &, &lt; displays <, and &copy; displays ©.",
       "realLife": "A table of contents helps readers scan a book; heading levels create the same map for a web page.",
       "language": "jsx",
       "code": "<h1>JavaScript functions</h1>\n<section>\n  <h2>Parameters</h2>\n  <p>Parameters name the values a function receives.</p>\n  <a href=\"/learn/js-functions\">Study functions</a>\n</section>",
       "output": "One main heading, a nested section heading, explanatory text, and a descriptive link.",
-      "happened": "The hierarchy is conveyed by h1 and h2. The anchor destination is its href, while the link text names the destination.",
+      "happened": "Headings h1–h6 form an outline, p is a paragraph, br marks a meaningful line break, and hr marks a thematic shift. strong means importance, em stress, u an annotation, and mark a relevant highlight. sup/sub mark superscript/subscript; blockquote marks an extended quotation; code marks code and pre preserves whitespace. HTML entities write reserved characters: &amp; displays &, &lt; displays <, and &copy; displays ©.",
       "lines": [
         "Use one descriptive h1 for the page’s main subject.",
         "Use h2 for sections within the page and h3 for subsections within an h2.",
@@ -140,17 +142,18 @@
           "question": "Make a link to a page section called tips.",
           "hint": "Give the target id=\"tips\" and link to #tips."
         }
-      ]
+      ],
+      "deepExplanation": "Headings h1–h6 form an outline, p is a paragraph, br marks a meaningful line break, and hr marks a thematic shift. strong means importance, em stress, u an annotation, and mark a relevant highlight. sup/sub mark superscript/subscript; blockquote marks an extended quotation; code marks code and pre preserves whitespace. HTML entities write reserved characters: &amp; displays &, &lt; displays <, and &copy; displays ©."
     },
     "html-images-and-media": {
-      "title": "Images and media",
+      "title": "Module 3: Images, audio, video, and embeds",
       "intro": "Add images, audio, and video with alternatives, captions, and sensible loading behavior.",
-      "what": "img embeds an image; alt provides its text alternative. Audio and video elements provide native media controls, while source can offer different formats.",
+      "what": "<img> embeds an image and alt gives its text alternative; use alt=\"\" only for decoration. <audio> and <video> provide native playback controls and can include source files, captions, and fallback text. <iframe> embeds another page such as a video or map; give it a descriptive title. Use width/height to reserve layout space and loading=\"lazy\" for below-the-fold media. Responsive images use <picture>, srcset, and sizes.",
       "realLife": "Alternative text is the spoken description beside a picture in an audio tour.",
       "language": "jsx",
       "code": "<figure>\n  <img src=\"garden.jpg\" alt=\"Red tulips beside a stone path\">\n  <figcaption>Spring flowers in the garden.</figcaption>\n</figure>\n<video controls preload=\"metadata\" poster=\"preview.jpg\">\n  <source src=\"lesson.mp4\" type=\"video/mp4\">\n  Your browser cannot play this video.\n</video>",
       "output": "An image with a useful text alternative and a video with controls and fallback text.",
-      "happened": "alt conveys the image meaning. figure/figcaption associate a caption. controls lets the visitor operate the video.",
+      "happened": "<img> embeds an image and alt gives its text alternative; use alt=\"\" only for decoration. <audio> and <video> provide native playback controls and can include source files, captions, and fallback text. <iframe> embeds another page such as a video or map; give it a descriptive title. Use width/height to reserve layout space and loading=\"lazy\" for below-the-fold media. Responsive images use <picture>, srcset, and sizes.",
       "lines": [
         "Write alt text for informative images; describe the information, not every pixel.",
         "Use alt=\"\" for purely decorative images so screen readers can skip them.",
@@ -187,17 +190,18 @@
           "question": "Mark an ornamental divider as decorative.",
           "hint": "Use an empty alt attribute."
         }
-      ]
+      ],
+      "deepExplanation": "<img> embeds an image and alt gives its text alternative; use alt=\"\" only for decoration. <audio> and <video> provide native playback controls and can include source files, captions, and fallback text. <iframe> embeds another page such as a video or map; give it a descriptive title. Use width/height to reserve layout space and loading=\"lazy\" for below-the-fold media. Responsive images use <picture>, srcset, and sizes."
     },
     "html-lists-and-tables": {
-      "title": "Lists and data tables",
+      "title": "Module 4: Lists and data tables",
       "intro": "Represent grouped items and tabular data with the correct structure.",
-      "what": "ul is an unordered list, ol is an ordered sequence, and dl pairs terms with descriptions. Tables organize data with rows and headers; they are not page layout tools.",
+      "what": "Use <ul> for unordered collections, <ol> when sequence matters, and <dl> for term-description pairs. Nest lists inside an <li>. A table represents row/column data: <tr> is a row, <th> a header, and <td> data. caption names the table; thead, tbody, and tfoot group rows; scope=\"col/row\" associates headers. colspan and rowspan merge cells. Never use tables for page layout.",
       "realLife": "A shopping list is a group; numbered assembly steps have an order; a timetable compares values by row and column.",
       "language": "jsx",
       "code": "<ol>\n  <li>Open the lesson</li>\n  <li>Read the example</li>\n</ol>\n<table>\n  <caption>Weekly study time</caption>\n  <thead><tr><th scope=\"col\">Day</th><th scope=\"col\">Minutes</th></tr></thead>\n  <tbody><tr><th scope=\"row\">Monday</th><td>25</td></tr></tbody>\n</table>",
       "output": "A numbered sequence and a small table with a caption and associated row/column headers.",
-      "happened": "li is a child of a list. caption names the table; th cells communicate headers and scope associates them with data.",
+      "happened": "Use <ul> for unordered collections, <ol> when sequence matters, and <dl> for term-description pairs. Nest lists inside an <li>. A table represents row/column data: <tr> is a row, <th> a header, and <td> data. caption names the table; thead, tbody, and tfoot group rows; scope=\"col/row\" associates headers. colspan and rowspan merge cells. Never use tables for page layout.",
       "lines": [
         "Choose ol when sequence or ranking matters; choose ul when order does not matter.",
         "Put each list item inside li.",
@@ -234,17 +238,18 @@
           "question": "Add a column header for a price column.",
           "hint": "Use th with scope=\"col\"."
         }
-      ]
+      ],
+      "deepExplanation": "Use <ul> for unordered collections, <ol> when sequence matters, and <dl> for term-description pairs. Nest lists inside an <li>. A table represents row/column data: <tr> is a row, <th> a header, and <td> data. caption names the table; thead, tbody, and tfoot group rows; scope=\"col/row\" associates headers. colspan and rowspan merge cells. Never use tables for page layout."
     },
     "html-forms": {
-      "title": "Forms and validation",
+      "title": "Module 5: Forms and validation",
       "intro": "Collect user input with labels, appropriate controls, and helpful built-in validation.",
-      "what": "A form groups controls and submits data. Labels give inputs an accessible name; name determines the submitted key. Input types enable suitable keyboards and validation.",
+      "what": "A form sends named controls to action. GET puts values in the URL and suits retrieval/search; POST sends them in the request body and suits changes. Neither replaces HTTPS or server validation. Input types include text, password, email, number, date, checkbox, radio, file, range, and color. Match label for to input id; name is the submitted key. textarea is multiline; select/option creates choices; button submits or performs an action. required, pattern, min/max add browser checks; disabled controls are omitted while readonly values can be submitted. fieldset/legend group related controls.",
       "realLife": "A form is like a paper application: each field needs a clear question and a place for the answer.",
       "language": "jsx",
       "code": "<form action=\"/subscribe\" method=\"post\">\n  <label for=\"email\">Email address</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required autocomplete=\"email\">\n  <button type=\"submit\">Subscribe</button>\n</form>",
       "output": "A labeled email field that must contain a valid email before submission.",
-      "happened": "for and id connect label and input. name is the submitted key. type=email and required provide native validation.",
+      "happened": "A form sends named controls to action. GET puts values in the URL and suits retrieval/search; POST sends them in the request body and suits changes. Neither replaces HTTPS or server validation. Input types include text, password, email, number, date, checkbox, radio, file, range, and color. Match label for to input id; name is the submitted key. textarea is multiline; select/option creates choices; button submits or performs an action. required, pattern, min/max add browser checks; disabled controls are omitted while readonly values can be submitted. fieldset/legend group related controls.",
       "lines": [
         "Choose input type based on the expected value: email, number, date, password, and more.",
         "Always provide a visible label; placeholder text is only a hint.",
@@ -281,17 +286,18 @@
           "question": "Choose controls for a single plan and multiple preferences.",
           "hint": "Radio for one plan; checkboxes for multiple preferences."
         }
-      ]
+      ],
+      "deepExplanation": "A form sends named controls to action. GET puts values in the URL and suits retrieval/search; POST sends them in the request body and suits changes. Neither replaces HTTPS or server validation. Input types include text, password, email, number, date, checkbox, radio, file, range, and color. Match label for to input id; name is the submitted key. textarea is multiline; select/option creates choices; button submits or performs an action. required, pattern, min/max add browser checks; disabled controls are omitted while readonly values can be submitted. fieldset/legend group related controls."
     },
     "html-accessibility": {
-      "title": "Accessible HTML basics",
+      "title": "Module 9: Accessibility for everyone",
       "intro": "Make controls, content, and navigation work with keyboards and assistive technology.",
-      "what": "Accessible HTML starts with native elements used for their intended purpose. Labels, headings, landmarks, keyboard-operable controls, and text alternatives give people different ways to understand and operate a page.",
+      "what": "Accessibility lets people with different vision, hearing, movement, and cognitive needs use the same content. Prefer native HTML before ARIA. ARIA roles and labels clarify custom interfaces when native markup is insufficient; incorrect ARIA can mislead. Keyboard users need logical tab order, visible focus, and operable controls. Use tabindex=\"0\" sparingly for custom focus targets; avoid positive values. Screen readers rely on structure, names, roles, states, and alternatives. Ensure sufficient colour contrast and never convey meaning through colour alone.",
       "realLife": "A building should have readable signs and routes that work for people walking, rolling, or following audio directions.",
       "language": "jsx",
       "code": "<a href=\"#main-content\">Skip to main content</a>\n<header><nav aria-label=\"Primary\">...</nav></header>\n<main id=\"main-content\">\n  <h1>Account settings</h1>\n  <button type=\"button\">Save changes</button>\n</main>",
       "output": "Keyboard users can skip repeated navigation, identify page regions, and activate a real button.",
-      "happened": "A skip link targets main. Landmarks and heading identify structure. Native button supports keyboard activation by default.",
+      "happened": "Accessibility lets people with different vision, hearing, movement, and cognitive needs use the same content. Prefer native HTML before ARIA. ARIA roles and labels clarify custom interfaces when native markup is insufficient; incorrect ARIA can mislead. Keyboard users need logical tab order, visible focus, and operable controls. Use tabindex=\"0\" sparingly for custom focus targets; avoid positive values. Screen readers rely on structure, names, roles, states, and alternatives. Ensure sufficient colour contrast and never convey meaning through colour alone.",
       "lines": [
         "Use buttons for actions and anchors for navigation.",
         "Preserve a logical heading order and label every form control.",
@@ -328,17 +334,18 @@
           "question": "Add a skip link to the main content.",
           "hint": "Point an anchor to the id on main."
         }
-      ]
+      ],
+      "deepExplanation": "Accessibility lets people with different vision, hearing, movement, and cognitive needs use the same content. Prefer native HTML before ARIA. ARIA roles and labels clarify custom interfaces when native markup is insufficient; incorrect ARIA can mislead. Keyboard users need logical tab order, visible focus, and operable controls. Use tabindex=\"0\" sparingly for custom focus targets; avoid positive values. Screen readers rely on structure, names, roles, states, and alternatives. Ensure sufficient colour contrast and never convey meaning through colour alone."
     },
     "html-head-metadata": {
-      "title": "Page titles and metadata",
+      "title": "Module 7: Page structure and metadata",
       "intro": "Set document language, title, viewport, description, and resource hints thoughtfully.",
-      "what": "The head contains document-wide information used by browsers, search tools, and link previews. The title appears in the browser tab; metadata describes the page but does not replace useful visible content.",
+      "what": "The head holds document metadata. Add UTF-8 charset, viewport for mobile sizing, a unique title, description, and favicon. Link CSS with rel=\"stylesheet\" and JavaScript with defer or type=\"module\" when suitable. Open Graph properties og:title, og:description, and og:image supply social previews; they do not replace visible page content.",
       "realLife": "A package label identifies what is inside before someone opens the box.",
       "language": "jsx",
       "code": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>CSS Grid basics | DevNotes</title>\n  <meta name=\"description\" content=\"Learn when and how to use CSS Grid.\">\n</head>",
       "output": "A tab title and a concise summary, with correct text encoding and mobile viewport.",
-      "happened": "charset helps decode text; viewport controls mobile layout; title and description identify the page.",
+      "happened": "The head holds document metadata. Add UTF-8 charset, viewport for mobile sizing, a unique title, description, and favicon. Link CSS with rel=\"stylesheet\" and JavaScript with defer or type=\"module\" when suitable. Open Graph properties og:title, og:description, and og:image supply social previews; they do not replace visible page content.",
       "lines": [
         "Keep one specific title for each page.",
         "Write a useful description that summarizes the page accurately.",
@@ -375,17 +382,18 @@
           "question": "Add a short search summary.",
           "hint": "Use the description meta tag."
         }
-      ]
+      ],
+      "deepExplanation": "The head holds document metadata. Add UTF-8 charset, viewport for mobile sizing, a unique title, description, and favicon. Link CSS with rel=\"stylesheet\" and JavaScript with defer or type=\"module\" when suitable. Open Graph properties og:title, og:description, and og:image supply social previews; they do not replace visible page content."
     },
     "html-navigation": {
-      "title": "Navigation and page landmarks",
+      "title": "Module 3: Links, navigation, and paths",
       "intro": "Build a clear navigation system and let keyboard users move quickly through the page.",
-      "what": "nav identifies a major group of navigation links; main identifies the central content. A skip link and meaningful link names reduce repeated effort for keyboard and screen-reader users.",
+      "what": "An anchor <a> links when it has href. Use absolute URLs for external sites, relative paths for project files, mailto: for email, tel: for calls, and #id for same-page navigation. target=\"_blank\" opens a new tab; add rel=\"noopener\" to prevent the new page controlling the opener. A relative path depends on the current file or site root; an absolute web URL includes its scheme and host.",
       "realLife": "A map should show the main routes and label destinations clearly, not make people guess which door a sign means.",
       "language": "jsx",
       "code": "<a class=\"skip-link\" href=\"#main\">Skip to content</a>\n<nav aria-label=\"Course navigation\">\n  <a href=\"/html\">HTML</a>\n  <a href=\"/css\">CSS</a>\n</nav>\n<main id=\"main\">\n  <h1>HTML lessons</h1>\n</main>",
       "output": "A named course navigation and a keyboard shortcut that skips to the main region.",
-      "happened": "The skip link is first in focus order. nav has a distinguishing accessible label; main receives the target id.",
+      "happened": "An anchor <a> links when it has href. Use absolute URLs for external sites, relative paths for project files, mailto: for email, tel: for calls, and #id for same-page navigation. target=\"_blank\" opens a new tab; add rel=\"noopener\" to prevent the new page controlling the opener. A relative path depends on the current file or site root; an absolute web URL includes its scheme and host.",
       "lines": [
         "Use nav for a major navigation region, not every group of links.",
         "Label multiple nav landmarks so users can tell them apart.",
@@ -422,17 +430,18 @@
           "question": "Distinguish breadcrumbs from primary navigation.",
           "hint": "Give each nav a descriptive label."
         }
-      ]
+      ],
+      "deepExplanation": "An anchor <a> links when it has href. Use absolute URLs for external sites, relative paths for project files, mailto: for email, tel: for calls, and #id for same-page navigation. target=\"_blank\" opens a new tab; add rel=\"noopener\" to prevent the new page controlling the opener. A relative path depends on the current file or site root; an absolute web URL includes its scheme and host."
     },
     "html-data-attributes": {
-      "title": "Data attributes and embedded content",
+      "title": "Module 8: Modern HTML features",
       "intro": "Attach small custom data values and embed other pages responsibly.",
-      "what": "data-* attributes store custom strings on an element for scripts or CSS selectors. iframe embeds another browsing context and should have a title, a clear purpose, and the smallest required permissions.",
+      "what": "Modern HTML includes canvas for script-drawn pixels and SVG for scalable vector graphics. picture/source or srcset/sizes lets the browser choose responsive images. data-* stores public string values for scripts, never secrets. template holds inert markup for cloning. dialog provides native dialogs; progress measures task completion; meter shows a bounded measurement; datalist suggests input options. loading=\"lazy\" defers offscreen resources. localStorage persists across sessions and sessionStorage is tab-session scoped; both store strings and should not hold credentials.",
       "realLife": "A shipping label may include a tracking code; data attributes attach a small machine-readable label to an element.",
       "language": "jsx",
       "code": "<button data-topic-id=\"css-grid\">Save this topic</button>\n<iframe\n  src=\"https://example.org/map\"\n  title=\"Map showing the campus entrance\"\n  loading=\"lazy\"\n  sandbox=\"allow-scripts\">\n</iframe>",
       "output": "A button carries a custom topic id; an embedded map has an accessible title and limited capabilities.",
-      "happened": "dataset exposes data-topic-id as topicId in JavaScript. iframe creates a separate document and sandbox limits its capabilities.",
+      "happened": "Modern HTML includes canvas for script-drawn pixels and SVG for scalable vector graphics. picture/source or srcset/sizes lets the browser choose responsive images. data-* stores public string values for scripts, never secrets. template holds inert markup for cloning. dialog provides native dialogs; progress measures task completion; meter shows a bounded measurement; datalist suggests input options. loading=\"lazy\" defers offscreen resources. localStorage persists across sessions and sessionStorage is tab-session scoped; both store strings and should not hold credentials.",
       "lines": [
         "Attribute names start with data- and values are strings.",
         "Read data-topic-id in JavaScript as element.dataset.topicId.",
@@ -469,10 +478,11 @@
           "question": "Add an accessible name to an embedded video.",
           "hint": "Use the iframe title attribute."
         }
-      ]
+      ],
+      "deepExplanation": "Modern HTML includes canvas for script-drawn pixels and SVG for scalable vector graphics. picture/source or srcset/sizes lets the browser choose responsive images. data-* stores public string values for scripts, never secrets. template holds inert markup for cloning. dialog provides native dialogs; progress measures task completion; meter shows a bounded measurement; datalist suggests input options. loading=\"lazy\" defers offscreen resources. localStorage persists across sessions and sessionStorage is tab-session scoped; both store strings and should not hold credentials."
     },
     "html-custom-elements": {
-      "title": "HTML custom elements",
+      "title": "Module 8: Templates, dialogs, and browser features",
       "intro": "Understand web components and when a reusable custom HTML element is useful.",
       "what": "Custom elements let a project define its own HTML tag through the Custom Elements API. Names must contain a hyphen, and a registered class can react when instances connect to the document.",
       "realLife": "A custom element is a reusable appliance with a clear interface, built from smaller standard parts.",
@@ -521,7 +531,7 @@
     "css-selectors": {
       "title": "CSS selectors",
       "intro": "Target elements by tag, class, relationship, or state without styling unrelated content.",
-      "what": "A selector chooses which elements receive a CSS rule. Type, class, id, attribute, combinator, and pseudo-class selectors each express a different kind of match.",
+      "what": "A selector is the pattern at the start of a CSS rule that decides which HTML elements receive the declarations inside that rule. Selectors can match an element tag, a class, an ID, an attribute and its value, a relationship between elements, or an interaction state. The selector does not add styling by itself; it chooses the targets for the declarations.",
       "realLife": "A selector is like a filing rule: “all overdue invoices” describes which records receive the next action.",
       "language": "javascript",
       "code": ".lesson-card { padding: 1rem; }\n.lesson-card h2 { margin-block: 0 0.5rem; }\nbutton[disabled] { cursor: not-allowed; }\nnav a:hover { color: seagreen; }",
@@ -535,6 +545,14 @@
       ],
       "examples": [
         {
+          "title": "Use tag, class, ID, and attribute selectors together",
+          "body": "Each selector has a different target. In the HTML, class can be reused, while an ID names one unique element.",
+          "code": "p { color: teal; }\n.notice { border-left: 3px solid teal; }\n#main-title { font-size: 2rem; }\ninput[type=\"email\"] { border-color: teal; }",
+          "language": "css",
+          "output": "The paragraph text becomes teal. The notice element gets a teal left border. The main-title heading becomes 2rem. Only email-type inputs get a teal border.",
+          "happened": "p matches by tag name. .notice matches the class token, whether it appears alone or among several classes. #main-title matches the unique id. input[type=\"email\"] requires both an input tag and the exact type attribute value."
+        },
+        {
           "title": "Style a focused control",
           "body": "Keep keyboard focus easy to see.",
           "code": "input:focus-visible {\n  outline: 3px solid #42d99a;\n  outline-offset: 2px;\n}",
@@ -547,6 +565,14 @@
           "code": ".menu > li {\n  display: inline-flex;\n}",
           "output": "Only list items directly inside .menu become inline flex items.",
           "happened": "The > combinator is narrower than a space descendant selector."
+        },
+        {
+          "title": "Combine class and attribute conditions",
+          "body": "Two selectors can be combined to narrow a match to an element that satisfies both conditions.",
+          "code": "button.primary[disabled] {\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
+          "language": "css",
+          "output": "Only disabled button elements that also have the primary class become dimmed and show a not-allowed cursor.",
+          "happened": "button requires the tag, .primary requires the class, and [disabled] requires the attribute. There is no space between them, so all three conditions apply to the same element."
         }
       ],
       "useWhen": "Prefer a clear class for reusable component styling. Use state pseudo-classes for interaction and accessibility states. Use a descendant selector when the relationship is stable; avoid selectors so broad that unrelated components inherit styling.",
@@ -563,7 +589,48 @@
           "question": "Style a checked checkbox.",
           "hint": "Use the :checked pseudo-class."
         }
-      ]
+      ],
+      "referenceTable": {
+        "title": "Select elements: tag, class, ID, and attribute",
+        "headers": [
+          "Selector type",
+          "CSS syntax",
+          "HTML example",
+          "What gets selected"
+        ],
+        "rows": [
+          [
+            "Element/tag",
+            "p",
+            "<p>Intro</p>",
+            "Every p element on the page"
+          ],
+          [
+            "Class",
+            ".notice",
+            "<aside class=\"notice\">...</aside>",
+            "Every element whose class list contains notice"
+          ],
+          [
+            "ID",
+            "#main-title",
+            "<h1 id=\"main-title\">Welcome</h1>",
+            "The element with that ID; IDs should be unique per page"
+          ],
+          [
+            "Attribute",
+            "input[type=\"email\"]",
+            "<input type=\"email\">",
+            "Inputs whose type attribute equals email"
+          ],
+          [
+            "Attribute exists",
+            "[disabled]",
+            "<button disabled>Save</button>",
+            "Elements that have a disabled attribute, whatever its value"
+          ]
+        ]
+      }
     },
     "css-cascade-specificity": {
       "title": "Cascade and specificity",
@@ -1084,6 +1151,251 @@
           "hint": "Use border-inline-start."
         }
       ]
+    },
+    "html-seo-performance": {
+      "title": "Module 10: SEO, performance, and best practices",
+      "intro": "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text. Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code. Validate markup with the W3C Validator, then manually test accessibility and behavior.",
+      "what": "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text. Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code. Validate markup with the W3C Validator, then manually test accessibility and behavior.",
+      "realLife": "Each part of a real page has a purpose; semantic markup makes the structure understandable before styling.",
+      "language": "jsx",
+      "code": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Beginner HTML guide</title><meta name=\"description\" content=\"Learn HTML with examples.\"></head><body><main><h1>Beginner HTML guide</h1><img src=\"guide.webp\" alt=\"HTML lesson on a laptop\" width=\"640\" height=\"360\" loading=\"lazy\"></main></body></html>",
+      "output": "A page with language, title, description, a logical heading, and reserved image space.",
+      "happened": "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text. Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code. Validate markup with the W3C Validator, then manually test accessibility and behavior.",
+      "lines": [
+        "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text",
+        "Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code",
+        "Validate markup with the W3C Validator, then manually test accessibility and behavior."
+      ],
+      "examples": [
+        {
+          "title": "Extend the page",
+          "body": "Add one related feature while preserving the document structure.",
+          "code": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Beginner HTML guide</title><meta name=\"description\" content=\"Learn HTML with examples.\"></head><body><main><h1>Beginner HTML guide</h1><img src=\"guide.webp\" alt=\"HTML lesson on a laptop\" width=\"640\" height=\"360\" loading=\"lazy\"></main></body></html>",
+          "output": "A page with language, title, description, a logical heading, and reserved image space.",
+          "happened": "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text. Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code. Validate markup with the W3C Validator, then manually test accessibility and behavior."
+        },
+        {
+          "title": "Add one focused feature",
+          "body": "This small addition reinforces the main project concepts.",
+          "code": "<section aria-labelledby=\"next-step\"><h2 id=\"next-step\">Next step</h2><p>Continue learning with a clear, accessible page.</p></section>",
+          "output": "A named section appears with a heading and supporting text.",
+          "happened": "The section is grouped by its heading, making the relationship clear in both visual and document structure."
+        }
+      ],
+      "useWhen": "Use this project as a blueprint, adapt the content, then inspect the page at narrow and wide sizes and navigate it with a keyboard.",
+      "mistakes": [
+        "Using placeholder text as the only label.",
+        "Choosing markup based only on its default appearance."
+      ],
+      "deepExplanation": "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text. Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code. Validate markup with the W3C Validator, then manually test accessibility and behavior."
+    },
+    "html-project-profile": {
+      "title": "Project 1: Personal profile page",
+      "intro": "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links.",
+      "what": "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links.",
+      "realLife": "Each part of a real page has a purpose; semantic markup makes the structure understandable before styling.",
+      "language": "jsx",
+      "code": "<main><article><h1>Ujjwal Ruhal</h1><img src=\"profile.jpg\" alt=\"Ujjwal smiling outdoors\" width=\"240\" height=\"240\"><p>I am learning web development.</p><h2>Skills</h2><ul><li>HTML</li><li>CSS</li></ul><h2>Contact</h2><a href=\"mailto:hello@example.com\">Email me</a></article></main>",
+      "output": "A profile with clear structure, accessible image text, list, and email link.",
+      "happened": "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links.",
+      "lines": [
+        "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links."
+      ],
+      "examples": [
+        {
+          "title": "Extend the page",
+          "body": "Add one related feature while preserving the document structure.",
+          "code": "<main><article><h1>Ujjwal Ruhal</h1><img src=\"profile.jpg\" alt=\"Ujjwal smiling outdoors\" width=\"240\" height=\"240\"><p>I am learning web development.</p><h2>Skills</h2><ul><li>HTML</li><li>CSS</li></ul><h2>Contact</h2><a href=\"mailto:hello@example.com\">Email me</a></article></main>",
+          "output": "A profile with clear structure, accessible image text, list, and email link.",
+          "happened": "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links."
+        },
+        {
+          "title": "Add one focused feature",
+          "body": "This small addition reinforces the main project concepts.",
+          "code": "<section aria-labelledby=\"next-step\"><h2 id=\"next-step\">Next step</h2><p>Continue learning with a clear, accessible page.</p></section>",
+          "output": "A named section appears with a heading and supporting text.",
+          "happened": "The section is grouped by its heading, making the relationship clear in both visual and document structure."
+        }
+      ],
+      "useWhen": "Use this project as a blueprint, adapt the content, then inspect the page at narrow and wide sizes and navigate it with a keyboard.",
+      "mistakes": [
+        "Using placeholder text as the only label.",
+        "Choosing markup based only on its default appearance."
+      ],
+      "deepExplanation": "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links.",
+      "projectSteps": [
+        "Create index.html with a doctype, language, title, and body.",
+        "Add one h1, a short introduction, a profile image with useful alt text, and h2 sections.",
+        "Use a ul for skills and mailto:/tel: links only for contact details you intend to publish.",
+        "Check the image path, link destinations, heading outline, and narrow-screen wrapping."
+      ]
+    },
+    "html-project-resume": {
+      "title": "Project 2: Resume page",
+      "intro": "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons. Avoid layout tables.",
+      "what": "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons. Avoid layout tables.",
+      "realLife": "Each part of a real page has a purpose; semantic markup makes the structure understandable before styling.",
+      "language": "jsx",
+      "code": "<main><article><h1>Ujjwal Ruhal — Resume</h1><p><a href=\"mailto:hello@example.com\">hello@example.com</a></p><section><h2>Experience</h2><h3>Web learner</h3><p><time datetime=\"2026\">2026</time>–present</p><ul><li>Built semantic pages</li><li>Practiced forms</li></ul></section><section><h2>Education</h2><p>Self-directed study</p></section></article></main>",
+      "output": "A resume with heading hierarchy, machine-readable date, and responsibility list.",
+      "happened": "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons. Avoid layout tables.",
+      "lines": [
+        "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons",
+        "Avoid layout tables."
+      ],
+      "examples": [
+        {
+          "title": "Extend the page",
+          "body": "Add one related feature while preserving the document structure.",
+          "code": "<main><article><h1>Ujjwal Ruhal — Resume</h1><p><a href=\"mailto:hello@example.com\">hello@example.com</a></p><section><h2>Experience</h2><h3>Web learner</h3><p><time datetime=\"2026\">2026</time>–present</p><ul><li>Built semantic pages</li><li>Practiced forms</li></ul></section><section><h2>Education</h2><p>Self-directed study</p></section></article></main>",
+          "output": "A resume with heading hierarchy, machine-readable date, and responsibility list.",
+          "happened": "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons. Avoid layout tables."
+        },
+        {
+          "title": "Add one focused feature",
+          "body": "This small addition reinforces the main project concepts.",
+          "code": "<section aria-labelledby=\"next-step\"><h2 id=\"next-step\">Next step</h2><p>Continue learning with a clear, accessible page.</p></section>",
+          "output": "A named section appears with a heading and supporting text.",
+          "happened": "The section is grouped by its heading, making the relationship clear in both visual and document structure."
+        }
+      ],
+      "useWhen": "Use this project as a blueprint, adapt the content, then inspect the page at narrow and wide sizes and navigate it with a keyboard.",
+      "mistakes": [
+        "Using placeholder text as the only label.",
+        "Choosing markup based only on its default appearance."
+      ],
+      "deepExplanation": "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons. Avoid layout tables.",
+      "projectSteps": [
+        "Create sections for summary, experience, education, and skills.",
+        "Use h2 for sections, h3 for roles, time datetime for dates, and lists for responsibilities.",
+        "Use a table only for real row-and-column comparisons, never for page layout.",
+        "Check the heading outline and reading order without CSS."
+      ]
+    },
+    "html-project-form": {
+      "title": "Project 3: Contact and registration form",
+      "intro": "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints. Server validation is still required.",
+      "what": "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints. Server validation is still required.",
+      "realLife": "Each part of a real page has a purpose; semantic markup makes the structure understandable before styling.",
+      "language": "jsx",
+      "code": "<form action=\"/register\" method=\"post\"><fieldset><legend>Registration</legend><label for=\"name\">Full name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required><label for=\"message\">What do you want to learn?</label><textarea id=\"message\" name=\"message\"></textarea><button type=\"submit\">Register</button></fieldset></form>",
+      "output": "A labeled form with email checking, name keys, a grouped fieldset, and submit button.",
+      "happened": "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints. Server validation is still required.",
+      "lines": [
+        "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints",
+        "Server validation is still required."
+      ],
+      "examples": [
+        {
+          "title": "Extend the page",
+          "body": "Add one related feature while preserving the document structure.",
+          "code": "<form action=\"/register\" method=\"post\"><fieldset><legend>Registration</legend><label for=\"name\">Full name</label><input id=\"name\" name=\"name\" autocomplete=\"name\" required><label for=\"email\">Email</label><input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required><label for=\"message\">What do you want to learn?</label><textarea id=\"message\" name=\"message\"></textarea><button type=\"submit\">Register</button></fieldset></form>",
+          "output": "A labeled form with email checking, name keys, a grouped fieldset, and submit button.",
+          "happened": "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints. Server validation is still required."
+        },
+        {
+          "title": "Add one focused feature",
+          "body": "This small addition reinforces the main project concepts.",
+          "code": "<section aria-labelledby=\"next-step\"><h2 id=\"next-step\">Next step</h2><p>Continue learning with a clear, accessible page.</p></section>",
+          "output": "A named section appears with a heading and supporting text.",
+          "happened": "The section is grouped by its heading, making the relationship clear in both visual and document structure."
+        }
+      ],
+      "useWhen": "Use this project as a blueprint, adapt the content, then inspect the page at narrow and wide sizes and navigate it with a keyboard.",
+      "mistakes": [
+        "Using placeholder text as the only label.",
+        "Choosing markup based only on its default appearance."
+      ],
+      "deepExplanation": "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints. Server validation is still required.",
+      "projectSteps": [
+        "Choose action and method based on the server operation; use HTTPS in production.",
+        "Give each control a unique id, submitted name, and visible associated label.",
+        "Select input types and constraints; group related options with fieldset and legend.",
+        "Try keyboard submission and invalid values; validate again on the server."
+      ]
+    },
+    "html-project-blog": {
+      "title": "Project 4: Multi-page blog layout",
+      "intro": "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link.",
+      "what": "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link.",
+      "realLife": "Each part of a real page has a purpose; semantic markup makes the structure understandable before styling.",
+      "language": "jsx",
+      "code": "<header><a href=\"index.html\">My blog</a><nav aria-label=\"Primary\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a></nav></header><a href=\"#main\">Skip to content</a><main id=\"main\"><article><h1>Learning HTML</h1><p>Published <time datetime=\"2026-12-07\">December 7</time></p><p>...</p><a href=\"post-two.html\">Read the next post</a></article></main><footer>© 2026 My blog</footer>",
+      "output": "A blog page with labeled navigation, keyboard skip link, article, and publication date.",
+      "happened": "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link.",
+      "lines": [
+        "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link."
+      ],
+      "examples": [
+        {
+          "title": "Extend the page",
+          "body": "Add one related feature while preserving the document structure.",
+          "code": "<header><a href=\"index.html\">My blog</a><nav aria-label=\"Primary\"><a href=\"index.html\">Home</a><a href=\"about.html\">About</a></nav></header><a href=\"#main\">Skip to content</a><main id=\"main\"><article><h1>Learning HTML</h1><p>Published <time datetime=\"2026-12-07\">December 7</time></p><p>...</p><a href=\"post-two.html\">Read the next post</a></article></main><footer>© 2026 My blog</footer>",
+          "output": "A blog page with labeled navigation, keyboard skip link, article, and publication date.",
+          "happened": "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link."
+        },
+        {
+          "title": "Add one focused feature",
+          "body": "This small addition reinforces the main project concepts.",
+          "code": "<section aria-labelledby=\"next-step\"><h2 id=\"next-step\">Next step</h2><p>Continue learning with a clear, accessible page.</p></section>",
+          "output": "A named section appears with a heading and supporting text.",
+          "happened": "The section is grouped by its heading, making the relationship clear in both visual and document structure."
+        }
+      ],
+      "useWhen": "Use this project as a blueprint, adapt the content, then inspect the page at narrow and wide sizes and navigate it with a keyboard.",
+      "mistakes": [
+        "Using placeholder text as the only label.",
+        "Choosing markup based only on its default appearance."
+      ],
+      "deepExplanation": "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link.",
+      "projectSteps": [
+        "Create home, about, and post files with unique page titles.",
+        "Keep navigation consistent and connect pages with correct relative paths.",
+        "Use article for each independent post and time datetime for publication dates.",
+        "Add a skip link and test every destination from every page."
+      ]
+    },
+    "html-project-landing": {
+      "title": "Project 5: Landing page (final project)",
+      "intro": "Combine metadata, navigation, hero, benefits, media, FAQ, and footer. Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing.",
+      "what": "Combine metadata, navigation, hero, benefits, media, FAQ, and footer. Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing.",
+      "realLife": "Each part of a real page has a purpose; semantic markup makes the structure understandable before styling.",
+      "language": "jsx",
+      "code": "<header><a href=\"index.html\">StudyPath</a><nav aria-label=\"Primary\"><a href=\"#benefits\">Benefits</a><a href=\"#faq\">FAQ</a></nav></header><main><section><h1>Learn web development step by step</h1><p>Clear lessons for your first project.</p><a href=\"signup.html\">Start learning</a></section><section id=\"benefits\"><h2>What you will learn</h2><ul><li>HTML structure</li><li>Accessible forms</li></ul></section><section id=\"faq\"><h2>FAQ</h2><details><summary>Do I need experience?</summary><p>No, start with basics.</p></details></section></main><footer>© 2026 StudyPath</footer>",
+      "output": "A landing page outline with call to action, benefits, disclosure FAQ, and footer.",
+      "happened": "Combine metadata, navigation, hero, benefits, media, FAQ, and footer. Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing.",
+      "lines": [
+        "Combine metadata, navigation, hero, benefits, media, FAQ, and footer",
+        "Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing."
+      ],
+      "examples": [
+        {
+          "title": "Extend the page",
+          "body": "Add one related feature while preserving the document structure.",
+          "code": "<header><a href=\"index.html\">StudyPath</a><nav aria-label=\"Primary\"><a href=\"#benefits\">Benefits</a><a href=\"#faq\">FAQ</a></nav></header><main><section><h1>Learn web development step by step</h1><p>Clear lessons for your first project.</p><a href=\"signup.html\">Start learning</a></section><section id=\"benefits\"><h2>What you will learn</h2><ul><li>HTML structure</li><li>Accessible forms</li></ul></section><section id=\"faq\"><h2>FAQ</h2><details><summary>Do I need experience?</summary><p>No, start with basics.</p></details></section></main><footer>© 2026 StudyPath</footer>",
+          "output": "A landing page outline with call to action, benefits, disclosure FAQ, and footer.",
+          "happened": "Combine metadata, navigation, hero, benefits, media, FAQ, and footer. Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing."
+        },
+        {
+          "title": "Add one focused feature",
+          "body": "This small addition reinforces the main project concepts.",
+          "code": "<section aria-labelledby=\"next-step\"><h2 id=\"next-step\">Next step</h2><p>Continue learning with a clear, accessible page.</p></section>",
+          "output": "A named section appears with a heading and supporting text.",
+          "happened": "The section is grouped by its heading, making the relationship clear in both visual and document structure."
+        }
+      ],
+      "useWhen": "Use this project as a blueprint, adapt the content, then inspect the page at narrow and wide sizes and navigate it with a keyboard.",
+      "mistakes": [
+        "Using placeholder text as the only label.",
+        "Choosing markup based only on its default appearance."
+      ],
+      "deepExplanation": "Combine metadata, navigation, hero, benefits, media, FAQ, and footer. Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing.",
+      "projectSteps": [
+        "Set title, description, viewport, and social preview metadata.",
+        "Build header/navigation and main with one hero h1 and a clear next action.",
+        "Add benefits, useful media, a details/summary FAQ, and footer.",
+        "Check keyboard use, contrast, mobile layout, image loading, and HTML validity."
+      ]
     }
   },
   "topicTerms": {
@@ -1601,58 +1913,201 @@
         "term": "Reflow",
         "meaning": "Content rearranging to fit a narrow viewport or zoom level without requiring two-dimensional scrolling."
       }
+    ],
+    "html-seo-performance": [
+      {
+        "term": "SEO",
+        "fullForm": "Search Engine Optimization",
+        "meaning": "Help people and crawlers understand useful page content."
+      },
+      {
+        "term": "W3C",
+        "fullForm": "World Wide Web Consortium",
+        "meaning": "Publishes web standards and provides a markup validation service."
+      },
+      {
+        "term": "URL",
+        "fullForm": "Uniform Resource Locator",
+        "meaning": "The address used to locate a resource."
+      },
+      {
+        "term": "LCP",
+        "fullForm": "Largest Contentful Paint",
+        "meaning": "A Core Web Vital measuring when the largest main-content item appears."
+      }
+    ],
+    "html-project-profile": [
+      {
+        "term": "HTML",
+        "fullForm": "HyperText Markup Language",
+        "meaning": "Describes the content structure."
+      },
+      {
+        "term": "alt",
+        "fullForm": "Alternative text",
+        "meaning": "A text alternative for an informative image."
+      },
+      {
+        "term": "URL",
+        "fullForm": "Uniform Resource Locator",
+        "meaning": "The address a link navigates to."
+      },
+      {
+        "term": "mailto:",
+        "fullForm": "Mail link scheme",
+        "meaning": "Opens a visitor’s configured email application."
+      }
+    ],
+    "html-project-resume": [
+      {
+        "term": "HTML",
+        "fullForm": "HyperText Markup Language",
+        "meaning": "Describes the content structure."
+      },
+      {
+        "term": "time",
+        "fullForm": "—",
+        "meaning": "Element for dates or times, optionally with machine-readable datetime."
+      },
+      {
+        "term": "th",
+        "fullForm": "Table header cell",
+        "meaning": "Labels a data table row or column."
+      },
+      {
+        "term": "scope",
+        "fullForm": "—",
+        "meaning": "Specifies whether a table header applies to a row or column."
+      }
+    ],
+    "html-project-form": [
+      {
+        "term": "GET",
+        "fullForm": "—",
+        "meaning": "HTTP method that places form data in the URL query."
+      },
+      {
+        "term": "POST",
+        "fullForm": "—",
+        "meaning": "HTTP method that sends form data in the request body."
+      },
+      {
+        "term": "id",
+        "fullForm": "Identifier",
+        "meaning": "Unique value used to connect a label and control."
+      },
+      {
+        "term": "name",
+        "fullForm": "—",
+        "meaning": "Submitted key associated with a control value."
+      }
+    ],
+    "html-project-blog": [
+      {
+        "term": "HTML",
+        "fullForm": "HyperText Markup Language",
+        "meaning": "Describes the content structure."
+      },
+      {
+        "term": "nav",
+        "fullForm": "Navigation landmark",
+        "meaning": "Groups important navigation links."
+      },
+      {
+        "term": "article",
+        "fullForm": "—",
+        "meaning": "A standalone piece of content."
+      },
+      {
+        "term": "datetime",
+        "fullForm": "—",
+        "meaning": "Machine-readable date or time value."
+      }
+    ],
+    "html-project-landing": [
+      {
+        "term": "HTML",
+        "fullForm": "HyperText Markup Language",
+        "meaning": "Describes the content structure."
+      },
+      {
+        "term": "CTA",
+        "fullForm": "Call to Action",
+        "meaning": "A prompt that asks a visitor to take a next step."
+      },
+      {
+        "term": "OG",
+        "fullForm": "Open Graph",
+        "meaning": "Metadata used by social sharing previews."
+      },
+      {
+        "term": "ARIA",
+        "fullForm": "Accessible Rich Internet Applications",
+        "meaning": "Adds accessibility semantics when native HTML is insufficient."
+      }
     ]
   },
   "codeWalkthroughs": {
     "html-document-structure": [
-      "The doctype selects standards parsing; the html root and lang=\"en\" identify the document and its language.",
-      "The head holds UTF-8 encoding, viewport settings, and the tab title; none of these become body paragraphs.",
-      "The body contains the h1 and paragraph that the browser displays as page content."
+      "doctype tells the browser to use modern HTML rules.",
+      "html lang=\"en\" identifies the page language for browsers and assistive technology.",
+      "head is for metadata; body is for visible page content.",
+      "The viewport meta tag makes the layout use the device width on mobile."
     ],
     "html-semantic-elements": [
-      "header identifies introductory site content; the nav groups links and its aria-label distinguishes this navigation.",
-      "main identifies the unique central region; article marks a self-contained lesson with its own heading.",
-      "footer contains closing information; CSS can change appearance without changing these meanings."
+      "Use header for introductory content of a page or section.",
+      "nav groups important navigation links.",
+      "main contains the page’s primary unique content; normally use one visible main.",
+      "article is self-contained content; section groups a related thematic part.",
+      "Use footer for closing information about its page or section."
     ],
     "html-text-and-links": [
-      "h1 names the page subject; h2 names a section within it, forming a document outline.",
-      "p groups prose into a paragraph rather than relying on line breaks.",
-      "The anchor’s href chooses the destination while its text tells users what they will find."
+      "Use one descriptive h1 for the page’s main subject.",
+      "Use h2 for sections within the page and h3 for subsections within an h2.",
+      "Use p for prose; use strong or em only when emphasis or stress is intended.",
+      "Use link text that still makes sense when read out of context."
     ],
     "html-images-and-media": [
-      "figure groups an image with its related caption; alt provides the image’s text replacement.",
-      "figcaption names or explains the figure without needing a separate unrelated paragraph.",
-      "video controls exposes playback; preload=\"metadata\" limits initial media loading and source identifies the media file."
+      "Write alt text for informative images; describe the information, not every pixel.",
+      "Use alt=\"\" for purely decorative images so screen readers can skip them.",
+      "Add width and height attributes to reduce layout shifts as images load.",
+      "Provide controls for media and consider captions/transcripts for speech."
     ],
     "html-lists-and-tables": [
-      "ol announces an ordered sequence and each li is one task in that sequence.",
-      "table groups comparable data; caption names what is being compared.",
-      "thead and th mark headers, while scope=\"col\" associates the column label with its values."
+      "Choose ol when sequence or ranking matters; choose ul when order does not matter.",
+      "Put each list item inside li.",
+      "Use a table only when the information naturally compares rows and columns.",
+      "Provide caption and th headers; use scope to clarify simple table relationships."
     ],
     "html-forms": [
-      "action names the endpoint and method=\"post\" sends submitted data in a request body.",
-      "for=\"email\" connects the visible label to input id=\"email\"; name=\"email\" becomes the submitted key.",
-      "type, required, and autocomplete communicate expected data, validation, and browser autofill behavior."
+      "Choose input type based on the expected value: email, number, date, password, and more.",
+      "Always provide a visible label; placeholder text is only a hint.",
+      "Use name to include a control in submitted form data.",
+      "Use required and constraints for basic validation, then validate again on the server."
     ],
     "html-accessibility": [
-      "The skip link is reachable early and targets the main region by id.",
-      "header and nav expose navigable page regions; the navigation name distinguishes it from other nav landmarks.",
-      "main provides a landmark; h1 names its page and a native button remains keyboard-operable."
+      "Use buttons for actions and anchors for navigation.",
+      "Preserve a logical heading order and label every form control.",
+      "Keep keyboard focus visible and make all functionality available without a mouse.",
+      "Use ARIA only to add missing information; semantic HTML is the first choice."
     ],
     "html-head-metadata": [
-      "charset declares how bytes become text; viewport sets the mobile layout width and initial scale.",
-      "title identifies this page in tabs, history, and assistive technology.",
-      "description offers a concise summary to external tools; it does not replace visible page content."
+      "Keep one specific title for each page.",
+      "Write a useful description that summarizes the page accurately.",
+      "Include UTF-8 charset early in the head.",
+      "Do not stuff metadata with repeated keywords."
     ],
     "html-navigation": [
-      "The skip link targets the main id and lets keyboard users bypass repeated content.",
-      "nav groups destination links and aria-label names this navigation region.",
-      "main is the target and holds the page’s primary heading and content."
+      "Use nav for a major navigation region, not every group of links.",
+      "Label multiple nav landmarks so users can tell them apart.",
+      "Place a skip link early in the page and target the main region.",
+      "Use descriptive link text rather than repeating generic “More”."
     ],
     "html-data-attributes": [
-      "data-topic-id stores the small string identifier on the button; JavaScript can read it as dataset.topicId.",
-      "iframe embeds a separate document and title gives it an accessible name.",
-      "loading=\"lazy\" can defer offscreen work; sandbox restricts frame powers to explicitly allowed capabilities."
+      "Attribute names start with data- and values are strings.",
+      "Read data-topic-id in JavaScript as element.dataset.topicId.",
+      "Give each iframe a concise title that explains the embedded content.",
+      "Use sandbox and allow only the capabilities the embed actually needs."
     ],
     "html-custom-elements": [
       "The class extends HTMLElement, which is the browser base class for custom elements.",
@@ -1718,19 +2173,42 @@
       "focus-visible draws a clear keyboard focus indicator without removing the browser’s navigation feedback.",
       "outline-offset separates the indicator from the control border.",
       "forced-colors allows a visible boundary to use the visitor’s high-contrast system color."
+    ],
+    "html-seo-performance": [
+      "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text",
+      "Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code",
+      "Validate markup with the W3C Validator, then manually test accessibility and behavior."
+    ],
+    "html-project-profile": [
+      "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links."
+    ],
+    "html-project-resume": [
+      "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons",
+      "Avoid layout tables."
+    ],
+    "html-project-form": [
+      "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints",
+      "Server validation is still required."
+    ],
+    "html-project-blog": [
+      "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link."
+    ],
+    "html-project-landing": [
+      "Combine metadata, navigation, hero, benefits, media, FAQ, and footer",
+      "Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing."
     ]
   },
   "deepExplanations": {
-    "html-document-structure": "The browser parses the document and builds a nested DOM tree. The doctype avoids legacy quirks mode; root lang, character encoding, title, and viewport metadata affect how browser features interpret the page. Keep metadata in head and visible content in body so browser tools can reliably find the right information.",
-    "html-semantic-elements": "Semantic elements contribute roles and landmarks to the accessibility tree in addition to creating DOM nodes. Screen-reader users can jump between main, navigation, and headings rather than hearing an undifferentiated list of containers. Choose article for content that can stand alone, section for a titled theme, and div when no semantic role fits.",
-    "html-text-and-links": "Headings create a navigable hierarchy, so their order should represent the outline rather than visual size. An anchor with a meaningful href gives browser history, open-in-new-tab, copy-link, and keyboard behavior. Use a button when the purpose is an action, not movement to another location.",
-    "html-images-and-media": "Alt text replaces an image when it cannot be seen, so describe the information it contributes in context. Empty alt is correct for decoration; missing alt may cause assistive technology to announce a filename. Width and height reserve image space before loading and reduce layout shift; native media controls expose playback to keyboards and assistive technology.",
-    "html-lists-and-tables": "List markup tells assistive technology how many items there are and whether order matters. A data table establishes row and column relationships; header cells and scope help users understand a value while navigating cell by cell. Tables represent data, while Grid and Flexbox arrange visual layout.",
-    "html-forms": "A successful form control contributes a name/value pair when submitted; controls without name are generally omitted. Labels provide accessible names, and input types provide built-in validation and mobile keyboard hints. Client-side constraints improve feedback but can be bypassed, so the server must validate submitted data too.",
-    "html-accessibility": "Semantic HTML gives keyboard and assistive technology predictable behavior before custom scripting is added. A button receives keyboard activation automatically, while a clickable generic element does not. Labels, focus indicators, headings, skip links, and status messages solve different access problems; test them by keyboard as well as visually.",
-    "html-head-metadata": "The head is consumed by browser features, search systems, and link previews rather than rendered as ordinary page text. A title distinguishes the current page in tabs and history; a description suggests a summary but does not command search engines. Viewport metadata asks mobile browsers to lay out at the device CSS width.",
-    "html-navigation": "Landmarks and skip links reduce repeated navigation work on every page. If there are multiple nav regions, distinct labels help users choose primary links, breadcrumbs, or local links. Convey the current location programmatically, for example with aria-current, rather than only by color.",
-    "html-data-attributes": "A data attribute is part of markup and its value is text; dataset converts dash-separated names to camelCase. It is suitable for small public identifiers, not secrets or a duplicate database. An iframe creates a separate document, so give it a descriptive title and only the sandbox permissions it needs.",
+    "html-document-structure": "A website is a set of resources served to a browser. The browser requests HTML, CSS, JavaScript, and media from a server, then parses them to display a page. HTML means HyperText Markup Language: it describes page structure and meaning. Create index.html in an editor such as VS Code. A document uses <!doctype html>, one <html> root, metadata in <head>, and visible content in <body>. Tags are markup tokens; an element is the full start/content/end structure; attributes configure an element. Comments use <!-- like this -->. Indentation makes nesting easier to read.",
+    "html-semantic-elements": "header introduces a page/section; nav groups important links; main identifies unique primary content; section groups a theme, usually with a heading; article is independently reusable; aside is complementary; footer closes a page/section. figure/figcaption pair media and caption; time datetime exposes machine-readable dates; details/summary make a disclosure. div and span have no semantic meaning. Block/inline describe default layout, not importance; CSS can change display without changing meaning.",
+    "html-text-and-links": "Headings h1–h6 form an outline, p is a paragraph, br marks a meaningful line break, and hr marks a thematic shift. strong means importance, em stress, u an annotation, and mark a relevant highlight. sup/sub mark superscript/subscript; blockquote marks an extended quotation; code marks code and pre preserves whitespace. HTML entities write reserved characters: &amp; displays &, &lt; displays <, and &copy; displays ©.",
+    "html-images-and-media": "<img> embeds an image and alt gives its text alternative; use alt=\"\" only for decoration. <audio> and <video> provide native playback controls and can include source files, captions, and fallback text. <iframe> embeds another page such as a video or map; give it a descriptive title. Use width/height to reserve layout space and loading=\"lazy\" for below-the-fold media. Responsive images use <picture>, srcset, and sizes.",
+    "html-lists-and-tables": "Use <ul> for unordered collections, <ol> when sequence matters, and <dl> for term-description pairs. Nest lists inside an <li>. A table represents row/column data: <tr> is a row, <th> a header, and <td> data. caption names the table; thead, tbody, and tfoot group rows; scope=\"col/row\" associates headers. colspan and rowspan merge cells. Never use tables for page layout.",
+    "html-forms": "A form sends named controls to action. GET puts values in the URL and suits retrieval/search; POST sends them in the request body and suits changes. Neither replaces HTTPS or server validation. Input types include text, password, email, number, date, checkbox, radio, file, range, and color. Match label for to input id; name is the submitted key. textarea is multiline; select/option creates choices; button submits or performs an action. required, pattern, min/max add browser checks; disabled controls are omitted while readonly values can be submitted. fieldset/legend group related controls.",
+    "html-accessibility": "Accessibility lets people with different vision, hearing, movement, and cognitive needs use the same content. Prefer native HTML before ARIA. ARIA roles and labels clarify custom interfaces when native markup is insufficient; incorrect ARIA can mislead. Keyboard users need logical tab order, visible focus, and operable controls. Use tabindex=\"0\" sparingly for custom focus targets; avoid positive values. Screen readers rely on structure, names, roles, states, and alternatives. Ensure sufficient colour contrast and never convey meaning through colour alone.",
+    "html-head-metadata": "The head holds document metadata. Add UTF-8 charset, viewport for mobile sizing, a unique title, description, and favicon. Link CSS with rel=\"stylesheet\" and JavaScript with defer or type=\"module\" when suitable. Open Graph properties og:title, og:description, and og:image supply social previews; they do not replace visible page content.",
+    "html-navigation": "An anchor <a> links when it has href. Use absolute URLs for external sites, relative paths for project files, mailto: for email, tel: for calls, and #id for same-page navigation. target=\"_blank\" opens a new tab; add rel=\"noopener\" to prevent the new page controlling the opener. A relative path depends on the current file or site root; an absolute web URL includes its scheme and host.",
+    "html-data-attributes": "Modern HTML includes canvas for script-drawn pixels and SVG for scalable vector graphics. picture/source or srcset/sizes lets the browser choose responsive images. data-* stores public string values for scripts, never secrets. template holds inert markup for cloning. dialog provides native dialogs; progress measures task completion; meter shows a bounded measurement; datalist suggests input options. loading=\"lazy\" defers offscreen resources. localStorage persists across sessions and sessionStorage is tab-session scoped; both store strings and should not hold credentials.",
     "html-custom-elements": "The custom-element registry maps a hyphenated tag to a class. connectedCallback and attribute callbacks let an element respond to insertion and configuration changes; disconnection is a place to clean up listeners. A custom element does not automatically have the semantics of a button or input.",
     "css-selectors": "The browser matches selectors against elements, then sends matching declarations through the cascade. Selectors should describe stable component or state relationships rather than fragile paths through many ancestors. focus-visible is useful because it preserves clear keyboard feedback.",
     "css-cascade-specificity": "The cascade considers origin, importance, layer, specificity, and source order—in that order. A low-specificity rule in a higher-priority layer can beat a complex selector in a lower layer. When overrides become hard to manage, simplify ownership and layers instead of adding ancestors or !important.",
@@ -1743,7 +2221,13 @@
     "css-pseudo-states": "Pseudo-classes match state or structural position; pseudo-elements target a generated or specific rendered part. A focus indicator is essential feedback, not decoration to remove. Generated content is not reliable for essential words because it may not be announced consistently and can disappear when styles are disabled.",
     "css-transitions-animations": "A transition interpolates between computed values after a state change; an animation follows explicit keyframes and may repeat. Prefer opacity and transform for small effects because they often avoid recalculating layout. Keep motion brief, purposeful, and reduced when the visitor requests it.",
     "css-custom-properties": "Custom properties participate in the cascade and inherit, so a theme can override a token on an ancestor and update descendants. var() substitutes a value at computed-value time and can provide a fallback. Unlike preprocessor variables, CSS custom properties remain available for runtime themes and JavaScript.",
-    "css-accessibility": "Accessible styling is part of functionality: focus shows where keyboard input goes, contrast helps distinguish content, and zoom must not clip information. Logical properties such as inline-start follow writing direction, including RTL. Preference media queries should adapt optional effects without hiding content."
+    "css-accessibility": "Accessible styling is part of functionality: focus shows where keyboard input goes, contrast helps distinguish content, and zoom must not clip information. Logical properties such as inline-start follow writing direction, including RTL. Preference media queries should adapt optional effects without hiding content.",
+    "html-seo-performance": "Search Engine Optimization (SEO) begins with useful content and clear structure: a unique title, logical heading order, descriptive links, clean URLs, and accurate alt text. Improve speed with appropriately sized/compressed images, lazy-load offscreen images, and avoid unnecessary code. Validate markup with the W3C Validator, then manually test accessibility and behavior.",
+    "html-project-profile": "Create a personal profile using a title, one h1, introduction, informative image, skills list, and contact links.",
+    "html-project-resume": "Create a readable resume with semantic sections, dates, lists, links, and data tables only for true row/column comparisons. Avoid layout tables.",
+    "html-project-form": "Create an accessible registration form with explicit labels, suitable input types, name values, required fields, fieldset/legend, and browser constraints. Server validation is still required.",
+    "html-project-blog": "Create home, post, and about pages using consistent navigation, unique titles, semantic article markup, dates, relative paths, and a skip link.",
+    "html-project-landing": "Combine metadata, navigation, hero, benefits, media, FAQ, and footer. Check mobile wrapping, keyboard access, contrast, speed, and markup validity before sharing."
   },
   "practiceSolutions": {
     "html-document-structure": [
@@ -2138,9 +2622,9 @@
   "topicMetadata": {
     "html-accessibility": {
       "id": "html-accessibility",
-      "title": "Accessible HTML basics",
+      "title": "Module 9: Accessibility for everyone",
       "category": "html",
-      "order": 7,
+      "order": 11,
       "tags": [
         "HTML",
         "accessibility",
@@ -2149,9 +2633,9 @@
     },
     "html-custom-elements": {
       "id": "html-custom-elements",
-      "title": "HTML custom elements",
+      "title": "Module 8: Templates, dialogs, and browser features",
       "category": "html",
-      "order": 11,
+      "order": 10,
       "tags": [
         "HTML",
         "custom elements",
@@ -2160,9 +2644,9 @@
     },
     "html-data-attributes": {
       "id": "html-data-attributes",
-      "title": "Data attributes and embedded content",
+      "title": "Module 8: Modern HTML features",
       "category": "html",
-      "order": 10,
+      "order": 9,
       "tags": [
         "HTML",
         "data attributes",
@@ -2171,7 +2655,7 @@
     },
     "html-document-structure": {
       "id": "html-document-structure",
-      "title": "HTML document structure",
+      "title": "Module 1: Web and HTML introduction",
       "category": "html",
       "order": 1,
       "tags": [
@@ -2183,7 +2667,7 @@
     },
     "html-forms": {
       "id": "html-forms",
-      "title": "Forms and validation",
+      "title": "Module 5: Forms and validation",
       "category": "html",
       "order": 6,
       "tags": [
@@ -2195,7 +2679,7 @@
     },
     "html-head-metadata": {
       "id": "html-head-metadata",
-      "title": "Page titles and metadata",
+      "title": "Module 7: Page structure and metadata",
       "category": "html",
       "order": 8,
       "tags": [
@@ -2207,7 +2691,7 @@
     },
     "html-images-and-media": {
       "id": "html-images-and-media",
-      "title": "Images and media",
+      "title": "Module 3: Images, audio, video, and embeds",
       "category": "html",
       "order": 4,
       "tags": [
@@ -2219,7 +2703,7 @@
     },
     "html-lists-and-tables": {
       "id": "html-lists-and-tables",
-      "title": "Lists and data tables",
+      "title": "Module 4: Lists and data tables",
       "category": "html",
       "order": 5,
       "tags": [
@@ -2230,9 +2714,9 @@
     },
     "html-navigation": {
       "id": "html-navigation",
-      "title": "Navigation and page landmarks",
+      "title": "Module 3: Links, navigation, and paths",
       "category": "html",
-      "order": 9,
+      "order": 3,
       "tags": [
         "HTML",
         "navigation",
@@ -2241,9 +2725,9 @@
     },
     "html-semantic-elements": {
       "id": "html-semantic-elements",
-      "title": "Semantic HTML elements",
+      "title": "Module 6: Semantic HTML",
       "category": "html",
-      "order": 2,
+      "order": 7,
       "tags": [
         "HTML",
         "semantic",
@@ -2252,9 +2736,9 @@
     },
     "html-text-and-links": {
       "id": "html-text-and-links",
-      "title": "Headings, text, and links",
+      "title": "Module 2: Text, headings, and HTML entities",
       "category": "html",
-      "order": 3,
+      "order": 2,
       "tags": [
         "HTML",
         "headings",
@@ -2393,6 +2877,66 @@
         "typography",
         "color",
         "contrast"
+      ]
+    },
+    "html-seo-performance": {
+      "id": "html-seo-performance",
+      "title": "Module 10: SEO, performance, and best practices",
+      "category": "html",
+      "order": 12,
+      "tags": [
+        "HTML",
+        "project"
+      ]
+    },
+    "html-project-profile": {
+      "id": "html-project-profile",
+      "title": "Project 1: Personal profile page",
+      "category": "html",
+      "order": 13,
+      "tags": [
+        "HTML",
+        "project"
+      ]
+    },
+    "html-project-resume": {
+      "id": "html-project-resume",
+      "title": "Project 2: Resume page",
+      "category": "html",
+      "order": 14,
+      "tags": [
+        "HTML",
+        "project"
+      ]
+    },
+    "html-project-form": {
+      "id": "html-project-form",
+      "title": "Project 3: Contact and registration form",
+      "category": "html",
+      "order": 15,
+      "tags": [
+        "HTML",
+        "project"
+      ]
+    },
+    "html-project-blog": {
+      "id": "html-project-blog",
+      "title": "Project 4: Multi-page blog layout",
+      "category": "html",
+      "order": 16,
+      "tags": [
+        "HTML",
+        "project"
+      ]
+    },
+    "html-project-landing": {
+      "id": "html-project-landing",
+      "title": "Project 5: Landing page (final project)",
+      "category": "html",
+      "order": 17,
+      "tags": [
+        "HTML",
+        "project"
       ]
     }
   }

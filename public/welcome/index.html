@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevNotes | Web development seekho</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono&amp;display=swap">
+  <style>
+    /* Shared colours keep the landing page consistent with the lessons. */
+    :root { color-scheme:dark; --bg:#0b1117; --card:#111a22; --line:#1f2a33; --green:#4ade80; --text:#e6edf3; --muted:#9aa7b2 }
+    * { box-sizing:border-box }
+    html { scroll-padding-top:8rem }
+    body { margin:0; background:var(--bg); color:var(--text); font:1rem/1.6 Inter,sans-serif }
+    main, .bar, footer { width:min(1120px,92%); margin:auto }
+    a { color:var(--green); text-decoration:none }
+    a:hover { text-decoration:underline }
+    :focus-visible { outline:3px solid var(--green); outline-offset:3px }
+    header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:2 }
+    .bar, nav, .actions, footer { display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
+    .bar { padding:.8rem 0 }
+    .brand { font-size:1.2rem; font-weight:700; margin-right:auto }
+    .icon, .primary { background:var(--green); color:var(--bg) }
+    .icon { border-radius:8px; padding:.3rem; font-family:monospace }
+    input, .button { border:1px solid var(--line); border-radius:8px; padding:.55rem .85rem; font:inherit }
+    input { width:100%; background:var(--card); color:var(--text); padding-right:4rem }
+    .search { position:relative; width:13rem }
+    kbd { position:absolute; right:.5rem; top:.75rem; font-size:.75rem; color:var(--muted); pointer-events:none }
+    #results { position:absolute; top:100%; width:100%; background:var(--card); padding:.6rem; border:1px solid var(--line); border-radius:8px }
+    #results a { display:block; padding:.25rem }
+    .button { display:inline-block; font-weight:600; transition:transform .15s }
+    .button:hover { transform:translateY(-2px) }
+    .hero,.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+    .hero { align-items:center; gap:4%; padding:clamp(3rem,8vw,7rem) 0 }
+    h1 { font-size:clamp(2.5rem,5vw,4.6rem); line-height:1.04; letter-spacing:-.05em; margin:.7rem 0 }
+    h2 { font-size:1.8rem; margin:0 0 1rem }
+    h3,p { margin:.35rem 0 }
+    p,footer { color:var(--muted) }
+    .label,.number,.symbol { color:var(--green); font-weight:600 }
+    .actions { margin-top:1.5rem }
+    .card,.editor { background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 4px 14px #0002 }
+    .card { padding:1.25rem; transition:border-color .15s }
+    .card:hover { border-color:var(--green) }
+    .editor { overflow:hidden }
+    .file,.preview { padding:.8rem 1rem; border-bottom:1px solid var(--line) }
+    .file,code,.number { font-family:"JetBrains Mono",monospace }
+    pre { margin:0; padding:1rem; overflow:auto; color:var(--green); min-height:7rem }
+    .preview { border-top:1px solid var(--line); border-bottom:0 }
+    .preview small { color:var(--muted) }
+    main>section { margin-bottom:3rem }
+    footer { justify-content:space-between; border-top:1px solid var(--line); padding:1.4rem 0 }
+    @media(max-width:720px) {
+      .hero,.grid { grid-template-columns:1fr; gap:1rem }
+      .bar { gap:.55rem }
+      .bar nav { order:1; width:100%; justify-content:space-between }
+      .search { width:auto; flex:1; min-width:6rem }
+      kbd { display:none } input { padding-right:.5rem }
+    }
+    @media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+    /* Match the compact lesson toolbar at desktop and phone widths. */
+    .bar { width:100%; height:66px; padding:0 34px; gap:36px; flex-wrap:nowrap }
+    .bar .brand { margin:0; display:flex; align-items:center; gap:10px; color:#e6edf3; font-size:18px; letter-spacing:-.5px }
+    .bar .icon { background:#42d99b; color:#10171b; font-size:15px }
+    .accent { color:#42d99b }
+    .bar .search { width:min(380px,42vw); min-width:0; display:flex; align-items:center }
+    .search svg { position:absolute; left:10px; color:#768392; pointer-events:none }
+    .search input { height:36px; padding-left:34px; font-size:13px; background:#11161d; border-color:#252e39 }
+    .search kbd { top:7px; border:1px solid #293440; border-radius:4px; padding:0 4px }
+    .signin { color:#e6edf3; background:#151b22; font-size:13px; white-space:nowrap }
+    @media(max-width:720px) { .bar { height:58px; padding:0 15px; gap:12px } .bar .brand { font-size:16px; gap:7px } }
+    /* Give the introduction its own stage, then lead into the lesson cards. */
+    main { isolation:isolate }
+    .hero { position:relative; padding-block:clamp(4rem,9vw,8rem); gap:clamp(2rem,5vw,5rem) }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+      background:radial-gradient(ellipse at 75% 48%,rgb(74 222 128 / .10),transparent 58%) }
+    .hero .label { display:inline-flex; align-items:center; gap:.5rem; font-size:.82rem }
+    .hero .label::before { content:""; width:.48rem; height:.48rem; border-radius:50%; background:var(--green) }
+    .hero h1 { max-width:11ch; margin-block:1rem; text-wrap:balance }
+    .hero .actions a { padding:.7rem 1.1rem }
+    .editor { box-shadow:0 14px 40px rgb(0 0 0 / .24); border-top-color:#34483e }
+    .file { display:flex; align-items:center; gap:.8rem; font-size:.8rem; color:var(--muted) }
+    .file::before { content:""; width:2.5rem; height:.55rem;
+      background:radial-gradient(circle,#587065 3px,transparent 4px) left center / 13px 100% repeat-x }
+    .editor pre { background:#0c1419; padding:1.35rem; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.86rem }
+    .preview { padding:1.2rem 1.35rem; border-left:3px solid var(--green) }
+    .preview small,.number { font:600 .75rem/1.5 "JetBrains Mono",monospace; letter-spacing:.06em }
+    #sample h3 { font-size:1.35rem; margin-top:.55rem }
+    main > section + section { padding-top:2rem; border-top:1px solid var(--line) }
+    main .card { position:relative; padding:clamp(1.15rem,2.5vw,1.85rem);
+      background:linear-gradient(135deg,#142029,var(--card) 70%); transition:transform .2s,border-color .2s }
+    .symbol,.number { display:inline-grid; place-items:center; min-width:2.35rem; height:2.35rem;
+      margin-bottom:.55rem; background:#182c22; border:1px solid #294636; border-radius:9px }
+    #path small { display:block; color:var(--muted); margin-top:.85rem }
+    #about { padding:clamp(1.5rem,4vw,3rem); background:var(--card); border:1px solid var(--line);
+      border-left:3px solid var(--green); border-radius:10px }
+    #about p { max-width:70ch }
+    @media(min-width:900px) { .hero + section .grid { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+    @media(prefers-reduced-motion:no-preference) {
+      .hero > div { animation:arrive .55s ease-out both }
+      .hero .editor { animation-delay:.12s }
+      @keyframes arrive { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:translateY(0) } }
+    }
+    @media(hover:hover) and (prefers-reduced-motion:no-preference) { main .card:hover { transform:translateY(-3px) } }
+  </style>
+</head>
+<body id="home">
+<header><div class="bar">
+  <a class="brand" href="/learn"><span class="icon" aria-hidden="true">&lt;/&gt;</span><span>dev<span class="accent">notes</span></span></a>
+  <div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Search lessons" placeholder="Search lessons..."><kbd>Ctrl + K</kbd><div id="results" hidden></div></div>
+  <a class="button signin" href="/learn?signin=1">Sign in <span class="accent">→</span></a>
+</div></header>
+<main>
+  <section class="hero">
+    <div><span class="label">Free for beginners</span>
+      <h1>Apni pehli website banao.</h1>
+      <p>HTML se React tak, step by step seekho.</p>
+      <div class="actions"><a id="start" class="button primary" href="/learn/html-document-structure">Start learning →</a><a class="button" href="https://github.com/Ujjwal-Ruhal/UjjwalRuhal-DevNotes">View on GitHub</a></div>
+    </div>
+    <!-- The preview and the code use the same HTML fragment. -->
+    <div class="editor"><div class="file">index.html</div><pre><code id="code"></code></pre>
+      <div class="preview"><small>Live preview</small><div id="sample"><h3>Namaste, duniya!</h3>
+<p>Aap ka shuhagat hai aapki website main.</p></div></div>
+    </div>
+  </section>
+  <section><h2>How you will learn</h2><div class="grid">
+    <article class="card"><span class="symbol" aria-hidden="true">¶</span><h3>Read the lesson</h3><p>Ek baar mein ek concept samjho.</p></article>
+    <article class="card"><span class="symbol" aria-hidden="true">{ }</span><h3>Try the code</h3><p>Example apne editor mein badlo aur output dekho.</p></article>
+    <article class="card"><span class="symbol" aria-hidden="true">◇</span><h3>Build a project</h3><p>Jo seekha, usse apna profile page banao.</p></article>
+  </div></section>
+  <section id="path"><h2>Aapka learning path</h2><div class="grid">
+    <article class="card"><span class="number"></span><h3><a href="/learn/html-document-structure">HTML</a></h3><p>Headings, links aur forms se page ka dhaancha banao.</p><small>10 modules · 5 projects</small></article>
+    <article class="card"><span class="number"></span><h3><a href="/learn/css-selectors">CSS</a></h3><p>Page ko rang do aur mobile ke liye layout banao.</p><small>12 topic modules</small></article>
+    <article class="card"><span class="number"></span><h3><a href="/learn/js-values-types">JavaScript</a></h3><p>Click aur input par page ka behaviour badlo.</p><small>31 topic modules</small></article>
+    <article class="card"><span class="number"></span><h3><a href="/learn/react-jsx">React</a></h3><p>Components jodkar interactive interfaces banao.</p><small>37 topic modules</small></article>
+  </div></section>
+  <section id="about"><h2>About the creator</h2><p>Main Ujjwal Ruhal hoon. DevNotes mein aapka swagat hai! Maine ye lessons isliye banaye hain taaki aap apni raftaar se code padh sakein aur apne ideas ko web pages mein badal sakein.</p></section>
+</main>
+<footer><strong>devnotes</strong><nav aria-label="Footer"><a href="#home">Home</a><a href="#path">Lessons</a><a href="#about">About</a></nav></footer>
+<script>
+  // A visitor who follows a shared lesson can continue to that same lesson.
+  const next = new URLSearchParams(location.search).get('next');
+  if (next && /^\/(learn|dashboard|guide)([/?#]|$)/.test(next)) {
+    document.querySelector('#start').href = next;
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.origin === location.origin && !link.hash.startsWith('#home') && link.pathname !== location.pathname) {
+      try { localStorage.setItem('devnotes.welcome.completed', 'yes'); } catch {}
+      try { sessionStorage.setItem('devnotes.welcome.completed', 'yes'); } catch {}
+    }
+  });
+
+  // Number the cards in reading order and reuse their links for search.
+  const paths = [...document.querySelectorAll('#path h3 a')];
+  document.querySelectorAll('.number').forEach((number, index) => {
+    number.textContent = String(index + 1).padStart(2, '0');
+  });
+  const search = document.querySelector('#search');
+  const results = document.querySelector('#results');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    results.replaceChildren();
+    results.hidden = !query;
+    for (const path of paths) {
+      if (path.textContent.toLowerCase().includes(query)) results.append(path.cloneNode(true));
+    }
+    if (!results.children.length) results.textContent = 'Koi path nahi mila.';
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      search.focus();
+    }
+    if (event.key === 'Escape') results.hidden = true;
+    if (event.key === 'Enter' && document.activeElement === search && !results.hidden) results.querySelector('a')?.click();
+  });
+
+  // Type only the short snippet. Respect reduced-motion preferences.
+  const snippet = document.querySelector('#sample').innerHTML;
+  const code = document.querySelector('#code');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) code.textContent = snippet;
+  else {
+    let length = 0;
+    const timer = setInterval(() => {
+      code.textContent = snippet.slice(0, ++length);
+      if (length >= snippet.length) clearInterval(timer);
+    }, 22);
+  }
+</script>
+</body>
+</html>

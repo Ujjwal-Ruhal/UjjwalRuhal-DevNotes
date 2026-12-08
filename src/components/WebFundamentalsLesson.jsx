@@ -1,7 +1,7 @@
 // Shared lesson renderer for the HTML and CSS learning paths.
-import { useState } from "react";
 import fundamentalsContent from '../content/data/web-fundamentals.json';
-const { lessons, topicTerms, codeWalkthroughs, deepExplanations, practiceSolutions } = fundamentalsContent;
+import beginnerGuides from '../content/data/html-css-beginner.json';
+const { lessons, topicTerms, codeWalkthroughs, deepExplanations } = fundamentalsContent;
 import {
   TopicLayout,
   Section,
@@ -14,6 +14,7 @@ import {
 
 export default function WebFundamentalsLesson({ id }) {
   const lesson = lessons[id];
+  const beginnerGuide = beginnerGuides[id];
   if (!lesson) return null;
   return (
     <TopicLayout title={lesson.title} intro={lesson.intro}>
@@ -21,6 +22,18 @@ export default function WebFundamentalsLesson({ id }) {
         <p>{lesson.what}</p>
         <RealLifeExample>{lesson.realLife}</RealLifeExample>
       </Section>
+      {lesson.concepts?.length > 0 && <Section title="Topic breakdown">
+        <div className="more-examples">
+          {lesson.concepts.map((concept) => <article className="more-example" key={concept.title}>
+            <h3>{concept.title}</h3>
+            <p>{concept.explanation}</p>
+          </article>)}
+        </div>
+      </Section>}
+      {lesson.projectSteps?.length > 0 && <Section title="Project build order">
+        <ol className="explain-list">{lesson.projectSteps.map((step) => <li key={step}>{step}</li>)}</ol>
+      </Section>}
+      {beginnerGuide && <Section title="Build the idea from the beginning"><p>{beginnerGuide.idea}</p><ol className="explain-list">{beginnerGuide.steps.map((step) => <li key={step}>{step}</li>)}</ol><p><strong>Check your understanding:</strong> {beginnerGuide.check}</p></Section>}
       <Section title="2. Example + output">
         <CodeWithOutput
           code={lesson.code}
@@ -52,6 +65,7 @@ export default function WebFundamentalsLesson({ id }) {
           ))}
         </div>
       </Section>
+      {lesson.referenceTable && <Section title={lesson.referenceTable.title}><div className="table-wrap"><table className="compare-table"><thead><tr>{lesson.referenceTable.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{lesson.referenceTable.rows.map((row, index) => <tr key={`${row[0]}-${index}`}>{row.map((cell, cellIndex) => <td key={`${cellIndex}-${cell}`}>{cellIndex === 0 || cellIndex === 1 ? <code>{cell}</code> : cell}</td>)}</tr>)}</tbody></table></div></Section>}
       <Section title="3. Line by line">
         <ol className="explain-list">
           {lesson.lines.map((line) => (
@@ -88,7 +102,6 @@ export default function WebFundamentalsLesson({ id }) {
         <p>{lesson.useWhen}</p>
       </Section>
       <CommonMistakes items={lesson.mistakes} />
-      <PracticeReview id={id} exercises={lesson.exercises} />
     </TopicLayout>
   );
 }
@@ -101,131 +114,3 @@ export default function WebFundamentalsLesson({ id }) {
 
 
 
-function normalizeAnswer(value) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9#-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function PracticeReview({ id, exercises }) {
-  const [responses, setResponses] = useState({});
-  const [feedback, setFeedback] = useState({});
-  const [hints, setHints] = useState({});
-  const [answers, setAnswers] = useState({});
-  const solutions = practiceSolutions[id] ?? [];
-  function checkAnswer(index) {
-    const response = normalizeAnswer(responses[index] ?? "");
-    if (!response) {
-      setFeedback((current) => ({
-        ...current,
-        [index]: {
-          correct: false,
-          message: "Pehle apna jawab likhein, phir check karein.",
-        },
-      }));
-      return;
-    }
-    const required = solutions[index]?.keywords ?? [];
-    const matched = required.filter((word) =>
-      response.includes(normalizeAnswer(word)),
-    );
-    const correct =
-      required.length > 0 &&
-      matched.length >= Math.ceil(required.length * 0.66);
-    setFeedback((current) => ({
-      ...current,
-      [index]: {
-        correct,
-        message: correct
-          ? "Sahi! Aapke jawab mein zaroori concepts hain."
-          : `Abhi poora sahi nahi. ${matched.length}/${required.length} key points mile—hint aur sample answer dekhein.`,
-      },
-    }));
-  }
-  return (
-    <section className="lesson-section practice-review">
-      <h2>Try it yourself</h2>
-      <p>
-        Apna jawab likhkar check karein. Checker sample answer ke key terms
-        dekhta hai; wording alag ho sakti hai.
-      </p>
-      <ol className="practice-list">
-        {exercises.map((exercise, index) => (
-          <li className="practice-card" key={exercise.question}>
-            <strong>{exercise.question}</strong>
-            <label className="sr-only" htmlFor={`${id}-answer-${index}`}>
-              Your answer
-            </label>
-            <textarea
-              id={`${id}-answer-${index}`}
-              value={responses[index] ?? ""}
-              onChange={(event) => {
-                setResponses((current) => ({
-                  ...current,
-                  [index]: event.target.value,
-                }));
-                setFeedback((current) => {
-                  const next = { ...current };
-                  delete next[index];
-                  return next;
-                });
-              }}
-              placeholder="Yahan apna answer likhein…"
-            />
-            <div className="practice-actions">
-              <button
-                className="practice-check"
-                onClick={() => checkAnswer(index)}
-              >
-                Check answer
-              </button>
-              <button
-                className="text-button"
-                onClick={() =>
-                  setHints((current) => ({
-                    ...current,
-                    [index]: !current[index],
-                  }))
-                }
-              >
-                {hints[index] ? "Hide hint" : "Show hint"}
-              </button>
-              <button
-                className="text-button"
-                onClick={() =>
-                  setAnswers((current) => ({
-                    ...current,
-                    [index]: !current[index],
-                  }))
-                }
-              >
-                {answers[index] ? "Hide answer" : "Show answer"}
-              </button>
-            </div>
-            {feedback[index] && (
-              <p
-                className={`practice-feedback ${feedback[index].correct ? "correct" : "incorrect"}`}
-                role="status"
-              >
-                {feedback[index].message}
-              </p>
-            )}
-            {hints[index] && (
-              <p className="practice-hint">
-                <strong>Hint:</strong> {exercise.hint}
-              </p>
-            )}
-            {answers[index] && (
-              <p className="practice-model">
-                <strong>Sample answer:</strong>{" "}
-                {solutions[index]?.answer ?? exercise.hint}
-              </p>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}

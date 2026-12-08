@@ -1,0 +1,157 @@
+{
+  "js-array-methods": {
+    "idea":"Array methods provide common ways to transform, search, and combine collections. Many accept a callback that receives an item and sometimes its index and source array.",
+    "steps":["Use map when each input item should produce one transformed output.","Use filter to keep matching items, find to get the first match, and some/every to answer yes-or-no questions.","Use reduce when a sequence must become one accumulated result; make the starting value explicit."],
+    "check":"Check the method's return type and whether it mutates the source. Test empty arrays and callbacks that return false, zero, or undefined."
+  },
+  "js-arrays": {
+    "idea":"An array is an ordered collection. Its length counts items but its indexes start at zero; mutating an array changes the same object while copying creates another reference.",
+    "steps":["Read the first item at index 0 and the last at length - 1; an empty array has no last item.","Use push/pop for deliberate mutation and map/filter/slice/spread when you need a derived array.","Spread makes a shallow copy: nested objects are still shared unless copied separately."],
+    "check":"Log both original and updated arrays. For React state, return a new array so object identity changes."
+  },
+  "js-arrow-functions": {
+    "idea":"An arrow function is a function expression written with =>. It is common for callbacks, but differs from ordinary functions in this, arguments, and constructor behavior.",
+    "steps":["Put parameters before => and a result or block after it; a single expression can return implicitly.","A block body uses braces and must write return when a result is needed.","Choose an arrow for concise callbacks or lexical this; choose an ordinary function for constructors or a dynamic receiver."],
+    "check":"If the result is undefined, check for a missing return. If this is unexpected, check whether a regular function is required."
+  },
+  "js-async-await": {
+    "idea":"async/await is syntax built on Promises. An async function always returns a Promise; await pauses that function without blocking the browser's main thread.",
+    "steps":["Use try/catch around await when the local code can recover or show an error.","Await dependent operations in sequence; start independent Promises together and use Promise.all when all results are needed.","Return the final value so a caller can await the async function."],
+    "check":"Ensure every caller handles loading and rejection. If two tasks are independent, start both before awaiting their combined result."
+  },
+  "js-browser-events": {
+    "idea":"An event reports something that happened, such as a click, key press, input change, or page load. It travels through a capture, target, and bubbling path.",
+    "steps":["Register a listener on the element responsible for the behavior and inspect the event object.","target is the originating node; currentTarget is the element whose listener is running.","Use delegation when it simplifies repeated children, and clean up listeners when their owner goes away."],
+    "check":"Log event type, target, and currentTarget. Test keyboard activation and avoid stopping propagation without a clear reason."
+  },
+  "js-classes-prototypes": {
+    "idea":"JavaScript objects delegate property lookup through a prototype chain. Class syntax offers a familiar way to define constructor-based objects but still uses prototypes underneath.",
+    "steps":["A constructor initializes an instance; new creates it and links it to the class prototype.","Instance methods live on the prototype and are shared; static methods belong to the class itself.","Use extends and super when inheritance models the relationship; use composition when capabilities combine more clearly."],
+    "check":"Inspect Object.getPrototypeOf and test overridden methods. Remember class bodies run in strict mode."
+  },
+  "js-closures": {
+    "idea":"A closure is a function together with access to variables from the lexical scope where it was created. That environment can remain reachable after the outer function returns.",
+    "steps":["Create an inner function inside an outer function so it can read outer bindings.","Return or pass the inner function; it keeps access to those bindings for later calls.","Closures are useful for callbacks and private state, but retained references can keep data in memory."],
+    "check":"Identify which variables a callback closes over and whether it should see their current value or a snapshot."
+  },
+  "js-conditionals": {
+    "idea":"Conditional code chooses a branch based on a test. The first matching branch in an if/else-if chain runs; later branches are skipped.",
+    "steps":["Use if/else for clear multi-statement branches.","Use switch when one expression is matched against several discrete values; understand break and fall-through.","Use a ternary for one short value choice, not for a deeply nested decision."],
+    "check":"Test true, false, and boundary cases. Check that an earlier branch does not capture a case intended for a later one."
+  },
+  "js-destructuring": {
+    "idea":"Destructuring unpacks values from arrays or properties from objects into local bindings. It is convenient read syntax, not a new data type.",
+    "steps":["Array destructuring matches by position, so order matters and commas can skip positions.","Object destructuring matches property names; a colon renames a local binding.","A default applies when the value is undefined; rest gathers the remaining values."],
+    "check":"Compare each local binding to its source position or property. Remember defaults do not replace null."
+  },
+  "js-dom-basics": {
+    "idea":"The Document Object Model (DOM) is the browser's object representation of an HTML document. JavaScript can find nodes, update them, and respond to user events.",
+    "steps":["Select the intended element with querySelector and handle the possibility that no element matched.","Use textContent for plain text, classList for state classes, and createElement to build nodes.","Listen for events rather than polling, and update only what needs to change."],
+    "check":"Inspect the DOM after a handler runs and check the console for null errors. Do not put untrusted text into innerHTML."
+  },
+  "js-error-handling": {
+    "idea":"An error reports that an operation could not continue. Good handling adds useful recovery or context while keeping enough information to diagnose the cause.",
+    "steps":["Use try/catch around operations that may throw and where your code can respond meaningfully.","Use finally for cleanup that must happen whether work succeeds or fails.","Throw Error objects with clear messages for invalid assumptions and validate data at system boundaries."],
+    "check":"Exercise both success and failure paths. An empty catch block silently hides broken behavior."
+  },
+  "js-es6-modules": {
+    "idea":"JavaScript modules split a program into files with explicit imports and exports. Each module has its own top-level scope and is evaluated once per module graph.",
+    "steps":["Use named exports for several public values and default export when a module has one main value.","Import from a valid relative or package path; file extensions and case may matter in a browser build.","Keep dependencies flowing in a clear direction to avoid circular imports."],
+    "check":"Follow an imported name to its export and inspect browser/network errors for a wrong path or missing export."
+  },
+  "js-event-loop": {
+    "idea":"JavaScript runs work on a call stack and coordinates later callbacks through the event loop. Promise reactions are microtasks; timers and many events are tasks.",
+    "steps":["Synchronous statements on the current stack finish before queued callbacks run.","After the stack clears, Promise microtasks generally run before the next task.","A timer delay is a minimum wait before its callback may run, not a guarantee of exact timing."],
+    "check":"Separate synchronous output, Promise callbacks, and timer callbacks when predicting order. Keep long synchronous work short so the browser can respond."
+  },
+  "js-expressions-statements": {
+    "idea":"An expression evaluates to a value; a statement performs a program step. Knowing which is which clarifies assignments, conditions, function calls, and return positions.",
+    "steps":["Literals, variable reads, calculations, and function calls can be expressions because they produce values.","Declarations, if blocks, and loops are statements that define or control program work.","A function expression can be stored, returned, or passed as an argument."],
+    "check":"For each piece of code, ask what value it produces. If no value is consumed, it may be a statement performing an action."
+  },
+  "js-fetch-api": {
+    "idea":"fetch sends an HTTP request and resolves to a Response when headers arrive. HTTP errors such as 404 do not automatically reject the Promise, so check response.ok.",
+    "steps":["Call fetch with a URL and optional method, headers, and body.","Check response.ok, then await response.json() or response.text() to read the body.","Handle network and HTTP failures separately; use AbortController to cancel obsolete requests."],
+    "check":"Test success, a 404, invalid JSON, and network failure. A resolved fetch is not proof that the server returned a successful status."
+  },
+  "js-functions": {
+    "idea":"A function groups reusable instructions behind a name or value. Parameters receive inputs and return sends a result back; side effects change something outside the function.",
+    "steps":["Give parameters meaningful names and return the value callers need.","A function that reaches its end without return produces undefined; console.log displays a value but does not return it.","Keep one responsibility per function and use callbacks when another function should call your behavior later."],
+    "check":"Call the function with normal and edge-case inputs. Distinguish a returned value from one merely printed to the console."
+  },
+  "js-json": {
+    "idea":"JSON is a text data format, not a JavaScript object. Parsing converts JSON text to JavaScript values; stringifying serializes compatible values to text.",
+    "steps":["JSON strings and property names use double quotes; JSON has no comments, functions, undefined, or trailing commas.","Use JSON.parse inside error handling when the text may be malformed.","Use JSON.stringify for storage or transport; some special values are omitted or transformed."],
+    "check":"Validate the shape and types after parsing. Syntactically valid JSON can still contain data your program cannot use."
+  },
+  "js-local-storage": {
+    "idea":"Web Storage saves small string values for a browser origin. localStorage survives restarts; sessionStorage lasts for a tab session.",
+    "steps":["Use setItem, getItem, removeItem, and clear with string keys and values.","Serialize objects with JSON.stringify and parse them back with JSON.parse.","Treat storage as user-controlled and non-secret; scripts on the origin can read it and the browser may clear it."],
+    "check":"Handle missing keys, malformed JSON, disabled storage, and quota errors. Never store passwords or session secrets here."
+  },
+  "js-loops": {
+    "idea":"A loop repeats work while a condition or collection indicates there is more to do. Each loop needs a start, continuation rule, and progress step so it eventually ends.",
+    "steps":["Use for when an index or count matters; check its initial value, condition, and increment.","Use for...of to visit values in an iterable such as an array or string.","Use while when a changing condition controls repetition; update that condition inside the body."],
+    "check":"Trace the first and final iteration. Find which value moves toward the stopping condition and test for off-by-one errors."
+  },
+  "js-map-set": {
+    "idea":"Map and Set are built-in collections for key/value pairs and unique values. They preserve insertion order and provide methods for collection tasks.",
+    "steps":["Use Map when keys are not just strings or when frequent insertion, deletion, and lookup are useful.","Use Set when each value should occur once and membership checks matter.","Weak collections suit object-key lifetime cases but are not generally iterable."],
+    "check":"Check size and membership with the collection's methods. Two separate object literals are different keys even if their properties match."
+  },
+  "js-objects": {
+    "idea":"An object groups related values under property keys. A property can hold data or a function; reading a missing property usually returns undefined.",
+    "steps":["Use object literals for key:value pairs and dot notation for known property names.","Use bracket notation for a computed key or a key that is not a valid identifier.","Objects are references: assigning one to another variable copies the reference, not every nested value."],
+    "check":"Check for missing properties before using them. Decide whether an update requires a shallow copy or a deeper copy."
+  },
+  "js-operators": {
+    "idea":"Operators combine, compare, assign, or transform values. Their categories and precedence determine results; explicit grouping makes intent easier to read.",
+    "steps":["Use arithmetic for calculations, comparisons for true/false results, and logical operators to combine tests.","Prefer === and !== so JavaScript does not silently convert unlike types.","Add parentheses when several operators appear and the intended order is not obvious."],
+    "check":"Evaluate each sub-expression and inspect its type. Test 0, empty text, null, and undefined in boolean expressions."
+  },
+  "js-optional-chaining": {
+    "idea":"Optional chaining stops a property or call chain when the value on its left is null or undefined, returning undefined instead of throwing. It does not validate the final data.",
+    "steps":["Use ?. only where that value is allowed to be missing.","Combine with ?? when missing data needs a fallback; ?? preserves 0, false, and empty text.","Do not hide a required-data bug with optional chaining; validate required values explicitly."],
+    "check":"Test missing, null, and valid values separately. Ensure the fallback is used only for nullish values, not every falsy value."
+  },
+  "js-promises": {
+    "idea":"A Promise represents a result that may arrive later. It is pending first, then settles once as fulfilled with a value or rejected with a reason.",
+    "steps":["Return a Promise from asynchronous work so callers can wait for its result.","Use then/catch/finally for a chain or await inside an async function for sequential-looking code.","Return values from then callbacks to pass them forward; throw or reject to send errors down the chain."],
+    "check":"Trace success and rejection paths. A missing return in then can break the chain; handle rejections so failures are visible."
+  },
+  "js-regular-expressions": {
+    "idea":"A regular expression describes a text pattern for testing, searching, splitting, or replacing. Complex patterns are harder to maintain and are not a full parser.",
+    "steps":["Start with literal characters and anchors such as ^ and $ to constrain a match.","Add character classes, quantifiers, groups, and flags only as needed.","Use capturing groups when you need matched text; use non-capturing groups to group without capturing."],
+    "check":"Test valid and invalid samples, empty text, and newlines. Explain each token and use a simpler string method when it is clearer."
+  },
+  "js-spread-rest": {
+    "idea":"The ... token means spread in an expression and rest in parameters or destructuring. Position determines whether it expands values or gathers them.",
+    "steps":["Use array spread to copy/combine iterables and object spread to copy enumerable own properties.","Use rest parameters to gather extra function arguments into one array.","Spread is shallow, so nested object references remain shared."],
+    "check":"Look at where ... appears to identify its job. Test nested values before assuming a copy is fully independent."
+  },
+  "js-strings": {
+    "idea":"A string is immutable text; methods return new strings rather than changing the original. JavaScript indexes UTF-16 code units, so one visible symbol can occupy multiple positions.",
+    "steps":["Use quotes for fixed text and backticks when interpolation or multiline text is useful.","Methods such as trim, includes, slice, and replace create results; store the result if you need it later.","Normalize case or whitespace deliberately when comparing user-entered text."],
+    "check":"Log the original and returned strings. Test empty text, surrounding spaces, and emoji when using character indexes."
+  },
+  "js-this-keyword": {
+    "idea":"For ordinary functions, this depends on how the function is called, not simply where it was written. Arrow functions capture this from their surrounding scope.",
+    "steps":["In object.method(), this usually refers to the object before the dot.","A detached callback can lose its receiver; call, apply, or bind can supply one explicitly.","An arrow inherits this and cannot be rebound with call or bind."],
+    "check":"Read the call expression to determine this. For callbacks, decide whether the receiver should stay attached."
+  },
+  "js-values-types": {
+    "idea":"A value is the data a program operates on; its type determines valid operations. JavaScript is dynamically typed, so a binding can hold different value types over time.",
+    "steps":["Recognize primitives such as string, number, bigint, boolean, undefined, symbol, and null; objects and arrays are reference values.","typeof helps with many checks, but typeof null is object and arrays also report object.","Use Number.isNaN for NaN and Array.isArray for arrays; explicitly convert text input when needed."],
+    "check":"Log the value and typeof. Try null, NaN, empty text, and arrays before relying on implicit conversion."
+  },
+  "js-variables-scope": {
+    "idea":"A binding gives a name to a value. Scope controls where that name can be read; a suitable declaration prevents accidental reassignment and confusing visibility.",
+    "steps":["Prefer const when the binding will not be reassigned; use let when the binding changes.","const and let are block-scoped and cannot be read before initialization; var is function-scoped with older hoisting behavior.","const protects the binding from reassignment, not nested object properties from mutation."],
+    "check":"Ask which block owns each name and whether it is reassigned. Keep a binding close to where it is used."
+  },
+  "js-programming-basics": {
+    "idea":"Punctuation marks organize code and operators act on values. A symbol's role depends on context: braces can group a JavaScript block, object, or an expression inside JSX.",
+    "steps":["First identify names and values, then find punctuation boundaries such as parentheses, braces, and brackets.","Classify operators as assignment, arithmetic, comparison, logical, or conditional.","Use surrounding syntax to decide whether a mark belongs to JavaScript or JSX."],
+    "check":"Read the expression out loud and add parentheses when grouping is not obvious. Compare = (assignment) with === (comparison)."
+  }
+}
